@@ -1,0 +1,129 @@
+import Image from "next/image";
+import Link from "next/link";
+
+export default function PropertiesSection() {
+  return (
+    <section
+      id="properties"
+      style={{
+        maxWidth: 1240,
+        margin: "0 auto",
+        padding: "clamp(60px,9vw,116px) clamp(20px,4vw,40px) clamp(30px,5vw,60px)",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "flex-end",
+          justifyContent: "space-between",
+          gap: 18,
+          marginBottom: "clamp(30px,4vw,52px)",
+        }}
+      >
+        <div>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+            <span style={{ width: 22, height: 1.5, background: "var(--gold)" }} />
+            <span style={{ font: "600 11px var(--font-grotesk)", letterSpacing: ".26em", color: "var(--green)" }}>FEATURED PROPERTY</span>
+          </div>
+          <h2 style={{ margin: 0, font: "800 clamp(28px,4vw,46px)/1.05 var(--font-jakarta)", letterSpacing: "-.02em", color: "var(--ink)" }}>
+            Homes built to last.
+          </h2>
+        </div>
+        <Link href="#properties" style={{ font: "700 14px var(--font-jakarta)", color: "var(--green)", whiteSpace: "nowrap" }}>
+          View all developments →
+        </Link>
+      </div>
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "clamp(20px,3vw,44px)", alignItems: "stretch" }}>
+        {/* Image */}
+        <div
+          style={{
+            flex: "1 1 380px",
+            minWidth: 300,
+            borderRadius: 24,
+            overflow: "hidden",
+            boxShadow: "0 36px 70px -32px rgba(14,58,36,.4),0 0 0 1px var(--line)",
+            minHeight: 380,
+            position: "relative",
+          }}
+        >
+          <Image
+            src="/assets/building-hero.jpg"
+            alt="Skyline Twin Duplex"
+            fill
+            style={{ objectFit: "cover" }}
+          />
+        </div>
+
+        {/* Info */}
+        <div style={{ flex: "1 1 320px", minWidth: 280, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <div
+            style={{
+              display: "inline-flex",
+              alignSelf: "flex-start",
+              alignItems: "center",
+              gap: 7,
+              padding: "6px 12px",
+              borderRadius: 30,
+              background: "rgba(31,122,67,.1)",
+              font: "700 10px var(--font-grotesk)",
+              letterSpacing: ".14em",
+              color: "var(--green)",
+              marginBottom: 18,
+            }}
+          >
+            ● READY TO MOVE IN
+          </div>
+          <h3 style={{ margin: 0, font: "800 clamp(24px,2.8vw,34px)/1.1 var(--font-jakarta)", letterSpacing: "-.02em", color: "var(--ink)" }}>
+            Skyline Twin Duplex
+          </h3>
+          <div style={{ font: "500 15px var(--font-jakarta)", color: "var(--body)", marginTop: 6 }}>
+            Lekki Phase 1, Lagos · 5 Bedroom Detached
+          </div>
+          <div style={{ font: "800 clamp(26px,3vw,34px) var(--font-jakarta)", color: "var(--gold)", marginTop: 18 }}>
+            ₦450,000,000
+          </div>
+          <p style={{ margin: "16px 0 0", maxWidth: 430, font: "500 15px/1.6 var(--font-jakarta)", color: "var(--body)" }}>
+            Smart twin duplex with floor-to-ceiling glazing, private balconies and a Volttam satin finish throughout—move-in ready, fully serviced.
+          </p>
+
+          {/* Specs */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 24 }}>
+            {[
+              { val: "5", label: "BEDS" },
+              { val: "6", label: "BATHS" },
+              { val: "540m²", label: "AREA" },
+            ].map(({ val, label }) => (
+              <div
+                key={label}
+                style={{
+                  flex: 1,
+                  minWidth: 84,
+                  textAlign: "center",
+                  padding: "14px 8px",
+                  background: "var(--surface)",
+                  borderRadius: 14,
+                  border: "1px solid var(--line)",
+                }}
+              >
+                <div style={{ font: "800 17px var(--font-jakarta)", color: "var(--ink)" }}>{val}</div>
+                <div style={{ font: "600 10px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--muted)", marginTop: 3 }}>{label}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* CTAs */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
+            <Link href="#contact" style={{ flex: 1, minWidth: 160, textAlign: "center", padding: 15, borderRadius: 14, background: "var(--green-deep)", color: "#fff", font: "700 15px var(--font-jakarta)" }}>
+              Book a Viewing
+            </Link>
+            <Link href="#contact" style={{ flex: 1, minWidth: 160, textAlign: "center", padding: 15, borderRadius: 14, background: "#fff", border: "1px solid var(--line)", color: "var(--ink)", font: "700 15px var(--font-jakarta)" }}>
+              Download Brochure
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
