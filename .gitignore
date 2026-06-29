@@ -40,5 +40,17 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.claude
+# claude code (sensitive local config)
+.claude/
+
+# local/temp files
 /.local
+git
+im
+
+# secrets & keys
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
