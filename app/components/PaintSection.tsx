@@ -1,33 +1,9 @@
 import Link from "next/link";
-
-const paints = [
-  {
-    name: "Screeding",
-    desc: "Superior coverage",
-    price: "₦8,500",
-    gradient: "linear-gradient(135deg,#cdc3af,#a89d85)",
-  },
-  {
-    name: "Emulsion",
-    desc: "Rich colour",
-    price: "₦16,000",
-    gradient: "linear-gradient(135deg,#dbe3d8,#b7c6b6)",
-  },
-  {
-    name: "Matt",
-    desc: "Noise insulation",
-    price: "₦42,000",
-    gradient: "linear-gradient(135deg,#1f6b3d,#0e3d22)",
-  },
-  {
-    name: "Satin",
-    desc: "Silky sheen",
-    price: "₦65,000",
-    gradient: "linear-gradient(135deg,#3a9a6c,#1d6b43)",
-  },
-];
+import { getPaintProducts } from "@/lib/queries";
 
 export default function PaintSection() {
+  const products = getPaintProducts();
+
   return (
     <section
       id="paint"
@@ -58,7 +34,7 @@ export default function PaintSection() {
             Professional-grade screeding, emulsion, matt and satin finishes—the same coatings that finish every Volttam residence, available for your own projects.
           </p>
           <Link
-            href="#contact"
+            href="/paint"
             style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 26, font: "700 15px var(--font-jakarta)", color: "var(--green)" }}
           >
             Shop all finishes →
@@ -75,9 +51,9 @@ export default function PaintSection() {
             gap: 14,
           }}
         >
-          {paints.map((paint) => (
+          {products.map((paint) => (
             <div
-              key={paint.name}
+              key={paint.productId}
               style={{
                 background: "#fff",
                 border: "1px solid var(--line)",

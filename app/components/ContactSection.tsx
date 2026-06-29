@@ -56,7 +56,7 @@ export default function ContactSection() {
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 30 }}>
             <Link
-              href="#contact"
+              href="/contact"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -71,7 +71,7 @@ export default function ContactSection() {
               Book a Viewing
             </Link>
             <Link
-              href="#paint"
+              href="/contact"
               style={{
                 display: "inline-flex",
                 alignItems: "center",

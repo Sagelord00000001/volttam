@@ -1,0 +1,96 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Header from "@/app/components/Header";
+import Footer from "@/app/components/Footer";
+import { getPaintProducts } from "@/lib/queries";
+import PaintCalculator from "@/app/components/PaintCalculator";
+import SisterSiteCallout from "@/app/components/SisterSiteCallout";
+
+export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: "Paint Products — Volttam",
+  description: "Professional-grade paint finishes — screeding, emulsion, matt and satin. The same coatings that finish every Volttam residence, available for your own projects.",
+};
+
+export default function PaintPage() {
+  const paintProducts = getPaintProducts();
+  return (
+    <>
+      <Header />
+      <main>
+        {/* Hero */}
+        <div style={{ background: "var(--green-deep)", color: "#fff" }}>
+          <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(60px,8vw,100px) clamp(20px,4vw,40px) clamp(40px,5vw,60px)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+              <span style={{ width: 22, height: 1.5, background: "var(--gold)" }} />
+              <span style={{ font: "600 11px var(--font-grotesk)", letterSpacing: ".26em", color: "var(--gold-lt)" }}>VOLTTAM PAINT</span>
+            </div>
+            <h1 style={{ margin: 0, font: "800 clamp(32px,5vw,58px)/1.04 var(--font-jakarta)", letterSpacing: "-.02em", color: "#fff", maxWidth: 700 }}>
+              The paint that protects the build.
+            </h1>
+            <p style={{ margin: "16px 0 0", font: "500 clamp(15px,1.5vw,17px)/1.6 var(--font-jakarta)", color: "rgba(255,255,255,.78)", maxWidth: 500 }}>
+              Professional-grade finishes engineered for Nigerian conditions. The same coatings on every Volttam residence, now available for your projects.
+            </p>
+          </div>
+        </div>
+
+        {/* Products */}
+        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(48px,6vw,80px) clamp(20px,4vw,40px)" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))", gap: "clamp(20px,2.5vw,32px)" }}>
+            {paintProducts.map((p) => (
+              <div key={p.id} style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 22, overflow: "hidden", boxShadow: "0 16px 36px -26px rgba(14,58,36,.3)" }}>
+                {/* Swatch */}
+                <div style={{ height: 120, background: p.gradient, position: "relative" }}>
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg,rgba(255,255,255,.35),transparent 46%)" }} />
+                  <div style={{ position: "absolute", bottom: 14, left: 16, font: "800 22px var(--font-jakarta)", color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,.18)" }}>{p.name}</div>
+                </div>
+
+                <div style={{ padding: "20px 20px 24px" }}>
+                  <div style={{ font: "500 13px var(--font-grotesk)", color: "var(--muted)", letterSpacing: ".04em", marginBottom: 12 }}>{p.desc.toUpperCase()}</div>
+                  <p style={{ margin: 0, font: "500 14px/1.6 var(--font-jakarta)", color: "var(--body)" }}>{p.longDesc}</p>
+
+                  {/* Features */}
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 16 }}>
+                    {p.features.map((f) => (
+                      <span key={f} style={{ padding: "5px 11px", borderRadius: 20, background: "var(--surface)", border: "1px solid var(--line)", font: "600 11px var(--font-jakarta)", color: "var(--body)" }}>
+                        {f}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Price + CTA */}
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 20, paddingTop: 16, borderTop: "1px solid var(--line)" }}>
+                    <span style={{ font: "800 20px var(--font-jakarta)", color: "var(--gold)" }}>{p.price}</span>
+                    <Link href="/contact" style={{ padding: "10px 18px", borderRadius: 12, background: "var(--green-deep)", color: "#fff", font: "700 13px var(--font-jakarta)" }}>
+                      Order Sample
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <SisterSiteCallout variant="paint" />
+        <PaintCalculator />
+
+        {/* Bottom CTA */}
+        <div style={{ background: "var(--surface)", borderTop: "1px solid var(--line)" }}>
+          <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(48px,6vw,72px) clamp(20px,4vw,40px)", textAlign: "center" }}>
+            <h2 style={{ margin: 0, font: "800 clamp(24px,3.4vw,38px)/1.1 var(--font-jakarta)", letterSpacing: "-.02em", color: "var(--ink)" }}>
+              Need a custom quote?
+            </h2>
+            <p style={{ margin: "14px auto 28px", font: "500 16px/1.6 var(--font-jakarta)", color: "var(--body)", maxWidth: 440 }}>
+              Our team handles bulk orders for developers, contractors and interior designers across Nigeria.
+            </p>
+            <Link href="/contact" style={{ display: "inline-flex", alignItems: "center", padding: "15px 28px", borderRadius: 14, background: "linear-gradient(180deg,var(--gold-lt),var(--gold))", color: "#231703", font: "700 15px var(--font-jakarta)", boxShadow: "0 12px 26px -10px rgba(196,146,43,.5)" }}>
+              Get a Quote
+            </Link>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}

@@ -1,0 +1,59 @@
+'use server';
+
+import { db } from '@/db';
+import { paintProducts } from '@/db/schema';
+import { eq } from 'drizzle-orm';
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+
+function parsePaintFields(formData: FormData) {
+  return {
+    productId: (formData.get('productId') as string).trim(),
+    name: (formData.get('name') as string).trim(),
+    desc: (formData.get('desc') as string).trim(),
+    longDesc: (formData.get('longDesc') as string).trim(),
+    price: (formData.get('price') as string).trim(),
+    gradient: (formData.get('gradient') as string).trim(),
+    features: JSON.stringify(
+      (formData.get('features') as string)
+        .split('\n')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    ),
+    published: formData.get('published') === 'true',
+  };
+}
+
+export async function createPaint(_prevState: unknown, formData: FormData) {
+  try {
+    db.insert(paintProducts).values(parsePaintFields(formData)).run();
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : 'Failed to create paint product' };
+  }
+  revalidatePath('/admin/paint');
+  revalidatePath('/paint');
+  redirect('/admin/paint');
+}
+
+export async function updatePaint(_prevState: unknown, formData: FormData) {
+  const id = parseInt(formData.get('id') as string);
+  try {
+    db.update(paintProducts)
+      .set(parsePaintFields(formData))
+      .where(eq(paintProducts.id, id))
+      .run();
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : 'Failed to update paint product' };
+  }
+  revalidatePath('/admin/paint');
+  revalidatePath('/paint');
+  redirect('/admin/paint');
+}
+
+export async function deletePaintById(formData: FormData) {
+  const id = parseInt(formData.get('id') as string);
+  db.delete(paintProducts).where(eq(paintProducts.id, id)).run();
+  revalidatePath('/admin/paint');
+  revalidatePath('/paint');
+  redirect('/admin/paint');
+}

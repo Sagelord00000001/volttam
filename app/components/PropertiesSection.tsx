@@ -1,7 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
+import { getPublishedProperties } from "@/lib/queries";
+import ProtectedImage from "@/app/components/ProtectedImage";
 
 export default function PropertiesSection() {
+  const properties = getPublishedProperties();
+  const property = properties[0];
+  if (!property) return null;
+
   return (
     <section
       id="properties"
@@ -30,7 +35,7 @@ export default function PropertiesSection() {
             Homes built to last.
           </h2>
         </div>
-        <Link href="#properties" style={{ font: "700 14px var(--font-jakarta)", color: "var(--green)", whiteSpace: "nowrap" }}>
+        <Link href="/properties" style={{ font: "700 14px var(--font-jakarta)", color: "var(--green)", whiteSpace: "nowrap" }}>
           View all developments →
         </Link>
       </div>
@@ -48,11 +53,11 @@ export default function PropertiesSection() {
             position: "relative",
           }}
         >
-          <Image
-            src="/assets/building-hero.jpg"
-            alt="Skyline Twin Duplex"
+          <ProtectedImage
+            src={property.img}
+            alt={property.name}
             fill
-            style={{ objectFit: "cover" }}
+            style={{ objectFit: "cover", objectPosition: property.imgPos }}
           />
         </div>
 
@@ -73,53 +78,52 @@ export default function PropertiesSection() {
               marginBottom: 18,
             }}
           >
-            ● READY TO MOVE IN
+            ● {property.statusLabel}
           </div>
           <h3 style={{ margin: 0, font: "800 clamp(24px,2.8vw,34px)/1.1 var(--font-jakarta)", letterSpacing: "-.02em", color: "var(--ink)" }}>
-            Skyline Twin Duplex
+            {property.name}
           </h3>
           <div style={{ font: "500 15px var(--font-jakarta)", color: "var(--body)", marginTop: 6 }}>
-            Lekki Phase 1, Lagos · 5 Bedroom Detached
+            {property.location}{property.beds ? ` · ${property.beds} Bedroom Detached` : ""}
           </div>
           <div style={{ font: "800 clamp(26px,3vw,34px) var(--font-jakarta)", color: "var(--gold)", marginTop: 18 }}>
-            ₦450,000,000
+            {property.price}
           </div>
           <p style={{ margin: "16px 0 0", maxWidth: 430, font: "500 15px/1.6 var(--font-jakarta)", color: "var(--body)" }}>
-            Smart twin duplex with floor-to-ceiling glazing, private balconies and a Volttam satin finish throughout—move-in ready, fully serviced.
+            {property.description}
           </p>
 
           {/* Specs */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 24 }}>
-            {[
-              { val: "5", label: "BEDS" },
-              { val: "6", label: "BATHS" },
-              { val: "540m²", label: "AREA" },
-            ].map(({ val, label }) => (
-              <div
-                key={label}
-                style={{
-                  flex: 1,
-                  minWidth: 84,
-                  textAlign: "center",
-                  padding: "14px 8px",
-                  background: "var(--surface)",
-                  borderRadius: 14,
-                  border: "1px solid var(--line)",
-                }}
-              >
-                <div style={{ font: "800 17px var(--font-jakarta)", color: "var(--ink)" }}>{val}</div>
-                <div style={{ font: "600 10px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--muted)", marginTop: 3 }}>{label}</div>
-              </div>
-            ))}
-          </div>
+          {(property.beds || property.area) && (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 24 }}>
+              {property.beds && (
+                <>
+                  <div style={{ flex: 1, minWidth: 84, textAlign: "center", padding: "14px 8px", background: "var(--surface)", borderRadius: 14, border: "1px solid var(--line)" }}>
+                    <div style={{ font: "800 17px var(--font-jakarta)", color: "var(--ink)" }}>{property.beds}</div>
+                    <div style={{ font: "600 10px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--muted)", marginTop: 3 }}>BEDS</div>
+                  </div>
+                  <div style={{ flex: 1, minWidth: 84, textAlign: "center", padding: "14px 8px", background: "var(--surface)", borderRadius: 14, border: "1px solid var(--line)" }}>
+                    <div style={{ font: "800 17px var(--font-jakarta)", color: "var(--ink)" }}>{property.baths}</div>
+                    <div style={{ font: "600 10px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--muted)", marginTop: 3 }}>BATHS</div>
+                  </div>
+                </>
+              )}
+              {property.area && (
+                <div style={{ flex: 1, minWidth: 84, textAlign: "center", padding: "14px 8px", background: "var(--surface)", borderRadius: 14, border: "1px solid var(--line)" }}>
+                  <div style={{ font: "800 17px var(--font-jakarta)", color: "var(--ink)" }}>{property.area}</div>
+                  <div style={{ font: "600 10px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--muted)", marginTop: 3 }}>AREA</div>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* CTAs */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
-            <Link href="#contact" style={{ flex: 1, minWidth: 160, textAlign: "center", padding: 15, borderRadius: 14, background: "var(--green-deep)", color: "#fff", font: "700 15px var(--font-jakarta)" }}>
+            <Link href="/contact" style={{ flex: 1, minWidth: 160, textAlign: "center", padding: 15, borderRadius: 14, background: "var(--green-deep)", color: "#fff", font: "700 15px var(--font-jakarta)" }}>
               Book a Viewing
             </Link>
-            <Link href="#contact" style={{ flex: 1, minWidth: 160, textAlign: "center", padding: 15, borderRadius: 14, background: "#fff", border: "1px solid var(--line)", color: "var(--ink)", font: "700 15px var(--font-jakarta)" }}>
-              Download Brochure
+            <Link href="/contact" style={{ flex: 1, minWidth: 160, textAlign: "center", padding: 15, borderRadius: 14, background: "#fff", border: "1px solid var(--line)", color: "var(--ink)", font: "700 15px var(--font-jakarta)" }}>
+              Request Brochure
             </Link>
           </div>
         </div>

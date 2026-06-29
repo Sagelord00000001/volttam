@@ -50,6 +50,23 @@ export default function HeroSection() {
   const [stageLabel, setStageLabel] = useState("BLUEPRINT");
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      // Show final frame immediately, make all elements visible
+      if (imgRef.current) imgRef.current.src = "/frames/f39.jpg";
+      if (h1bRef.current) { h1bRef.current.style.opacity = "1"; h1bRef.current.style.transform = "translateY(0)"; }
+      if (subRef.current) { subRef.current.style.opacity = "1"; subRef.current.style.transform = "translateY(0)"; }
+      if (ctaRef.current) { ctaRef.current.style.opacity = "1"; ctaRef.current.style.transform = "translateY(0)"; }
+      if (statsRef.current) { statsRef.current.style.opacity = "1"; statsRef.current.style.transform = "translateY(0)"; }
+      if (badgeRef.current) badgeRef.current.style.opacity = "1";
+      if (badge2Ref.current) badge2Ref.current.style.opacity = "1";
+      if (pctRef.current) pctRef.current.textContent = "100%";
+      if (knumRef.current) knumRef.current.textContent = "—";
+      if (klabRef.current) klabRef.current.textContent = "READY TO MOVE IN";
+      if (cueRef.current) cueRef.current.style.opacity = "0";
+      return; // Skip animation setup
+    }
+
     // Preload frames
     loaded.current[0] = true;
     const bar = loadbarRef.current;
@@ -135,13 +152,11 @@ export default function HeroSection() {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true, capture: true });
-    document.addEventListener("scroll", onScroll, { passive: true, capture: true });
     window.addEventListener("resize", onScroll, { passive: true });
     frame();
 
     return () => {
       window.removeEventListener("scroll", onScroll);
-      document.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (rafId.current) cancelAnimationFrame(rafId.current);
     };

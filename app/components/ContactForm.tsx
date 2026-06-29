@@ -1,0 +1,138 @@
+"use client";
+
+import { useState, FormEvent } from "react";
+
+type FormData = {
+  name: string;
+  email: string;
+  phone: string;
+  subject: string;
+  message: string;
+};
+
+type Status = "idle" | "loading" | "success" | "error";
+
+const subjects = [
+  "Book a Viewing",
+  "Paint Enquiry",
+  "General Enquiry",
+  "Media & Press",
+];
+
+const inputStyle: React.CSSProperties = {
+  width: "100%",
+  padding: "13px 15px",
+  borderRadius: 12,
+  border: "1px solid var(--line)",
+  font: "500 15px var(--font-jakarta)",
+  color: "var(--ink)",
+  background: "#fff",
+  outline: "none",
+  boxSizing: "border-box",
+  transition: "border-color .2s",
+};
+
+const labelStyle: React.CSSProperties = {
+  display: "block",
+  font: "600 12px var(--font-grotesk)",
+  letterSpacing: ".1em",
+  color: "var(--ink)",
+  marginBottom: 7,
+};
+
+export default function ContactForm() {
+  const [form, setForm] = useState<FormData>({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "Book a Viewing",
+    message: "",
+  });
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  const set = (field: keyof FormData) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!form.name || !form.email || !form.subject || !form.message) {
+      setErrorMsg("Please fill in all required fields.");
+      return;
+    }
+    setStatus("loading");
+    setErrorMsg("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error("Failed");
+      setStatus("success");
+    } catch {
+      setStatus("error");
+      setErrorMsg("Something went wrong. Please try again or email us directly.");
+    }
+  };
+
+  if (status === "success") {
+    return (
+      <div style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 22, padding: "40px 30px", textAlign: "center" }}>
+        <div style={{ width: 60, height: 60, borderRadius: 18, background: "rgba(31,122,67,.1)", display: "grid", placeItems: "center", margin: "0 auto 20px", fontSize: 28 }}>✓</div>
+        <h3 style={{ margin: 0, font: "700 22px var(--font-jakarta)", color: "var(--ink)" }}>Message received!</h3>
+        <p style={{ margin: "12px 0 0", font: "500 15px/1.6 var(--font-jakarta)", color: "var(--body)" }}>
+          Thank you, {form.name}. We&apos;ll be in touch within 24 hours.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 22, padding: "clamp(24px,4vw,36px)" }}>
+      <h2 style={{ margin: "0 0 24px", font: "700 20px var(--font-jakarta)", color: "var(--ink)" }}>Send us a message</h2>
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
+        <div style={{ flex: "1 1 200px" }}>
+          <label style={labelStyle}>FULL NAME *</label>
+          <input style={inputStyle} type="text" value={form.name} onChange={set("name")} placeholder="Your name" required />
+        </div>
+        <div style={{ flex: "1 1 200px" }}>
+          <label style={labelStyle}>EMAIL *</label>
+          <input style={inputStyle} type="email" value={form.email} onChange={set("email")} placeholder="your@email.com" required />
+        </div>
+      </div>
+
+      <div style={{ marginTop: 14 }}>
+        <label style={labelStyle}>PHONE</label>
+        <input style={inputStyle} type="tel" value={form.phone} onChange={set("phone")} placeholder="+234 ..." />
+      </div>
+
+      <div style={{ marginTop: 14 }}>
+        <label style={labelStyle}>SUBJECT *</label>
+        <select style={{ ...inputStyle, appearance: "none" }} value={form.subject} onChange={set("subject")} required>
+          {subjects.map((s) => <option key={s} value={s}>{s}</option>)}
+        </select>
+      </div>
+
+      <div style={{ marginTop: 14 }}>
+        <label style={labelStyle}>MESSAGE *</label>
+        <textarea style={{ ...inputStyle, minHeight: 130, resize: "vertical" }} value={form.message} onChange={set("message")} placeholder="Tell us what you have in mind..." required />
+      </div>
+
+      {errorMsg && (
+        <div style={{ marginTop: 12, padding: "12px 16px", borderRadius: 10, background: "rgba(220,50,50,.07)", border: "1px solid rgba(220,50,50,.2)", font: "500 13px var(--font-jakarta)", color: "#c03030" }}>
+          {errorMsg}
+        </div>
+      )}
+
+      <button
+        type="submit"
+        disabled={status === "loading"}
+        style={{ marginTop: 20, width: "100%", padding: "15px 20px", borderRadius: 14, border: "none", background: status === "loading" ? "var(--muted)" : "linear-gradient(180deg,var(--gold-lt),var(--gold))", color: "#231703", font: "700 15px var(--font-jakarta)", cursor: status === "loading" ? "not-allowed" : "pointer", transition: "opacity .2s" }}
+      >
+        {status === "loading" ? "Sending…" : "Send Message"}
+      </button>
+    </form>
+  );
+}

@@ -1,16 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-gold: #c4922b;
-  --color-gold-lt: #e3b65a;
-  --color-green: #1f7a43;
-  --color-green-deep: #0e3a24;
-  --color-ink: #15241c;
-  --color-body: #586b60;
-  --color-muted: #8a9a90;
-  --color-line: #eceff0;
-  --color-surface: #f7f9f7;
-
+  --color-gold: var(--gold);
+  --color-gold-lt: var(--gold-lt);
+  --color-green: var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
   --font-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-grotesk: "Space Grotesk", monospace;
 }
@@ -63,4 +62,24 @@ a {
   0% { opacity: 0.5; }
   50% { opacity: 1; }
   100% { opacity: 0.5; }
+}
+
+/* Responsive nav */
+.nav-desktop { display: flex; }
+.nav-mobile-btn { display: none; }
+.mobile-menu-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: #fff;
+  flex-direction: column;
+  padding: 24px clamp(18px,4vw,40px);
+  gap: 0;
+  overflow-y: auto;
+}
+.mobile-menu-overlay.open { display: flex; }
+@media (max-width: 767px) {
+  .nav-desktop { display: none !important; }
+  .nav-mobile-btn { display: flex !important; }
 }
