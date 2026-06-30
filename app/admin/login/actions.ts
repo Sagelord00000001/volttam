@@ -15,7 +15,8 @@ export async function loginAction(_prevState: unknown, formData: FormData) {
     return { error: 'Email and password are required.' };
   }
 
-  const user = db.select().from(adminUsers).where(eq(adminUsers.email, email)).get();
+  const rows = await db.select().from(adminUsers).where(eq(adminUsers.email, email));
+  const user = rows[0];
 
   if (!user || !(await verifyPassword(password, user.passwordHash))) {
     return { error: 'Invalid email or password.' };

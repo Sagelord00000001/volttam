@@ -10,13 +10,12 @@ export async function updateEnquiryStatus(_prevState: unknown, formData: FormDat
   const status = formData.get('status') as string;
   const notes = formData.get('notes') as string;
 
-  db.update(enquiries)
+  await db.update(enquiries)
     .set({
       status,
       notes: notes?.trim() || undefined,
     })
-    .where(eq(enquiries.id, id))
-    .run();
+    .where(eq(enquiries.id, id));
 
   revalidatePath('/admin/enquiries');
   revalidatePath(`/admin/enquiries/${id}`);
@@ -24,7 +23,7 @@ export async function updateEnquiryStatus(_prevState: unknown, formData: FormDat
 
 export async function deleteEnquiry(_prevState: unknown, formData: FormData) {
   const id = parseInt(formData.get('id') as string);
-  db.delete(enquiries).where(eq(enquiries.id, id)).run();
+  await db.delete(enquiries).where(eq(enquiries.id, id));
   revalidatePath('/admin/enquiries');
   redirect('/admin/enquiries');
 }

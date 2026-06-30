@@ -1,10 +1,8 @@
-// ── NEON SWITCH: change sqliteTable → pgTable
-// ── and: import { pgTable, text, integer, boolean } from 'drizzle-orm/pg-core'
-import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
+import { pgTable, text, integer, boolean, serial, timestamp } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 
-export const properties = sqliteTable('properties', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const properties = pgTable('properties', {
+  id: serial('id').primaryKey(),
   slug: text('slug').unique().notNull(),
   name: text('name').notNull(),
   status: text('status').notNull(),
@@ -22,13 +20,13 @@ export const properties = sqliteTable('properties', {
   overlay: text('overlay'),
   features: text('features').notNull().default('[]'),
   gallery: text('gallery').notNull().default('[]'),
-  published: integer('published', { mode: 'boolean' }).notNull().default(true),
-  createdAt: integer('created_at', { mode: 'timestamp' }).notNull().default(sql`(strftime('%s','now'))`),
-  updatedAt: integer('updated_at', { mode: 'timestamp' }).notNull().default(sql`(strftime('%s','now'))`),
+  published: boolean('published').notNull().default(true),
+  createdAt: timestamp('created_at').notNull().default(sql`now()`),
+  updatedAt: timestamp('updated_at').notNull().default(sql`now()`),
 });
 
-export const paintProducts = sqliteTable('paint_products', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const paintProducts = pgTable('paint_products', {
+  id: serial('id').primaryKey(),
   productId: text('product_id').unique().notNull(),
   name: text('name').notNull(),
   desc: text('desc').notNull(),
@@ -36,13 +34,13 @@ export const paintProducts = sqliteTable('paint_products', {
   price: text('price').notNull(),
   gradient: text('gradient').notNull(),
   features: text('features').notNull().default('[]'),
-  published: integer('published', { mode: 'boolean' }).notNull().default(true),
-  createdAt: integer('created_at', { mode: 'timestamp' }).notNull().default(sql`(strftime('%s','now'))`),
-  updatedAt: integer('updated_at', { mode: 'timestamp' }).notNull().default(sql`(strftime('%s','now'))`),
+  published: boolean('published').notNull().default(true),
+  createdAt: timestamp('created_at').notNull().default(sql`now()`),
+  updatedAt: timestamp('updated_at').notNull().default(sql`now()`),
 });
 
-export const enquiries = sqliteTable('enquiries', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const enquiries = pgTable('enquiries', {
+  id: serial('id').primaryKey(),
   name: text('name').notNull(),
   email: text('email').notNull(),
   phone: text('phone'),
@@ -50,33 +48,33 @@ export const enquiries = sqliteTable('enquiries', {
   message: text('message').notNull(),
   status: text('status').notNull().default('new'),
   notes: text('notes'),
-  createdAt: integer('created_at', { mode: 'timestamp' }).notNull().default(sql`(strftime('%s','now'))`),
+  createdAt: timestamp('created_at').notNull().default(sql`now()`),
 });
 
-export const subscribers = sqliteTable('subscribers', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const subscribers = pgTable('subscribers', {
+  id: serial('id').primaryKey(),
   email: text('email').unique().notNull(),
   name: text('name'),
   status: text('status').notNull().default('active'),
-  createdAt: integer('created_at', { mode: 'timestamp' }).notNull().default(sql`(strftime('%s','now'))`),
+  createdAt: timestamp('created_at').notNull().default(sql`now()`),
 });
 
-export const testimonials = sqliteTable('testimonials', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const testimonials = pgTable('testimonials', {
+  id: serial('id').primaryKey(),
   name: text('name').notNull(),
   role: text('role').notNull(),
   quote: text('quote').notNull(),
   property: text('property'),
   avatar: text('avatar'),
-  visible: integer('visible', { mode: 'boolean' }).notNull().default(true),
-  createdAt: integer('created_at', { mode: 'timestamp' }).notNull().default(sql`(strftime('%s','now'))`),
-  updatedAt: integer('updated_at', { mode: 'timestamp' }).notNull().default(sql`(strftime('%s','now'))`),
+  visible: boolean('visible').notNull().default(true),
+  createdAt: timestamp('created_at').notNull().default(sql`now()`),
+  updatedAt: timestamp('updated_at').notNull().default(sql`now()`),
 });
 
-export const adminUsers = sqliteTable('admin_users', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const adminUsers = pgTable('admin_users', {
+  id: serial('id').primaryKey(),
   email: text('email').unique().notNull(),
   passwordHash: text('password_hash').notNull(),
   name: text('name').notNull(),
-  createdAt: integer('created_at', { mode: 'timestamp' }).notNull().default(sql`(strftime('%s','now'))`),
+  createdAt: timestamp('created_at').notNull().default(sql`now()`),
 });

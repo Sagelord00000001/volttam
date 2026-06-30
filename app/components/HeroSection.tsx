@@ -32,7 +32,6 @@ export default function HeroSection() {
   const loadfillRef = useRef<HTMLDivElement>(null);
   const loadbarRef = useRef<HTMLDivElement>(null);
   const badgeRef = useRef<HTMLDivElement>(null);
-  const badge2Ref = useRef<HTMLDivElement>(null);
   const h1bRef = useRef<HTMLSpanElement>(null);
   const subRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
@@ -59,7 +58,6 @@ export default function HeroSection() {
       if (ctaRef.current) { ctaRef.current.style.opacity = "1"; ctaRef.current.style.transform = "translateY(0)"; }
       if (statsRef.current) { statsRef.current.style.opacity = "1"; statsRef.current.style.transform = "translateY(0)"; }
       if (badgeRef.current) badgeRef.current.style.opacity = "1";
-      if (badge2Ref.current) badge2Ref.current.style.opacity = "1";
       if (pctRef.current) pctRef.current.textContent = "100%";
       if (knumRef.current) knumRef.current.textContent = "—";
       if (klabRef.current) klabRef.current.textContent = "READY TO MOVE IN";
@@ -127,7 +125,6 @@ export default function HeroSection() {
       if (pctRef.current)
         pctRef.current.textContent = Math.round(Math.min(100, pe * 100)) + "%";
       if (badgeRef.current) badgeRef.current.style.opacity = String(ss(0.86, 0.96, p));
-      if (badge2Ref.current) badge2Ref.current.style.opacity = String(ss(0.82, 0.94, p));
 
       const rev = (el: HTMLElement | null, o: number, ty: number) => {
         if (!el) return;
@@ -169,6 +166,7 @@ export default function HeroSection() {
       style={{ position: "relative", height: "300vh", background: "var(--bg)" }}
     >
       <div
+        className="hero-sticky"
         style={{
           position: "sticky",
           top: 0,
@@ -181,6 +179,7 @@ export default function HeroSection() {
         }}
       >
         <div
+          className="hero-inner"
           style={{
             maxWidth: 1240,
             margin: "0 auto",
@@ -193,7 +192,7 @@ export default function HeroSection() {
           }}
         >
           {/* Left copy */}
-          <div style={{ flex: "1 1 380px", minWidth: 300, maxWidth: 580 }}>
+          <div className="hero-text" style={{ flex: "1 1 380px", minWidth: 300, maxWidth: 580 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 22 }}>
               <span ref={knumRef} style={{ font: "700 12px var(--font-grotesk)", letterSpacing: ".12em", color: "var(--gold)" }}>01</span>
               <span style={{ width: 22, height: 1.5, background: "var(--gold)" }} />
@@ -206,7 +205,7 @@ export default function HeroSection() {
             <p ref={subRef} style={{ margin: "22px 0 0", maxWidth: 440, font: "500 clamp(15px,1.5vw,17px)/1.6 var(--font-jakarta)", color: "var(--body)", opacity: 0 }}>
               One brand for premium paint and landmark real estate. Engineered, primed and finished to a standard that lasts.
             </p>
-            <div ref={ctaRef} style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 30, opacity: 0 }}>
+            <div ref={ctaRef} className="hero-cta" style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 30, opacity: 0 }}>
               <Link href="#properties" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "15px 24px", borderRadius: 14, background: "linear-gradient(180deg,var(--gold-lt),var(--gold))", color: "#231703", font: "700 15px var(--font-jakarta)", boxShadow: "0 12px 26px -10px rgba(196,146,43,.55)" }}>
                 Explore Properties →
               </Link>
@@ -233,8 +232,9 @@ export default function HeroSection() {
           </div>
 
           {/* Right frame card */}
-          <div style={{ flex: "1 1 380px", minWidth: 300, display: "flex", justifyContent: "center" }}>
+          <div className="hero-img-col" style={{ flex: "1 1 380px", minWidth: 300, display: "flex", justifyContent: "center" }}>
             <div
+              className="hero-card"
               style={{
                 position: "relative",
                 width: "min(440px,86vw)",
@@ -274,16 +274,6 @@ export default function HeroSection() {
                 <div style={{ font: "600 8px var(--font-grotesk)", letterSpacing: ".2em", color: "rgba(255,255,255,.6)", marginTop: 3 }}>BUILT</div>
               </div>
 
-              {/* Property label */}
-              <div ref={badge2Ref} style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "46px 16px 16px", background: "linear-gradient(180deg,transparent,rgba(8,26,16,.78))", opacity: 0 }}>
-                <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12 }}>
-                  <div>
-                    <div style={{ font: "800 18px var(--font-jakarta)", color: "#fff" }}>Skyline Twin Duplex</div>
-                    <div style={{ font: "500 12px var(--font-jakarta)", color: "rgba(255,255,255,.72)", marginTop: 2 }}>Lekki Phase 1, Lagos</div>
-                  </div>
-                  <div style={{ padding: "8px 13px", borderRadius: 12, background: "linear-gradient(180deg,var(--gold-lt),var(--gold))", font: "800 15px var(--font-jakarta)", color: "#231703", whiteSpace: "nowrap" }}>₦450M</div>
-                </div>
-              </div>
             </div>
           </div>
         </div>

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { getPublishedProperties } from "@/lib/queries";
 import ProtectedImage from "@/app/components/ProtectedImage";
 
-export default function PropertiesSection() {
-  const properties = getPublishedProperties();
+export default async function PropertiesSection() {
+  const properties = await getPublishedProperties();
   const property = properties[0];
   if (!property) return null;
 
@@ -57,6 +57,7 @@ export default function PropertiesSection() {
             src={property.img}
             alt={property.name}
             fill
+            sizes="(max-width: 767px) 100vw, calc(50vw - 32px)"
             style={{ objectFit: "cover", objectPosition: property.imgPos }}
           />
         </div>

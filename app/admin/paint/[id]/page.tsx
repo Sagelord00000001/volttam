@@ -11,11 +11,11 @@ export default async function EditPaintPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const product = db
+  const rows = await db
     .select()
     .from(paintProducts)
-    .where(eq(paintProducts.id, parseInt(id)))
-    .get();
+    .where(eq(paintProducts.id, parseInt(id)));
+  const product = rows[0];
 
   if (!product) notFound();
 

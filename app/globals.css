@@ -83,3 +83,15 @@ a {
   .nav-desktop { display: none !important; }
   .nav-mobile-btn { display: flex !important; }
 }
+
+/* Hero section mobile */
+@media (max-width: 767px) {
+  /* alignItems:center pushes content above viewport when stacked height > 100vh — anchor to top instead so padding-top clears the header */
+  .hero-sticky  { align-items: flex-start !important; }
+  .hero-inner   { padding-top: 80px !important; gap: 20px !important; }
+  .hero-text    { min-width: 0 !important; order: 2; }
+  .hero-img-col { min-width: 0 !important; order: 1; }
+  .hero-card    { aspect-ratio: 4/3 !important; }
+  .hero-cta     { flex-direction: column !important; }
+  .hero-cta a   { justify-content: center !important; width: 100% !important; box-sizing: border-box !important; }
+}

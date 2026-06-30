@@ -71,20 +71,19 @@ export default async function EnquiryDetailPage({
 }) {
   const { id } = await params;
 
-  const enquiry = db
+  const rows = await db
     .select()
     .from(enquiries)
-    .where(eq(enquiries.id, Number(id)))
-    .get();
+    .where(eq(enquiries.id, Number(id)));
+  const enquiry = rows[0];
 
   if (!enquiry) notFound();
 
   // Auto-mark as read when viewing
   if (enquiry.status === 'new') {
-    db.update(enquiries)
+    await db.update(enquiries)
       .set({ status: 'read' })
-      .where(eq(enquiries.id, Number(id)))
-      .run();
+      .where(eq(enquiries.id, Number(id)));
     revalidatePath('/admin/enquiries');
     enquiry.status = 'read';
   }

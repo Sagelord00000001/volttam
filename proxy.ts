@@ -26,7 +26,8 @@ export async function proxy(request: NextRequest) {
   if (pathname.startsWith('/assets/')) {
     const referer = request.headers.get('referer') ?? '';
     const origin = request.nextUrl.origin;
-    if (!referer.startsWith(origin)) {
+    // Only block cross-origin hotlinks; allow empty referer (used by Next.js image optimisation and direct server-side fetches)
+    if (referer && !referer.startsWith(origin)) {
       return new NextResponse('Forbidden', { status: 403 });
     }
   }

@@ -10,7 +10,7 @@ export async function createTestimonial(
   formData: FormData,
 ) {
   try {
-    db.insert(testimonials)
+    await db.insert(testimonials)
       .values({
         name:     (formData.get('name') as string).trim(),
         role:     (formData.get('role') as string).trim(),
@@ -18,8 +18,7 @@ export async function createTestimonial(
         property: (formData.get('property') as string)?.trim() || undefined,
         avatar:   (formData.get('avatar') as string)?.trim() || undefined,
         visible:  formData.get('visible') === 'true',
-      })
-      .run();
+      });
   } catch (e) {
     return { error: e instanceof Error ? e.message : 'Failed to create testimonial' };
   }
@@ -33,7 +32,7 @@ export async function updateTestimonial(
 ) {
   const id = parseInt(formData.get('id') as string);
   try {
-    db.update(testimonials)
+    await db.update(testimonials)
       .set({
         name:     (formData.get('name') as string).trim(),
         role:     (formData.get('role') as string).trim(),
@@ -42,8 +41,7 @@ export async function updateTestimonial(
         avatar:   (formData.get('avatar') as string)?.trim() || undefined,
         visible:  formData.get('visible') === 'true',
       })
-      .where(eq(testimonials.id, id))
-      .run();
+      .where(eq(testimonials.id, id));
   } catch (e) {
     return { error: e instanceof Error ? e.message : 'Failed to update testimonial' };
   }
@@ -56,7 +54,7 @@ export async function deleteTestimonialById(
   formData: FormData,
 ) {
   const id = parseInt(formData.get('id') as string);
-  db.delete(testimonials).where(eq(testimonials.id, id)).run();
+  await db.delete(testimonials).where(eq(testimonials.id, id));
   revalidatePath('/admin/testimonials');
   redirect('/admin/testimonials');
 }
@@ -67,9 +65,8 @@ export async function toggleTestimonialVisibility(
 ) {
   const id = parseInt(formData.get('id') as string);
   const visible = formData.get('visible') === 'true';
-  db.update(testimonials)
+  await db.update(testimonials)
     .set({ visible: !visible })
-    .where(eq(testimonials.id, id))
-    .run();
+    .where(eq(testimonials.id, id));
   revalidatePath('/admin/testimonials');
 }

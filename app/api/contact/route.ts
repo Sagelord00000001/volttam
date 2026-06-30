@@ -81,13 +81,13 @@ export async function POST(request: NextRequest) {
 
     // Save to database
     try {
-      db.insert(enquiries).values({
+      await db.insert(enquiries).values({
         name: name.trim(),
         email: email.trim(),
         phone: body.phone?.trim() || undefined,
         subject: subject.trim(),
         message: message.trim(),
-      }).run();
+      });
     } catch (dbErr) {
       console.error('[Volttam] Failed to save enquiry to DB:', dbErr);
       // Don't block email sending if DB fails

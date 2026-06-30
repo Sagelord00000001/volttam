@@ -1,7 +1,7 @@
 import { getPublishedTestimonials } from "@/lib/queries";
 
-export default function TestimonialsSection() {
-  const testimonials = getPublishedTestimonials();
+export default async function TestimonialsSection() {
+  const testimonials = await getPublishedTestimonials();
 
   return (
     <section style={{ background: "var(--surface)", borderTop: "1px solid var(--line)" }}>

@@ -53,11 +53,10 @@ export default async function EnquiriesPage({
   const { status } = await searchParams;
   const filter = (status as StatusFilter) || 'all';
 
-  const allEnquiries: Enquiry[] = db
+  const allEnquiries: Enquiry[] = await db
     .select()
     .from(enquiries)
-    .orderBy(desc(enquiries.createdAt))
-    .all();
+    .orderBy(desc(enquiries.createdAt));
 
   const filtered =
     filter === 'all'

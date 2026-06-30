@@ -4,8 +4,8 @@ import { properties } from '@/db/schema';
 import { desc } from 'drizzle-orm';
 import type { CSSProperties } from 'react';
 
-export default function PropertiesPage() {
-  const items = db.select().from(properties).orderBy(desc(properties.createdAt)).all();
+export default async function PropertiesPage() {
+  const items = await db.select().from(properties).orderBy(desc(properties.createdAt));
 
   const thStyle: CSSProperties = {
     textAlign: 'left',

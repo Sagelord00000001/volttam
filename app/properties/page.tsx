@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description: "Browse Volttam's landmark residential developments across Lagos. Ready-to-move and off-plan homes, finished to an uncompromising standard.",
 };
 
-export default function PropertiesPage() {
-  const properties = getPublishedProperties();
+export default async function PropertiesPage() {
+  const properties = await getPublishedProperties();
   return (
     <>
       <Header />

@@ -23,7 +23,7 @@ export default function Footer() {
       >
         {/* Brand */}
         <div style={{ flex: "1 1 280px", minWidth: 240 }}>
-          <Image src="/assets/logo-lockup.png" alt="Volttam — Built Strong, Built Volttam" width={160} height={64} style={{ height: 64, width: "auto", display: "block" }} />
+          <Image src="/assets/logo-lockup.png" alt="Volttam — Built Strong, Built Volttam" width={113} height={64} style={{ display: "block" }} />
           <p style={{ margin: "18px 0 0", font: "500 14px/1.6 var(--font-jakarta)", color: "rgba(255,255,255,.62)", maxWidth: 300 }}>
             Premium paint solutions and landmark real estate, under one trusted brand.
           </p>

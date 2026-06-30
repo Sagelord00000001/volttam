@@ -56,9 +56,9 @@ export default function Header() {
               <Image
                 src="/assets/logo-mark.png"
                 alt="Volttam"
-                width={68}
+                width={40}
                 height={17}
-                style={{ height: 17, width: "auto", display: "block" }}
+                style={{ display: "block" }}
               />
             </span>
           </Link>
@@ -123,7 +123,6 @@ export default function Header() {
               background: "var(--surface)",
               border: "1px solid var(--line)",
               cursor: "pointer",
-              display: "none",
               alignItems: "center",
               justifyContent: "center",
               flexShrink: 0,

@@ -41,7 +41,7 @@ function parsePropertyFields(formData: FormData) {
 
 export async function createProperty(_prevState: unknown, formData: FormData) {
   try {
-    db.insert(properties).values(parsePropertyFields(formData)).run();
+    await db.insert(properties).values(parsePropertyFields(formData));
   } catch (e) {
     return { error: e instanceof Error ? e.message : 'Failed to create property' };
   }
@@ -53,10 +53,9 @@ export async function createProperty(_prevState: unknown, formData: FormData) {
 export async function updateProperty(_prevState: unknown, formData: FormData) {
   const id = parseInt(formData.get('id') as string);
   try {
-    db.update(properties)
+    await db.update(properties)
       .set(parsePropertyFields(formData))
-      .where(eq(properties.id, id))
-      .run();
+      .where(eq(properties.id, id));
   } catch (e) {
     return { error: e instanceof Error ? e.message : 'Failed to update property' };
   }
@@ -67,7 +66,7 @@ export async function updateProperty(_prevState: unknown, formData: FormData) {
 
 export async function deletePropertyById(formData: FormData) {
   const id = parseInt(formData.get('id') as string);
-  db.delete(properties).where(eq(properties.id, id)).run();
+  await db.delete(properties).where(eq(properties.id, id));
   revalidatePath('/admin/properties');
   revalidatePath('/properties');
   redirect('/admin/properties');

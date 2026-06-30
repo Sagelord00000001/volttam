@@ -53,11 +53,10 @@ const thStyle: CSSProperties = {
 };
 
 export default async function SubscribersPage() {
-  const allSubscribers: Subscriber[] = db
+  const allSubscribers: Subscriber[] = await db
     .select()
     .from(subscribers)
-    .orderBy(desc(subscribers.createdAt))
-    .all();
+    .orderBy(desc(subscribers.createdAt));
 
   const activeCount = allSubscribers.filter((s) => s.status === 'active').length;
   const totalCount = allSubscribers.length;

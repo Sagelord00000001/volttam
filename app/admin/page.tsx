@@ -66,23 +66,21 @@ function StatCard({
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
-export default function AdminDashboard() {
-  // Synchronous DB queries (better-sqlite3)
-  const propCount    = db.select({ total: count() }).from(properties).get()?.total ?? 0;
-  const paintCount   = db.select({ total: count() }).from(paintProducts).get()?.total ?? 0;
-  const enquiryCount = db.select({ total: count() }).from(enquiries).get()?.total ?? 0;
-  const subCount     = db.select({ total: count() }).from(subscribers).get()?.total ?? 0;
-  const newEnquiries = db
-    .select({ total: count() })
-    .from(enquiries)
-    .where(eq(enquiries.status, 'new'))
-    .get()?.total ?? 0;
-  const recentEnquiries = db
-    .select()
-    .from(enquiries)
-    .orderBy(desc(enquiries.createdAt))
-    .limit(5)
-    .all();
+export default async function AdminDashboard() {
+  const [propCountRow, paintCountRow, enquiryCountRow, subCountRow, newEnquiriesRow, recentEnquiries] =
+    await Promise.all([
+      db.select({ total: count() }).from(properties),
+      db.select({ total: count() }).from(paintProducts),
+      db.select({ total: count() }).from(enquiries),
+      db.select({ total: count() }).from(subscribers),
+      db.select({ total: count() }).from(enquiries).where(eq(enquiries.status, 'new')),
+      db.select().from(enquiries).orderBy(desc(enquiries.createdAt)).limit(5),
+    ]);
+  const propCount    = propCountRow[0]?.total ?? 0;
+  const paintCount   = paintCountRow[0]?.total ?? 0;
+  const enquiryCount = enquiryCountRow[0]?.total ?? 0;
+  const subCount     = subCountRow[0]?.total ?? 0;
+  const newEnquiries = newEnquiriesRow[0]?.total ?? 0;
 
   return (
     <div style={{ padding: '32px 40px', fontFamily: 'var(--font-jakarta)' }}>

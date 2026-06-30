@@ -28,6 +28,7 @@ export default function PropertyGallery({ images, altPrefix }: Props) {
           src={images[active]}
           alt={`${altPrefix} — image ${active + 1}`}
           fill
+          sizes="(max-width: 767px) 100vw, (max-width: 1240px) 60vw, 740px"
           style={{ objectFit: "cover", objectPosition: "center" }}
           priority={active === 0}
         />
@@ -89,7 +90,7 @@ export default function PropertyGallery({ images, altPrefix }: Props) {
                 transition: "border-color .2s",
               }}
             >
-              <ProtectedImage src={src} alt={`${altPrefix} thumbnail ${i + 1}`} fill style={{ objectFit: "cover" }} />
+              <ProtectedImage src={src} alt={`${altPrefix} thumbnail ${i + 1}`} fill sizes="120px" style={{ objectFit: "cover" }} />
             </button>
           ))}
         </div>

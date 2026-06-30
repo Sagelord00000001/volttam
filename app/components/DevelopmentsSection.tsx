@@ -90,6 +90,7 @@ export default function DevelopmentsSection() {
                   src={p.img}
                   alt={p.name}
                   fill
+                  sizes="(max-width: 767px) 100vw, (max-width: 1240px) calc(33vw - 24px), 380px"
                   style={{ objectFit: "cover", objectPosition: p.imgPos }}
                 />
                 {p.overlay && (

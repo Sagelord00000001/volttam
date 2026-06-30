@@ -26,7 +26,7 @@ function parsePaintFields(formData: FormData) {
 
 export async function createPaint(_prevState: unknown, formData: FormData) {
   try {
-    db.insert(paintProducts).values(parsePaintFields(formData)).run();
+    await db.insert(paintProducts).values(parsePaintFields(formData));
   } catch (e) {
     return { error: e instanceof Error ? e.message : 'Failed to create paint product' };
   }
@@ -38,10 +38,9 @@ export async function createPaint(_prevState: unknown, formData: FormData) {
 export async function updatePaint(_prevState: unknown, formData: FormData) {
   const id = parseInt(formData.get('id') as string);
   try {
-    db.update(paintProducts)
+    await db.update(paintProducts)
       .set(parsePaintFields(formData))
-      .where(eq(paintProducts.id, id))
-      .run();
+      .where(eq(paintProducts.id, id));
   } catch (e) {
     return { error: e instanceof Error ? e.message : 'Failed to update paint product' };
   }
@@ -52,7 +51,7 @@ export async function updatePaint(_prevState: unknown, formData: FormData) {
 
 export async function deletePaintById(formData: FormData) {
   const id = parseInt(formData.get('id') as string);
-  db.delete(paintProducts).where(eq(paintProducts.id, id)).run();
+  await db.delete(paintProducts).where(eq(paintProducts.id, id));
   revalidatePath('/admin/paint');
   revalidatePath('/paint');
   redirect('/admin/paint');

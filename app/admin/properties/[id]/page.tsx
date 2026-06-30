@@ -10,11 +10,11 @@ export default async function EditPropertyPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const property = db
+  const rows = await db
     .select()
     .from(properties)
-    .where(eq(properties.id, parseInt(id)))
-    .get();
+    .where(eq(properties.id, parseInt(id)));
+  const property = rows[0];
 
   if (!property) notFound();
 

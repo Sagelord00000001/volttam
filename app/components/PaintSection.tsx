@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { getPaintProducts } from "@/lib/queries";
 
-export default function PaintSection() {
-  const products = getPaintProducts();
+export default async function PaintSection() {
+  const products = await getPaintProducts();
 
   return (
     <section

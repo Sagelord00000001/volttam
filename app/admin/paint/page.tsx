@@ -4,8 +4,8 @@ import { paintProducts } from '@/db/schema';
 import { desc } from 'drizzle-orm';
 import type { CSSProperties } from 'react';
 
-export default function PaintPage() {
-  const items = db.select().from(paintProducts).orderBy(desc(paintProducts.createdAt)).all();
+export default async function PaintPage() {
+  const items = await db.select().from(paintProducts).orderBy(desc(paintProducts.createdAt));
 
   const thStyle: CSSProperties = {
     textAlign: 'left',

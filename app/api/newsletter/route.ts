@@ -11,10 +11,10 @@ export async function POST(request: NextRequest) {
     }
 
     try {
-      db.insert(subscribers).values({
+      await db.insert(subscribers).values({
         email: email.trim().toLowerCase(),
         name: name?.trim() || undefined,
-      }).onConflictDoNothing().run();
+      }).onConflictDoNothing();
     } catch (dbErr) {
       console.error('[Volttam] Failed to save subscriber to DB:', dbErr);
     }

@@ -36,11 +36,10 @@ const thStyle: CSSProperties = {
 };
 
 export default async function TestimonialsPage() {
-  const allTestimonials: Testimonial[] = db
+  const allTestimonials: Testimonial[] = await db
     .select()
     .from(testimonials)
-    .orderBy(desc(testimonials.createdAt))
-    .all();
+    .orderBy(desc(testimonials.createdAt));
 
   const boundToggleVisibility = toggleTestimonialVisibility.bind(null, null);
 

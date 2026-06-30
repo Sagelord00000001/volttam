@@ -1,4 +1,3 @@
-// lib/queries.ts
 import { db } from '@/db';
 import { properties, paintProducts, testimonials } from '@/db/schema';
 import { eq } from 'drizzle-orm';
@@ -47,8 +46,8 @@ export type TestimonialRow = {
   visible: boolean;
 };
 
-export function getPublishedProperties(): PropertyRow[] {
-  const rows = db.select().from(properties).where(eq(properties.published, true)).all();
+export async function getPublishedProperties(): Promise<PropertyRow[]> {
+  const rows = await db.select().from(properties).where(eq(properties.published, true));
   return rows.map((r) => ({
     ...r,
     features: JSON.parse(r.features) as string[],
@@ -56,8 +55,9 @@ export function getPublishedProperties(): PropertyRow[] {
   }));
 }
 
-export function getPropertyBySlug(slug: string): PropertyRow | undefined {
-  const row = db.select().from(properties).where(eq(properties.slug, slug)).get();
+export async function getPropertyBySlug(slug: string): Promise<PropertyRow | undefined> {
+  const rows = await db.select().from(properties).where(eq(properties.slug, slug));
+  const row = rows[0];
   if (!row) return undefined;
   return {
     ...row,
@@ -66,14 +66,14 @@ export function getPropertyBySlug(slug: string): PropertyRow | undefined {
   };
 }
 
-export function getPaintProducts(): PaintProductRow[] {
-  const rows = db.select().from(paintProducts).where(eq(paintProducts.published, true)).all();
+export async function getPaintProducts(): Promise<PaintProductRow[]> {
+  const rows = await db.select().from(paintProducts).where(eq(paintProducts.published, true));
   return rows.map((r) => ({
     ...r,
     features: JSON.parse(r.features) as string[],
   }));
 }
 
-export function getPublishedTestimonials(): TestimonialRow[] {
-  return db.select().from(testimonials).where(eq(testimonials.visible, true)).all();
+export async function getPublishedTestimonials(): Promise<TestimonialRow[]> {
+  return db.select().from(testimonials).where(eq(testimonials.visible, true));
 }

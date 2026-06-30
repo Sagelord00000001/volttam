@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   description: "Professional-grade paint finishes — screeding, emulsion, matt and satin. The same coatings that finish every Volttam residence, available for your own projects.",
 };
 
-export default function PaintPage() {
-  const paintProducts = getPaintProducts();
+export default async function PaintPage() {
+  const paintProducts = await getPaintProducts();
   return (
     <>
       <Header />

@@ -11,6 +11,6 @@ export async function toggleSubscriberStatus(
   const id = parseInt(formData.get('id') as string);
   const currentStatus = formData.get('currentStatus') as string;
   const newStatus = currentStatus === 'active' ? 'unsubscribed' : 'active';
-  db.update(subscribers).set({ status: newStatus }).where(eq(subscribers.id, id)).run();
+  await db.update(subscribers).set({ status: newStatus }).where(eq(subscribers.id, id));
   revalidatePath('/admin/subscribers');
 }

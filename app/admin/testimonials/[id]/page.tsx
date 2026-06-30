@@ -12,11 +12,11 @@ export default async function EditTestimonialPage({
 }) {
   const { id } = await params;
 
-  const testimonial = db
+  const rows = await db
     .select()
     .from(testimonials)
-    .where(eq(testimonials.id, Number(id)))
-    .get();
+    .where(eq(testimonials.id, Number(id)));
+  const testimonial = rows[0];
 
   if (!testimonial) notFound();
 
