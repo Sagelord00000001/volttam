@@ -2,15 +2,10 @@ import path from 'path';
 // Load .env.local so the script works standalone (tsx doesn't auto-load it)
 try { process.loadEnvFile(path.join(process.cwd(), '.env.local')); } catch {}
 
-import Database from 'better-sqlite3';
-import { drizzle } from 'drizzle-orm/better-sqlite3';
+import { db } from './index';
 import * as schema from './schema';
 import { properties as propData, paintProducts as paintData, testimonials as testimonialsData } from '../app/lib/data';
 import bcrypt from 'bcryptjs';
-
-const sqlite = new Database(path.join(process.cwd(), 'local.db'));
-sqlite.pragma('journal_mode = WAL');
-const db = drizzle(sqlite, { schema });
 
 async function seed() {
   console.log('🌱 Seeding Volttam database...\n');
@@ -26,16 +21,16 @@ async function seed() {
   }
   const passwordHash = await bcrypt.hash(adminPassword, 12);
 
-  db.insert(schema.adminUsers).values({
+  await db.insert(schema.adminUsers).values({
     email: adminEmail,
     passwordHash,
     name: 'Volttam Admin',
-  }).onConflictDoNothing().run();
+  }).onConflictDoNothing();
   console.log(`✅ Admin user: ${adminEmail}`);
 
   // Properties
   for (const p of propData) {
-    db.insert(schema.properties).values({
+    await db.insert(schema.properties).values({
       slug: p.slug,
       name: p.name,
       status: p.status,
@@ -53,13 +48,13 @@ async function seed() {
       overlay: p.overlay ?? undefined,
       features: JSON.stringify(p.features),
       gallery: JSON.stringify(p.gallery),
-    }).onConflictDoNothing().run();
+    }).onConflictDoNothing();
   }
   console.log(`✅ ${propData.length} properties seeded`);
 
   // Paint products
   for (const p of paintData) {
-    db.insert(schema.paintProducts).values({
+    await db.insert(schema.paintProducts).values({
       productId: p.id,
       name: p.name,
       desc: p.desc,
@@ -67,19 +62,19 @@ async function seed() {
       price: p.price,
       gradient: p.gradient,
       features: JSON.stringify(p.features),
-    }).onConflictDoNothing().run();
+    }).onConflictDoNothing();
   }
   console.log(`✅ ${paintData.length} paint products seeded`);
 
   // Testimonials
   for (const t of testimonialsData) {
-    db.insert(schema.testimonials).values({
+    await db.insert(schema.testimonials).values({
       name: t.name,
       role: t.role,
       quote: t.quote,
       property: t.property ?? undefined,
       avatar: t.avatar ?? undefined,
-    }).onConflictDoNothing().run();
+    }).onConflictDoNothing();
   }
   console.log(`✅ ${testimonialsData.length} testimonials seeded`);
 

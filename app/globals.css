@@ -64,6 +64,13 @@ a {
   100% { opacity: 0.5; }
 }
 
+/* Loading skeletons — reused across public and admin pages */
+.skeleton {
+  background: var(--line);
+  border-radius: 8px;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
 /* Responsive nav */
 .nav-desktop { display: flex; }
 .nav-mobile-btn { display: none; }

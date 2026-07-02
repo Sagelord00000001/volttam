@@ -56,9 +56,9 @@ export default function Footer() {
         <div style={{ flex: "0 1 210px", minWidth: 180 }}>
           <div style={{ font: "700 12px var(--font-grotesk)", letterSpacing: ".16em", color: "#fff", marginBottom: 16 }}>CONTACT</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 11, font: "500 14px var(--font-jakarta)", color: "rgba(255,255,255,.66)" }}>
-            <span>+234 812 345 6789</span>
+            <span>+234 812 694 9927</span>
             <span>hello@volttam.com</span>
-            <span>123 Admiralty Way, Lekki,<br />Lagos, Nigeria</span>
+            <span>Beside Lekki Gardens Phase 4,<br />Ajah, Lekki-Epe Expressway, Lagos</span>
           </div>
           {/* Social links */}
           <div style={{ display: "flex", gap: 10, marginTop: 20 }}>

@@ -90,15 +90,15 @@ export default function RootLayout({
     logo: `${homesUrl}/assets/logo-lockup.png`,
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+234-812-345-6789",
+      telephone: "+234-812-694-9927",
       contactType: "customer service",
       areaServed: "NG",
       availableLanguage: "English",
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "123 Admiralty Way, Lekki",
-      addressLocality: "Lagos",
+      streetAddress: "Beside Lekki Gardens Phase 4, Lekki-Epe Expressway",
+      addressLocality: "Ajah, Lagos",
       addressCountry: "NG",
     },
     sameAs: [sisterSiteUrl],

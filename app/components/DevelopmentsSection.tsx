@@ -1,45 +1,18 @@
 import Image from "next/image";
+import { getPublishedProperties } from "@/lib/queries";
 
-const properties = [
-  {
-    img: "/assets/building-hero.jpg",
-    imgPos: "center 30%",
-    name: "Skyline Twin Duplex",
-    status: "READY",
-    statusStyle: { color: "var(--green)", background: "rgba(31,122,67,.1)" },
-    location: "Lekki Phase 1, Lagos",
-    price: "₦450M",
-    beds: 5,
-    baths: 6,
-    overlay: null,
-  },
-  {
-    img: "/assets/building-3.png",
-    imgPos: "center 18%",
-    name: "Cove Terraces",
-    status: "SELLING",
-    statusStyle: { color: "var(--gold)", background: "rgba(196,146,43,.12)" },
-    location: "Ikoyi, Lagos",
-    price: "₦620M",
-    beds: 4,
-    baths: 5,
-    overlay: null,
-  },
-  {
-    img: "/assets/building-sketch.png",
-    imgPos: "center 28%",
-    name: "Aurora Heights",
-    status: "Q4 2026",
-    statusStyle: { color: "var(--body)", background: "var(--surface)" },
-    location: "Victoria Island, Lagos",
-    price: "From ₦380M",
-    beds: null,
-    baths: null,
-    overlay: "IN CONSTRUCTION",
-  },
-];
+const STATUS_STYLE: Record<string, { color: string; background: string }> = {
+  green: { color: "var(--green)", background: "rgba(31,122,67,.1)" },
+  gold: { color: "var(--gold)", background: "rgba(196,146,43,.12)" },
+  muted: { color: "var(--body)", background: "var(--surface)" },
+};
 
-export default function DevelopmentsSection() {
+export default async function DevelopmentsSection() {
+  const allProperties = await getPublishedProperties();
+  // Skip the first listing — it's already shown as the featured property above this section.
+  const properties = allProperties.length > 1 ? allProperties.slice(1, 4) : allProperties.slice(0, 3);
+  if (properties.length === 0) return null;
+
   return (
     <section style={{ background: "var(--surface)", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
       <div
@@ -76,7 +49,7 @@ export default function DevelopmentsSection() {
         >
           {properties.map((p) => (
             <div
-              key={p.name}
+              key={p.id}
               style={{
                 background: "#fff",
                 border: "1px solid var(--line)",
@@ -121,10 +94,10 @@ export default function DevelopmentsSection() {
                       letterSpacing: ".12em",
                       padding: "5px 9px",
                       borderRadius: 20,
-                      ...p.statusStyle,
+                      ...(STATUS_STYLE[p.statusColor] ?? STATUS_STYLE.muted),
                     }}
                   >
-                    {p.status}
+                    {p.statusLabel}
                   </span>
                 </div>
                 <div style={{ font: "500 13px var(--font-jakarta)", color: "var(--muted)", marginTop: 5 }}>{p.location}</div>

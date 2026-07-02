@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 };
 
 const contactDetails = [
-  { icon: "📞", label: "Phone", value: "+234 812 345 6789" },
+  { icon: "📞", label: "Phone", value: "+234 812 694 9927" },
   { icon: "✉", label: "Email", value: "hello@volttam.com" },
-  { icon: "📍", label: "Address", value: "123 Admiralty Way, Lekki, Lagos, Nigeria" },
+  { icon: "📍", label: "Address", value: "Beside Lekki Gardens Phase 4, Ajah, Lekki-Epe Expressway, Lagos" },
   { icon: "⏰", label: "Hours", value: "Mon–Fri 8am–6pm WAT" },
 ];
 
@@ -60,7 +60,7 @@ export default function ContactPage() {
               <div style={{ marginTop: 32, height: 220, borderRadius: 18, background: "var(--surface)", border: "1px solid var(--line)", display: "grid", placeItems: "center" }}>
                 <div style={{ textAlign: "center", color: "var(--muted)" }}>
                   <div style={{ fontSize: 32, marginBottom: 8 }}>📍</div>
-                  <div style={{ font: "500 13px var(--font-jakarta)" }}>123 Admiralty Way, Lekki</div>
+                  <div style={{ font: "500 13px var(--font-jakarta)" }}>Beside Lekki Gardens Phase 4, Ajah</div>
                 </div>
               </div>
             </div>

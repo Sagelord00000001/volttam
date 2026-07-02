@@ -130,7 +130,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                   Request Brochure
                 </Link>
                 <div style={{ marginTop: 20, paddingTop: 20, borderTop: "1px solid var(--line)", font: "500 13px var(--font-jakarta)", color: "var(--muted)" }}>
-                  <div>📞 +234 812 345 6789</div>
+                  <div>📞 +234 812 694 9927</div>
                   <div style={{ marginTop: 6 }}>✉ hello@volttam.com</div>
                 </div>
                 <PropertyShareButtons name={property.name} slug={property.slug} price={property.price} />
