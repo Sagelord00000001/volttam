@@ -15,9 +15,9 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const property = await getPropertyBySlug(slug);
-  if (!property) return { title: "Not Found — Volttam" };
+  if (!property) return { title: "Property Not Found" };
   return {
-    title: `${property.name} — Volttam`,
+    title: property.name,
     description: property.description,
   };
 }

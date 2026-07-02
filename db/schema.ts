@@ -76,5 +76,7 @@ export const adminUsers = pgTable('admin_users', {
   email: text('email').unique().notNull(),
   passwordHash: text('password_hash').notNull(),
   name: text('name').notNull(),
+  failedAttempts: integer('failed_attempts').notNull().default(0),
+  lockedUntil: timestamp('locked_until'),
   createdAt: timestamp('created_at').notNull().default(sql`now()`),
 });

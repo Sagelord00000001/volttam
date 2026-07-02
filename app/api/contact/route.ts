@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from '@/db';
 import { enquiries } from '@/db/schema';
+import { and, eq, gt } from 'drizzle-orm';
 
 interface ContactPayload {
   name: string;
@@ -44,7 +45,7 @@ async function sendEmail(payload: ContactPayload) {
     <p style="font-family:sans-serif;font-size:13px;color:#8a9a90">Sent from volttam.com contact form · ${new Date().toISOString()}</p>
   `;
 
-  await fetch("https://api.resend.com/emails", {
+  const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -58,6 +59,11 @@ async function sendEmail(payload: ContactPayload) {
       html,
     }),
   });
+
+  if (!res.ok) {
+    const errBody = await res.text().catch(() => '');
+    console.error(`[Volttam] Resend error ${res.status}:`, errBody);
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -79,25 +85,44 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Rate limit: same email can't submit more than once per 5 minutes
+    const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
+    const recent = await db
+      .select({ id: enquiries.id })
+      .from(enquiries)
+      .where(
+        and(
+          eq(enquiries.email, email.trim().toLowerCase()),
+          gt(enquiries.createdAt, fiveMinutesAgo),
+        )
+      )
+      .limit(1);
+
+    if (recent.length > 0) {
+      return NextResponse.json(
+        { success: false, error: "Please wait a few minutes before sending another message." },
+        { status: 429 }
+      );
+    }
+
     // Save to database
     try {
       await db.insert(enquiries).values({
         name: name.trim(),
-        email: email.trim(),
+        email: email.trim().toLowerCase(),
         phone: body.phone?.trim() || undefined,
         subject: subject.trim(),
         message: message.trim(),
       });
     } catch (dbErr) {
       console.error('[Volttam] Failed to save enquiry to DB:', dbErr);
-      // Don't block email sending if DB fails
     }
 
     await sendEmail(body);
 
     return NextResponse.json(
       { success: true, message: "Enquiry received. We will be in touch within 24 hours." },
-      { status: 200, headers: { "X-RateLimit-Limit": "10" } }
+      { status: 200 }
     );
   } catch {
     return NextResponse.json(

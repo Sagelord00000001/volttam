@@ -44,7 +44,7 @@ export default async function PropertiesPage() {
   }
 
   return (
-    <div style={{ padding: '32px 40px' }}>
+    <div className="admin-page">
       <div
         style={{
           display: 'flex',
@@ -73,14 +73,7 @@ export default async function PropertiesPage() {
         </Link>
       </div>
 
-      <div
-        style={{
-          background: '#fff',
-          borderRadius: 12,
-          border: '1px solid #e8ede9',
-          overflow: 'hidden',
-        }}
-      >
+      <div className="admin-table-wrap">
         {items.length === 0 ? (
           <div style={{ padding: 40, textAlign: 'center', color: '#8a9a90', fontSize: 14 }}>
             No properties yet.{' '}

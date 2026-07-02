@@ -3,7 +3,7 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy — Volttam",
+  title: "Cookie Policy",
 };
 
 const card: React.CSSProperties = {

@@ -121,7 +121,7 @@ export default function PropertyForm({ property }: PropertyFormProps) {
           </div>
 
           {/* Status key + Status label */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 20 }}>
+          <div className="admin-form-grid-2">
             <div>
               <label style={labelStyle} htmlFor="status">
                 Status Key
@@ -191,7 +191,7 @@ export default function PropertyForm({ property }: PropertyFormProps) {
         <div style={cardStyle}>
           <h2 style={cardTitleStyle}>Pricing &amp; Specs</h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 20 }}>
+          <div className="admin-form-grid-2">
             <div>
               <label style={labelStyle} htmlFor="price">
                 Price (full)
@@ -222,7 +222,7 @@ export default function PropertyForm({ property }: PropertyFormProps) {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
+          <div className="admin-form-grid-3">
             <div>
               <label style={labelStyle} htmlFor="beds">
                 Beds
@@ -286,7 +286,7 @@ export default function PropertyForm({ property }: PropertyFormProps) {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 20 }}>
+          <div className="admin-form-grid-2">
             <div>
               <label style={labelStyle} htmlFor="imgPos">
                 Image Position

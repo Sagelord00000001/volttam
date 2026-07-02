@@ -8,7 +8,7 @@ import { getPublishedProperties } from "@/lib/queries";
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: "Properties — Volttam",
+  title: "Properties for Sale in Lagos",
   description: "Browse Volttam's landmark residential developments across Lagos. Ready-to-move and off-plan homes, finished to an uncompromising standard.",
 };
 

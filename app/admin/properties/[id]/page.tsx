@@ -19,7 +19,7 @@ export default async function EditPropertyPage({
   if (!property) notFound();
 
   return (
-    <div style={{ padding: '32px 40px' }}>
+    <div className="admin-page">
       <h1
         style={{
           font: '700 24px var(--font-jakarta)',

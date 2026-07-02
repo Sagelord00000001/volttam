@@ -2,7 +2,7 @@ import PropertyForm from '../_form';
 
 export default function NewPropertyPage() {
   return (
-    <div style={{ padding: '32px 40px' }}>
+    <div className="admin-page">
       <h1
         style={{
           font: '700 24px var(--font-jakarta)',

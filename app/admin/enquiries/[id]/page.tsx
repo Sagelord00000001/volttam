@@ -93,7 +93,7 @@ export default async function EnquiryDetailPage({
   const boundDeleteEnquiry = deleteEnquiry.bind(null, null);
 
   return (
-    <div style={{ padding: '32px 40px' }}>
+    <div className="admin-page">
       {/* Breadcrumb */}
       <div style={{ marginBottom: 20 }}>
         <Link
@@ -121,14 +121,7 @@ export default async function EnquiryDetailPage({
       </h1>
 
       {/* Two-column layout */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 340px',
-          gap: 24,
-          alignItems: 'start',
-        }}
-      >
+      <div className="admin-enquiry-grid">
         {/* Left: Details card */}
         <div
           style={{
@@ -151,13 +144,7 @@ export default async function EnquiryDetailPage({
             Enquiry Details
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: '0 24px',
-            }}
-          >
+          <div className="admin-form-grid-2" style={{ gap: '0 24px', marginBottom: 0 }}>
             <div style={fieldGroupStyle}>
               <span style={labelStyle}>Name</span>
               <span style={valueStyle}>{enquiry.name}</span>

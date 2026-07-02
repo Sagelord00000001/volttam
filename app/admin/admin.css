@@ -1,0 +1,233 @@
+/* ── Admin layout ──────────────────────────────────────────────────────── */
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+  font-family: var(--font-jakarta);
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  background: #f4f7f5;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+/* ── Sidebar ──────────────────────────────────────────────────────────── */
+.admin-sidebar {
+  width: 240px;
+  min-width: 240px;
+  height: 100vh;
+  background: #0e3a24;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  flex-shrink: 0;
+  font-family: var(--font-jakarta);
+}
+
+/* ── Mobile top bar ───────────────────────────────────────────────────── */
+.admin-mobile-bar {
+  display: none;
+}
+
+/* ── Sidebar backdrop (mobile overlay) ───────────────────────────────── */
+.admin-sidebar-backdrop {
+  display: none;
+}
+
+/* ── Sidebar close button (mobile only) ──────────────────────────────── */
+.admin-sidebar-close {
+  display: none;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ── Hamburger button ─────────────────────────────────────────────────── */
+.admin-hamburger {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-radius: 6px;
+}
+
+.admin-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+/* ── Page wrapper ─────────────────────────────────────────────────────── */
+.admin-page {
+  padding: 32px 40px;
+}
+
+/* ── Table scroll wrapper ─────────────────────────────────────────────── */
+.admin-table-wrap {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e8ede9;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Stat cards row ───────────────────────────────────────────────────── */
+.admin-stat-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.admin-stat-card {
+  flex: 1 1 120px;
+  min-width: 120px;
+}
+
+/* ── Dashboard two-column grid ────────────────────────────────────────── */
+.admin-dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── Enquiry detail two-column grid ──────────────────────────────────── */
+.admin-enquiry-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── Two-column form grid ─────────────────────────────────────────────── */
+.admin-form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* ── Three-column form grid ───────────────────────────────────────────── */
+.admin-form-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 0;
+}
+
+/* ════════════════════════════════ MOBILE ════════════════════════════════ */
+@media (max-width: 768px) {
+  /* Mobile top bar */
+  .admin-mobile-bar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: 56px;
+    background: #0e3a24;
+    padding: 0 16px;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  /* Main content shifts down for the fixed bar */
+  .admin-main {
+    padding-top: 56px;
+  }
+
+  /* Sidebar becomes a fixed overlay panel */
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 200;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    width: 260px;
+    min-width: 260px;
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Backdrop */
+  .admin-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 150;
+  }
+
+  /* Show close button inside sidebar */
+  .admin-sidebar-close {
+    display: block;
+  }
+
+  /* Page padding */
+  .admin-page {
+    padding: 20px 16px;
+  }
+
+  /* Dashboard grid → single column */
+  .admin-dash-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Enquiry detail grid → single column */
+  .admin-enquiry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Two-col form grid → single column */
+  .admin-form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Three-col form grid → two columns */
+  .admin-form-grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Stat cards: 2 per row */
+  .admin-stat-card {
+    flex: 1 1 calc(50% - 8px);
+    min-width: calc(50% - 8px);
+  }
+}
+
+@media (max-width: 480px) {
+  /* Three-col → single column on very small screens */
+  .admin-form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stat cards: 1 per row on very small screens */
+  .admin-stat-card {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+}

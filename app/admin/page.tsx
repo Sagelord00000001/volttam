@@ -28,13 +28,12 @@ function StatCard({
 }) {
   return (
     <div
+      className="admin-stat-card"
       style={{
         background: '#ffffff',
         borderRadius: 12,
         border: '1px solid #e8ede9',
         padding: '20px 24px',
-        flex: 1,
-        minWidth: 0,
       }}
     >
       <div
@@ -83,7 +82,7 @@ export default async function AdminDashboard() {
   const newEnquiries = newEnquiriesRow[0]?.total ?? 0;
 
   return (
-    <div style={{ padding: '32px 40px', fontFamily: 'var(--font-jakarta)' }}>
+    <div className="admin-page" style={{ fontFamily: 'var(--font-jakarta)' }}>
 
       {/* Page header */}
       <div style={{ marginBottom: 32 }}>
@@ -104,7 +103,7 @@ export default async function AdminDashboard() {
       </div>
 
       {/* Primary stats row */}
-      <div style={{ display: 'flex', gap: 16, marginBottom: 16, flexWrap: 'wrap' }}>
+      <div className="admin-stat-row">
         <StatCard label="Total Properties"  value={propCount} />
         <StatCard label="Paint Products"    value={paintCount} />
         <StatCard label="Total Enquiries"   value={enquiryCount} />
@@ -155,23 +154,9 @@ export default async function AdminDashboard() {
       )}
 
       {/* Content row: recent enquiries + quick links */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 280px',
-          gap: 24,
-          alignItems: 'start',
-        }}
-      >
+      <div className="admin-dash-grid">
         {/* Recent Enquiries */}
-        <div
-          style={{
-            background: '#ffffff',
-            borderRadius: 12,
-            border: '1px solid #e8ede9',
-            overflow: 'hidden',
-          }}
-        >
+        <div className="admin-table-wrap">
           <div
             style={{
               padding: '18px 24px',

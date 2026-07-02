@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import FaqClient from "./FaqClient";
 
 export const metadata: Metadata = {
-  title: "FAQ — Volttam",
+  title: "Frequently Asked Questions",
   description: "Common questions about Volttam properties and paint products.",
 };
 

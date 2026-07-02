@@ -20,7 +20,7 @@ export default async function EditPaintPage({
   if (!product) notFound();
 
   return (
-    <div style={{ padding: '32px 40px' }}>
+    <div className="admin-page">
       <div style={{ marginBottom: 24 }}>
         <Link
           href="/admin/paint"

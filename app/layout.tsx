@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import CookieBanner from "@/app/components/CookieBanner";
@@ -16,46 +16,51 @@ const grotesk = Space_Grotesk({
   weight: ["400", "500", "600", "700"],
 });
 
+export const viewport: Viewport = {
+  themeColor: '#0e3a24',
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://volttam.com"),
   title: {
-    default: "Volttam — Built Strong, Built Volttam",
+    default: "Premium Real Estate & Paint in Lagos | Volttam",
     template: "%s | Volttam",
   },
   description:
-    "One brand for premium paint and landmark real estate in Lagos, Nigeria. Engineered, primed and finished to a standard that lasts.",
+    "Volttam builds landmark residential properties and manufactures premium paint in Lagos, Nigeria. Lekki, Ikoyi and Victoria Island homes finished to an uncompromising standard.",
   keywords: [
     "real estate lagos",
-    "property nigeria",
-    "paint nigeria",
-    "volttam",
+    "property for sale lagos",
     "lekki properties",
     "ikoyi real estate",
     "victoria island property",
+    "houses for sale nigeria",
     "premium paint lagos",
     "satin paint nigeria",
+    "paint products nigeria",
+    "volttam",
   ],
   openGraph: {
     type: "website",
     url: "https://volttam.com",
     siteName: "Volttam",
-    title: "Volttam — Built Strong, Built Volttam",
+    title: "Premium Real Estate & Paint in Lagos | Volttam",
     description:
-      "Premium paint solutions and landmark real estate, under one trusted brand.",
+      "Landmark residential properties and premium paint under one trusted brand. Built strong, finished right.",
     images: [
       {
         url: "/assets/building-hero.jpg",
         width: 1200,
         height: 630,
-        alt: "Volttam — Built Strong, Built Volttam",
+        alt: "Volttam — Premium Real Estate & Paint in Lagos",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Volttam — Built Strong, Built Volttam",
+    title: "Premium Real Estate & Paint in Lagos | Volttam",
     description:
-      "Premium paint solutions and landmark real estate, under one trusted brand.",
+      "Landmark residential properties and premium paint under one trusted brand.",
     images: ["/assets/building-hero.jpg"],
   },
   robots: {

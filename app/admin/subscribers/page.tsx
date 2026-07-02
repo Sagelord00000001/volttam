@@ -64,7 +64,7 @@ export default async function SubscribersPage() {
   const boundToggle = toggleSubscriberStatus.bind(null, null);
 
   return (
-    <div style={{ padding: '32px 40px' }}>
+    <div className="admin-page">
       {/* Header */}
       <div
         style={{
@@ -92,14 +92,7 @@ export default async function SubscribersPage() {
       </div>
 
       {/* Table */}
-      <div
-        style={{
-          background: '#fff',
-          borderRadius: 12,
-          border: '1px solid #e8ede9',
-          overflow: 'hidden',
-        }}
-      >
+      <div className="admin-table-wrap">
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#f4f7f5' }}>

@@ -2,6 +2,7 @@ import { cookies } from 'next/headers';
 import { verifyToken } from '@/lib/auth';
 import AdminSidebar from './AdminSidebar';
 import type { Metadata } from 'next';
+import './admin.css';
 
 export const metadata: Metadata = { title: 'Admin — Volttam' };
 
@@ -11,16 +12,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const user = token ? await verifyToken(token) : null;
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', fontFamily: 'var(--font-jakarta)' }}>
+    <div className="admin-shell">
       <AdminSidebar adminEmail={user?.email} />
-      <main
-        style={{
-          flex: 1,
-          background: '#f4f7f5',
-          minHeight: '100vh',
-          overflowY: 'auto',
-        }}
-      >
+      <main className="admin-main">
         {children}
       </main>
     </div>

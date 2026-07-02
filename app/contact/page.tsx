@@ -4,7 +4,7 @@ import Footer from "@/app/components/Footer";
 import ContactForm from "@/app/components/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Volttam",
+  title: "Contact Us",
   description: "Book a property viewing, order paint samples, or ask us anything. Our team is ready to help.",
 };
 

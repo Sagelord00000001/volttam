@@ -5,6 +5,7 @@ import { paintProducts } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { requireAdmin } from '@/lib/requireAdmin';
 
 function parsePaintFields(formData: FormData) {
   return {
@@ -25,6 +26,7 @@ function parsePaintFields(formData: FormData) {
 }
 
 export async function createPaint(_prevState: unknown, formData: FormData) {
+  await requireAdmin();
   try {
     await db.insert(paintProducts).values(parsePaintFields(formData));
   } catch (e) {
@@ -36,10 +38,12 @@ export async function createPaint(_prevState: unknown, formData: FormData) {
 }
 
 export async function updatePaint(_prevState: unknown, formData: FormData) {
+  await requireAdmin();
   const id = parseInt(formData.get('id') as string);
+  if (isNaN(id)) return { error: 'Invalid product ID.' };
   try {
     await db.update(paintProducts)
-      .set(parsePaintFields(formData))
+      .set({ ...parsePaintFields(formData), updatedAt: new Date() })
       .where(eq(paintProducts.id, id));
   } catch (e) {
     return { error: e instanceof Error ? e.message : 'Failed to update paint product' };
@@ -50,7 +54,9 @@ export async function updatePaint(_prevState: unknown, formData: FormData) {
 }
 
 export async function deletePaintById(formData: FormData) {
+  await requireAdmin();
   const id = parseInt(formData.get('id') as string);
+  if (isNaN(id)) return;
   await db.delete(paintProducts).where(eq(paintProducts.id, id));
   revalidatePath('/admin/paint');
   revalidatePath('/paint');

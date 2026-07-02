@@ -5,6 +5,7 @@ import { properties } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { requireAdmin } from '@/lib/requireAdmin';
 
 function parsePropertyFields(formData: FormData) {
   return {
@@ -40,6 +41,7 @@ function parsePropertyFields(formData: FormData) {
 }
 
 export async function createProperty(_prevState: unknown, formData: FormData) {
+  await requireAdmin();
   try {
     await db.insert(properties).values(parsePropertyFields(formData));
   } catch (e) {
@@ -51,10 +53,12 @@ export async function createProperty(_prevState: unknown, formData: FormData) {
 }
 
 export async function updateProperty(_prevState: unknown, formData: FormData) {
+  await requireAdmin();
   const id = parseInt(formData.get('id') as string);
+  if (isNaN(id)) return { error: 'Invalid property ID.' };
   try {
     await db.update(properties)
-      .set(parsePropertyFields(formData))
+      .set({ ...parsePropertyFields(formData), updatedAt: new Date() })
       .where(eq(properties.id, id));
   } catch (e) {
     return { error: e instanceof Error ? e.message : 'Failed to update property' };
@@ -65,7 +69,9 @@ export async function updateProperty(_prevState: unknown, formData: FormData) {
 }
 
 export async function deletePropertyById(formData: FormData) {
+  await requireAdmin();
   const id = parseInt(formData.get('id') as string);
+  if (isNaN(id)) return;
   await db.delete(properties).where(eq(properties.id, id));
   revalidatePath('/admin/properties');
   revalidatePath('/properties');

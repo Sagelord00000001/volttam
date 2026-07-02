@@ -3,7 +3,7 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Volttam",
+  title: "Terms of Service",
 };
 
 const card: React.CSSProperties = {

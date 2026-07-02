@@ -3,7 +3,7 @@ import PaintForm from '../_form';
 
 export default function NewPaintPage() {
   return (
-    <div style={{ padding: '32px 40px' }}>
+    <div className="admin-page">
       <div style={{ marginBottom: 24 }}>
         <Link
           href="/admin/paint"

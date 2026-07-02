@@ -4,7 +4,7 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Why Volttam — About Us",
+  title: "About Volttam",
   description: "Volttam was founded on one conviction: the materials you build with and the surfaces you finish with should be held to the same standard.",
 };
 

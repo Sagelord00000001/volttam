@@ -9,7 +9,7 @@ import SisterSiteCallout from "@/app/components/SisterSiteCallout";
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: "Paint Products — Volttam",
+  title: "Premium Paint Products in Lagos",
   description: "Professional-grade paint finishes — screeding, emulsion, matt and satin. The same coatings that finish every Volttam residence, available for your own projects.",
 };
 
