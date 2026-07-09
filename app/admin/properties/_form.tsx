@@ -1,7 +1,7 @@
 'use client';
 
-import { useActionState } from 'react';
-import type { CSSProperties } from 'react';
+import { useActionState, useState } from 'react';
+import type { CSSProperties, ChangeEvent } from 'react';
 import type { InferSelectModel } from 'drizzle-orm';
 import type { properties } from '@/db/schema';
 import { createProperty, updateProperty, deletePropertyById } from './actions';
@@ -57,9 +57,20 @@ export default function PropertyForm({ property }: PropertyFormProps) {
   const existingFeatures = property?.features
     ? (JSON.parse(property.features) as string[]).join('\n')
     : '';
-  const existingGallery = property?.gallery
-    ? (JSON.parse(property.gallery) as string[]).join('\n')
-    : '';
+  const existingGallery: string[] = property?.gallery ? JSON.parse(property.gallery) : [];
+
+  const [mainImgPreview, setMainImgPreview] = useState<string | null>(null);
+  const [galleryPreviews, setGalleryPreviews] = useState<string[]>([]);
+
+  const handleMainImgChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    setMainImgPreview(file ? URL.createObjectURL(file) : null);
+  };
+
+  const handleGalleryFilesChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    setGalleryPreviews(files.map((f) => URL.createObjectURL(f)));
+  };
 
   return (
     <div style={{ maxWidth: 800 }}>
@@ -271,19 +282,40 @@ export default function PropertyForm({ property }: PropertyFormProps) {
         <div style={cardStyle}>
           <h2 style={cardTitleStyle}>Images</h2>
 
+          <input type="hidden" name="existingImg" value={property?.img ?? ''} />
+
           <div style={fieldStyle}>
-            <label style={labelStyle} htmlFor="img">
-              Main Image Path
+            <label style={labelStyle} htmlFor="imgFile">
+              Main Image
             </label>
+            {(mainImgPreview || property?.img) && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={mainImgPreview ?? property?.img}
+                alt="Main property"
+                style={{
+                  width: 160,
+                  height: 110,
+                  objectFit: 'cover',
+                  borderRadius: 8,
+                  border: '1px solid #e8ede9',
+                  marginBottom: 10,
+                  display: 'block',
+                }}
+              />
+            )}
             <input
-              id="img"
-              name="img"
-              type="text"
-              required
-              defaultValue={property?.img ?? ''}
-              placeholder="/properties/skyline.jpg"
+              id="imgFile"
+              name="imgFile"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/avif"
+              required={!property}
+              onChange={handleMainImgChange}
               style={inputStyle}
             />
+            <span style={{ fontSize: 12, color: '#8a9a90', marginTop: 4, display: 'block' }}>
+              {property ? 'Leave empty to keep the current photo.' : 'JPEG, PNG, WEBP or AVIF — max 8MB.'}
+            </span>
           </div>
 
           <div className="admin-form-grid-2">
@@ -320,17 +352,95 @@ export default function PropertyForm({ property }: PropertyFormProps) {
           </div>
 
           <div style={fieldStyle}>
-            <label style={labelStyle} htmlFor="gallery">
-              Gallery Images (one path per line)
-            </label>
-            <textarea
-              id="gallery"
-              name="gallery"
-              rows={4}
-              defaultValue={existingGallery}
-              placeholder={'/properties/skyline-1.jpg\n/properties/skyline-2.jpg'}
-              style={{ ...inputStyle, resize: 'vertical', lineHeight: '1.6' }}
+            <label style={labelStyle}>Gallery Images</label>
+
+            {existingGallery.length > 0 && (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))',
+                  gap: 10,
+                  marginBottom: 12,
+                }}
+              >
+                {existingGallery.map((url) => (
+                  <label
+                    key={url}
+                    style={{ position: 'relative', cursor: 'pointer', display: 'block' }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={url}
+                      alt="Gallery"
+                      style={{
+                        width: '100%',
+                        height: 80,
+                        objectFit: 'cover',
+                        borderRadius: 8,
+                        border: '1px solid #e8ede9',
+                      }}
+                    />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: 4,
+                        right: 4,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 4,
+                        background: 'rgba(255,255,255,0.9)',
+                        borderRadius: 6,
+                        padding: '2px 6px',
+                        fontSize: 11,
+                      }}
+                    >
+                      <input type="checkbox" name="keepGallery" value={url} defaultChecked />
+                      keep
+                    </span>
+                  </label>
+                ))}
+              </div>
+            )}
+
+            <input
+              id="galleryFiles"
+              name="galleryFiles"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/avif"
+              multiple
+              onChange={handleGalleryFilesChange}
+              style={inputStyle}
             />
+            <span style={{ fontSize: 12, color: '#8a9a90', marginTop: 4, display: 'block' }}>
+              Uncheck &quot;keep&quot; to remove an existing photo. New photos are added to the gallery.
+            </span>
+
+            {galleryPreviews.length > 0 && (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))',
+                  gap: 10,
+                  marginTop: 12,
+                }}
+              >
+                {galleryPreviews.map((url) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={url}
+                    src={url}
+                    alt="New gallery photo"
+                    style={{
+                      width: '100%',
+                      height: 80,
+                      objectFit: 'cover',
+                      borderRadius: 8,
+                      border: '1px solid #e8ede9',
+                    }}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
 

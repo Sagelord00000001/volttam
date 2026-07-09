@@ -20,6 +20,18 @@ const ContentSecurityPolicy = [
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.public.blob.vercel-storage.com",
+      },
+    ],
+  },
+  experimental: {
+    serverActions: {
+      // Default is 1MB — raised to allow property photo uploads via Vercel Blob.
+      bodySizeLimit: "15mb",
+    },
   },
   async headers() {
     return [
