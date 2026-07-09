@@ -76,6 +76,7 @@ export async function createProperty(_prevState: unknown, formData: FormData) {
   }
   revalidatePath('/admin/properties');
   revalidatePath('/properties');
+  revalidatePath('/');
   redirect('/admin/properties');
 }
 
@@ -93,6 +94,7 @@ export async function updateProperty(_prevState: unknown, formData: FormData) {
   }
   revalidatePath('/admin/properties');
   revalidatePath('/properties');
+  revalidatePath('/');
   redirect('/admin/properties');
 }
 
@@ -103,5 +105,6 @@ export async function deletePropertyById(formData: FormData) {
   await db.delete(properties).where(eq(properties.id, id));
   revalidatePath('/admin/properties');
   revalidatePath('/properties');
+  revalidatePath('/');
   redirect('/admin/properties');
 }
