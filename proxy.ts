@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
+import { resolveSiteMode } from '@/lib/site';
 
 function getSecret(): Uint8Array {
   const s = process.env.JWT_SECRET;
@@ -12,14 +13,16 @@ function getSecret(): Uint8Array {
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const host = request.headers.get('host') ?? '';
-  const siteEnv = process.env.SITE ?? 'homes';
+  const siteMode = resolveSiteMode(host);
 
-  // Detect paint site — env var takes priority, hostname is the fallback for production
-  const isPaint = siteEnv === 'paint' || (siteEnv !== 'homes' && host.includes('paint'));
-
-  // On the paint domain, serve the paint landing page at /
-  if (isPaint && pathname === '/') {
-    return NextResponse.rewrite(new URL('/paint', request.url));
+  // On the properties and paint domains, serve their dedicated landing page at /
+  if (pathname === '/') {
+    if (siteMode === 'home') {
+      return NextResponse.rewrite(new URL('/properties', request.url));
+    }
+    if (siteMode === 'paint') {
+      return NextResponse.rewrite(new URL('/paint', request.url));
+    }
   }
 
   // Block direct URL access and hotlinking of asset files
