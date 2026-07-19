@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Header from "@/app/components/Header";
-import Footer from "@/app/components/Footer";
 
 type FaqItem = {
   q: string;
@@ -181,9 +179,7 @@ export default function FaqClient() {
   };
 
   return (
-    <>
-      <Header />
-      <main>
+    <main>
         {/* Hero */}
         <section
           style={{
@@ -295,8 +291,6 @@ export default function FaqClient() {
             </a>
           </div>
         </section>
-      </main>
-      <Footer />
-    </>
+    </main>
   );
 }
