@@ -7,6 +7,7 @@ import { getPropertyBySlug } from "@/lib/queries";
 import PropertyGallery from "@/app/components/PropertyGallery";
 import PropertyShareButtons from "@/app/components/PropertyShareButtons";
 import MortgageCalculator from "@/app/components/MortgageCalculator";
+import { siteUrl } from "@/lib/site";
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: property.name,
     description: property.description,
+    alternates: { canonical: `${siteUrl('home')}/properties/${slug}` },
   };
 }
 

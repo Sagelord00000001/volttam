@@ -4,12 +4,14 @@ import Header from "@/app/components/Header";
 import ProtectedImage from "@/app/components/ProtectedImage";
 import Footer from "@/app/components/Footer";
 import { getPublishedProperties } from "@/lib/queries";
+import { siteUrl } from "@/lib/site";
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: "Properties for Sale in Lagos",
   description: "Browse Volttam's landmark residential developments across Lagos. Ready-to-move and off-plan homes, finished to an uncompromising standard.",
+  alternates: { canonical: siteUrl('home') },
 };
 
 export default async function PropertiesPage() {

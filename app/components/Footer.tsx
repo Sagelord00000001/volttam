@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { headers } from "next/headers";
+import { resolveSiteMode, siteUrl } from "@/lib/site";
 
-export default function Footer() {
-  const siteEnv = process.env.SITE ?? 'homes';
-  const sisterLabel = siteEnv === 'paint' ? 'Volttam Homes' : 'Volttam Paint';
-  const sisterHref =
-    siteEnv === 'paint'
-      ? (process.env.HOMES_URL ?? '/')
-      : (process.env.PAINT_URL ?? '/paint');
+export default async function Footer() {
+  const host = (await headers()).get('host');
+  const mode = resolveSiteMode(host);
+  const sisterLabel = mode === 'paint' ? 'Volttam Homes' : 'Volttam Paint';
+  const sisterHref = mode === 'paint' ? siteUrl('home') : siteUrl('paint');
 
   return (
     <footer style={{ background: "var(--green-deep)", color: "rgba(255,255,255,.7)" }}>

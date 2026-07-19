@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
+import { APEX_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Volttam",
   description: "Volttam was founded on one conviction: the materials you build with and the surfaces you finish with should be held to the same standard.",
+  alternates: { canonical: `${APEX_URL}/about` },
 };
 
 const features = [
