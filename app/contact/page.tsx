@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import ContactForm from "@/app/components/ContactForm";
+import { APEX_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description: "Book a property viewing, order paint samples, or ask us anything. Our team is ready to help.",
+  alternates: { canonical: `${APEX_URL}/contact` },
 };
 
 const contactDetails = [

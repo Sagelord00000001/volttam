@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
+import { APEX_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
+  alternates: { canonical: `${APEX_URL}/cookies` },
 };
 
 const card: React.CSSProperties = {

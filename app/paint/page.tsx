@@ -5,12 +5,14 @@ import Footer from "@/app/components/Footer";
 import { getPaintProducts } from "@/lib/queries";
 import PaintCalculator from "@/app/components/PaintCalculator";
 import SisterSiteCallout from "@/app/components/SisterSiteCallout";
+import { siteUrl } from "@/lib/site";
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: "Premium Paint Products in Lagos",
   description: "Professional-grade paint finishes — screeding, emulsion, matt and satin. The same coatings that finish every Volttam residence, available for your own projects.",
+  alternates: { canonical: siteUrl('paint') },
 };
 
 export default async function PaintPage() {

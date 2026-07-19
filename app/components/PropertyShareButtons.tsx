@@ -11,7 +11,7 @@ interface Props {
 export default function PropertyShareButtons({ name, slug, price }: Props) {
   const [copied, setCopied] = useState(false);
 
-  const url = `${process.env.NEXT_PUBLIC_SITE_URL || "https://volttam.com"}/properties/${slug}`;
+  const url = `${process.env.NEXT_PUBLIC_SITE_URL || "https://home.volttam.com"}/properties/${slug}`;
   const waText = encodeURIComponent(`Check out this property from Volttam:\n\n*${name}* — ${price}\n${url}`);
 
   const copyLink = async () => {

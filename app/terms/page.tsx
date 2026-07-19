@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
+import { APEX_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
+  alternates: { canonical: `${APEX_URL}/terms` },
 };
 
 const card: React.CSSProperties = {
