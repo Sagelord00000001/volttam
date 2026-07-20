@@ -1,7 +1,7 @@
 'use client';
 
-import { useActionState } from 'react';
-import type { CSSProperties } from 'react';
+import { useActionState, useState } from 'react';
+import type { ChangeEvent, CSSProperties } from 'react';
 import type { InferSelectModel } from 'drizzle-orm';
 import type { paintProducts } from '@/db/schema';
 import { createPaint, updatePaint, deletePaintById } from './actions';
@@ -57,6 +57,12 @@ export default function PaintForm({ product }: PaintFormProps) {
   const existingFeatures = product?.features
     ? (JSON.parse(product.features) as string[]).join('\n')
     : '';
+
+  const [imgPreview, setImgPreview] = useState<string | null>(null);
+  const handleImgChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    setImgPreview(file ? URL.createObjectURL(file) : null);
+  };
 
   return (
     <div style={{ maxWidth: 800 }}>
@@ -167,6 +173,41 @@ export default function PaintForm({ product }: PaintFormProps) {
               placeholder="e.g. ₦12,500 / 4L tin"
               style={inputStyle}
             />
+          </div>
+
+          <input type="hidden" name="existingImg" value={product?.img ?? ''} />
+
+          <div style={fieldStyle}>
+            <label style={labelStyle} htmlFor="imgFile">
+              Product Photo (optional)
+            </label>
+            {(imgPreview || product?.img) && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={imgPreview ?? product?.img ?? ''}
+                alt="Product"
+                style={{
+                  width: 160,
+                  height: 110,
+                  objectFit: 'cover',
+                  borderRadius: 8,
+                  border: '1px solid #e8ede9',
+                  marginBottom: 10,
+                  display: 'block',
+                }}
+              />
+            )}
+            <input
+              id="imgFile"
+              name="imgFile"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/avif"
+              onChange={handleImgChange}
+              style={inputStyle}
+            />
+            <span style={{ fontSize: 12, color: '#8a9a90', marginTop: 4, display: 'block' }}>
+              JPEG, PNG, WEBP or AVIF — max 8MB. If left empty, the gradient below is used instead.
+            </span>
           </div>
 
           <div style={fieldStyle}>

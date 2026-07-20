@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getPaintProducts } from "@/lib/queries";
+import ProtectedImage from "@/app/components/ProtectedImage";
 
 export default async function PaintSection() {
   const products = await getPaintProducts();
@@ -63,7 +64,17 @@ export default async function PaintSection() {
               }}
             >
               <div style={{ height: 84, background: paint.gradient, position: "relative" }}>
-                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg,rgba(255,255,255,.4),transparent 46%)" }} />
+                {paint.img ? (
+                  <ProtectedImage
+                    src={paint.img}
+                    alt={paint.name}
+                    fill
+                    sizes="150px"
+                    style={{ objectFit: "cover" }}
+                  />
+                ) : (
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg,rgba(255,255,255,.4),transparent 46%)" }} />
+                )}
               </div>
               <div style={{ padding: 14 }}>
                 <div style={{ font: "700 14px var(--font-jakarta)", color: "var(--ink)" }}>{paint.name}</div>

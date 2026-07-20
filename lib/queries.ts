@@ -31,6 +31,7 @@ export type PaintProductRow = {
   desc: string;
   longDesc: string;
   price: string;
+  img: string | null;
   gradient: string;
   features: string[];
   published: boolean;

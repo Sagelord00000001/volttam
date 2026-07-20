@@ -97,8 +97,19 @@ export default async function PaintPage() {
                           background: p.gradient,
                           flexShrink: 0,
                           border: '1px solid rgba(0,0,0,0.06)',
+                          position: 'relative',
+                          overflow: 'hidden',
                         }}
-                      />
+                      >
+                        {p.img && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={p.img}
+                            alt=""
+                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                          />
+                        )}
+                      </div>
                       <div>
                         <div>{p.name}</div>
                         <div

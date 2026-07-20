@@ -32,6 +32,7 @@ export const paintProducts = pgTable('paint_products', {
   desc: text('desc').notNull(),
   longDesc: text('long_desc').notNull(),
   price: text('price').notNull(),
+  img: text('img'),
   gradient: text('gradient').notNull(),
   features: text('features').notNull().default('[]'),
   published: boolean('published').notNull().default(true),

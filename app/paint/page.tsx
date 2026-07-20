@@ -5,6 +5,7 @@ import Footer from "@/app/components/Footer";
 import { getPaintProducts } from "@/lib/queries";
 import PaintCalculator from "@/app/components/PaintCalculator";
 import SisterSiteCallout from "@/app/components/SisterSiteCallout";
+import ProtectedImage from "@/app/components/ProtectedImage";
 import { siteUrl } from "@/lib/site";
 
 export const dynamic = 'force-dynamic';
@@ -44,7 +45,18 @@ export default async function PaintPage() {
               <div key={p.id} style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 22, overflow: "hidden", boxShadow: "0 16px 36px -26px rgba(14,58,36,.3)" }}>
                 {/* Swatch */}
                 <div style={{ height: 120, background: p.gradient, position: "relative" }}>
-                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg,rgba(255,255,255,.35),transparent 46%)" }} />
+                  {p.img ? (
+                    <ProtectedImage
+                      src={p.img}
+                      alt={p.name}
+                      fill
+                      sizes="(max-width: 767px) 100vw, (max-width: 1240px) 45vw, 380px"
+                      style={{ objectFit: "cover" }}
+                    />
+                  ) : (
+                    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg,rgba(255,255,255,.35),transparent 46%)" }} />
+                  )}
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,.55), transparent 60%)" }} />
                   <div style={{ position: "absolute", bottom: 14, left: 16, font: "800 22px var(--font-jakarta)", color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,.18)" }}>{p.name}</div>
                 </div>
 
