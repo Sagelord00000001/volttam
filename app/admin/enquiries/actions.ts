@@ -25,7 +25,7 @@ export async function updateEnquiryStatus(_prevState: unknown, formData: FormDat
   await db.update(enquiries)
     .set({
       status,
-      notes: notes?.trim() || undefined,
+      notes: notes?.trim() || null,
     })
     .where(eq(enquiries.id, id));
 

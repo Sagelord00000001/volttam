@@ -1,11 +1,13 @@
 import { db } from '@/db';
 import { subscribers } from '@/db/schema';
 import { desc } from 'drizzle-orm';
+import Link from 'next/link';
 import type { InferSelectModel } from 'drizzle-orm';
 import type { CSSProperties } from 'react';
 import { toggleSubscriberStatus } from './actions';
 
 type Subscriber = InferSelectModel<typeof subscribers>;
+type SourceFilter = 'all' | 'newsletter' | 'order';
 
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, { bg: string; color: string }> = {
@@ -25,6 +27,28 @@ function StatusBadge({ status }: { status: string }) {
       }}
     >
       {status}
+    </span>
+  );
+}
+
+function SourceBadge({ source }: { source: string }) {
+  const styles: Record<string, { bg: string; color: string; label: string }> = {
+    newsletter: { bg: '#e0ecff', color: '#1e40af', label: 'Newsletter' },
+    order:      { bg: '#fef3c7', color: '#92400e', label: 'Order' },
+  };
+  const s = styles[source] ?? { bg: '#f3f4f6', color: '#6b7280', label: source };
+  return (
+    <span
+      style={{
+        background: s.bg,
+        color: s.color,
+        borderRadius: 20,
+        padding: '3px 10px',
+        fontSize: 12,
+        fontWeight: 600,
+      }}
+    >
+      {s.label}
     </span>
   );
 }
@@ -52,14 +76,38 @@ const thStyle: CSSProperties = {
   textTransform: 'uppercase',
 };
 
-export default async function SubscribersPage() {
+export default async function SubscribersPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ source?: string }>;
+}) {
+  const { source } = await searchParams;
+  const filter = (source as SourceFilter) || 'all';
+
   const allSubscribers: Subscriber[] = await db
     .select()
     .from(subscribers)
     .orderBy(desc(subscribers.createdAt));
 
+  const filtered =
+    filter === 'all'
+      ? allSubscribers
+      : allSubscribers.filter((s) => s.source === filter);
+
   const activeCount = allSubscribers.filter((s) => s.status === 'active').length;
   const totalCount = allSubscribers.length;
+
+  const counts = {
+    all:        allSubscribers.length,
+    newsletter: allSubscribers.filter((s) => s.source === 'newsletter').length,
+    order:      allSubscribers.filter((s) => s.source === 'order').length,
+  };
+
+  const filterTabs = ['all', 'newsletter', 'order'] as const;
+  const exportHref =
+    filter === 'all'
+      ? '/admin/subscribers/export'
+      : `/admin/subscribers/export?source=${filter}`;
 
   const boundToggle = toggleSubscriberStatus.bind(null, null);
 
@@ -91,12 +139,60 @@ export default async function SubscribersPage() {
         </div>
       </div>
 
+      {/* Filter tabs + export */}
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 12,
+          marginBottom: 20,
+          flexWrap: 'wrap',
+        }}
+      >
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {filterTabs.map((s) => (
+            <Link
+              key={s}
+              href={s === 'all' ? '/admin/subscribers' : `/admin/subscribers?source=${s}`}
+              style={{
+                padding: '6px 14px',
+                borderRadius: 20,
+                fontSize: 13,
+                fontWeight: 600,
+                background: filter === s ? '#0e3a24' : '#fff',
+                color: filter === s ? '#fff' : '#15241c',
+                border: '1px solid #e8ede9',
+                textDecoration: 'none',
+              }}
+            >
+              {s === 'all' ? 'All' : s.charAt(0).toUpperCase() + s.slice(1)} ({counts[s]})
+            </Link>
+          ))}
+        </div>
+        <a
+          href={exportHref}
+          style={{
+            padding: '8px 16px',
+            borderRadius: 8,
+            fontSize: 13,
+            fontWeight: 600,
+            background: 'linear-gradient(180deg,#d4a23b,#c4922b)',
+            color: '#231703',
+            textDecoration: 'none',
+            fontFamily: 'var(--font-jakarta)',
+          }}
+        >
+          ↓ Export CSV (active)
+        </a>
+      </div>
+
       {/* Table */}
       <div className="admin-table-wrap">
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#f4f7f5' }}>
-              {['Email', 'Name', 'Status', 'Date Joined', 'Action'].map((h) => (
+              {['Email', 'Name', 'Source', 'Status', 'Date Joined', 'Action'].map((h) => (
                 <th key={h} style={thStyle}>
                   {h}
                 </th>
@@ -104,7 +200,7 @@ export default async function SubscribersPage() {
             </tr>
           </thead>
           <tbody>
-            {allSubscribers.map((sub) => (
+            {filtered.map((sub) => (
               <tr key={sub.id} style={{ borderTop: '1px solid #f0f2f0' }}>
                 <td
                   style={{
@@ -118,6 +214,9 @@ export default async function SubscribersPage() {
                 </td>
                 <td style={{ padding: '14px 20px', fontSize: 14, color: '#4a5a52' }}>
                   {sub.name ?? <span style={{ color: '#c4d0ca' }}>—</span>}
+                </td>
+                <td style={{ padding: '14px 20px' }}>
+                  <SourceBadge source={sub.source} />
                 </td>
                 <td style={{ padding: '14px 20px' }}>
                   <StatusBadge status={sub.status} />
@@ -153,7 +252,7 @@ export default async function SubscribersPage() {
           </tbody>
         </table>
 
-        {allSubscribers.length === 0 && (
+        {filtered.length === 0 && (
           <div
             style={{
               padding: 40,

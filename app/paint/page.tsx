@@ -6,6 +6,7 @@ import { getPaintProducts } from "@/lib/queries";
 import PaintCalculator from "@/app/components/PaintCalculator";
 import SisterSiteCallout from "@/app/components/SisterSiteCallout";
 import ProtectedImage from "@/app/components/ProtectedImage";
+import AddToCartButton from "@/app/components/AddToCartButton";
 import { siteUrl } from "@/lib/site";
 
 export const dynamic = 'force-dynamic';
@@ -74,11 +75,14 @@ export default async function PaintPage() {
                   </div>
 
                   {/* Price + CTA */}
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 20, paddingTop: 16, borderTop: "1px solid var(--line)" }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, marginTop: 20, paddingTop: 16, borderTop: "1px solid var(--line)" }}>
                     <span style={{ font: "800 20px var(--font-jakarta)", color: "var(--gold)" }}>{p.price}</span>
-                    <Link href="/contact" style={{ padding: "10px 18px", borderRadius: 12, background: "var(--green-deep)", color: "#fff", font: "700 13px var(--font-jakarta)" }}>
-                      Order Sample
-                    </Link>
+                    <div style={{ display: "flex", alignItems: "center", gap: 10, marginLeft: "auto" }}>
+                      <AddToCartButton productId={p.productId} name={p.name} price={p.price} />
+                      <Link href="/contact" style={{ padding: "10px 18px", borderRadius: 12, background: "var(--green-deep)", color: "#fff", font: "700 13px var(--font-jakarta)" }}>
+                        Order Sample
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>

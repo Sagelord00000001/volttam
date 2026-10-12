@@ -3,12 +3,17 @@
 import { db } from '@/db';
 import { adminUsers } from '@/db/schema';
 import { signToken, verifyPassword } from '@/lib/auth';
-import { cookies } from 'next/headers';
+import { checkRateLimit, clientIp } from '@/lib/rateLimit';
+import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { eq } from 'drizzle-orm';
 
-const MAX_ATTEMPTS = 5;
+const MAX_ATTEMPTS = 10;
 const LOCKOUT_MS = 15 * 60 * 1000; // 15 minutes
+
+// Compared against when the email is unknown, so a missing user costs the same
+// bcrypt work as a real one (avoids user enumeration via response timing).
+const DUMMY_HASH = '$2b$12$/qagFq./8IHuk7M.MhJA2eAYVL2M34pTX2F5tvcIzcWzhOsQ1fNTq';
 
 export async function loginAction(_prevState: unknown, formData: FormData) {
   const email = (formData.get('email') as string)?.toLowerCase().trim();
@@ -18,11 +23,19 @@ export async function loginAction(_prevState: unknown, formData: FormData) {
     return { error: 'Email and password are required.' };
   }
 
+  // Throttle by IP so the account lockout isn't the only brute-force defence.
+  const ip = clientIp(await headers());
+  const rl = await checkRateLimit(`login:${ip}`, 10, LOCKOUT_MS);
+  if (!rl.allowed) {
+    return { error: 'Too many attempts. Please try again later.' };
+  }
+
   const rows = await db.select().from(adminUsers).where(eq(adminUsers.email, email));
   const user = rows[0];
 
   if (!user) {
     // Constant-time response to avoid user-enumeration
+    await verifyPassword(password, DUMMY_HASH);
     return { error: 'Invalid email or password.' };
   }
 

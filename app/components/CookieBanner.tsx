@@ -1,24 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 
-export default function CookieBanner() {
-  const [visible, setVisible] = useState(false);
+function hasConsent(): boolean {
+  try {
+    return !!localStorage.getItem("volttam_cookie_consent");
+  } catch {
+    return true;
+  }
+}
 
-  useEffect(() => {
-    try {
-      if (!localStorage.getItem("volttam_cookie_consent")) {
-        setVisible(true);
-      }
-    } catch {
-      // localStorage not available
-    }
-  }, []);
+const subscribe = () => () => {};
+
+export default function CookieBanner() {
+  const consent = useSyncExternalStore(
+    subscribe,
+    hasConsent,
+    () => true,
+  );
+  const [dismissed, setDismissed] = useState(false);
+
+  const visible = !consent && !dismissed;
 
   const accept = () => {
     try { localStorage.setItem("volttam_cookie_consent", "1"); } catch { /* */ }
-    setVisible(false);
+    setDismissed(true);
   };
 
   if (!visible) return null;

@@ -1,0 +1,169 @@
+{
+  "summary": {
+    "health_score": 61,
+    "business_type": "Local hybrid: real-estate developer + paint manufacturer (Lagos, Nigeria)",
+    "audited_host": "https://www.volttam.com",
+    "audit_date": "2026-10-12",
+    "top_findings": [
+      "Canonical host mismatch: main-page canonicals point to the apex host (volttam.com) which 308-redirects to www; the homepage has no canonical at all.",
+      "/properties canonical points to the homepage (Lighthouse: 'Document does not have a valid rel=canonical'), and property detail canonicals contain a double slash.",
+      "Subdomains home./paint. serve duplicate content with wrong/broken canonicals and broken sitemaps (double-slash URLs).",
+      "Only Organization schema exists site-wide: no Product, Residence/RealEstateListing, FAQPage, BreadcrumbList or LocalBusiness/RealEstateAgent.",
+      "Live deploy is stale (live /cart 404s; old unsafe-inline CSP) — redeploy the repository before re-validating."
+    ],
+    "quick_wins": [
+      "Add a self-referencing canonical to the homepage and fix /properties + property-detail canonicals.",
+      "Set APEX_URL / HOMES_URL / PAINT_URL to the canonical www host with no trailing slash (fixes double-slash IDs).",
+      "Add FAQPage schema to /faq and RealEstateAgent/geo to the Organization graph.",
+      "Add /llms.txt and a Content-Signal line to robots.txt.",
+      "Convert hero + gallery images to AVIF/WebP and darken the gold/muted text colours for WCAG AA."
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 55,
+      "what_works": [
+        "HTTPS, HTTP/2, HSTS preload, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy",
+        "robots.txt reachable with /api/ and /admin/ disallowed; valid urlset sitemap",
+        "Proper 404 handling; /admin guarded; mobile viewport correct; CLS 0"
+      ],
+      "findings": [
+        { "title": "Canonical host mismatch (apex vs www)", "severity": "Critical", "description": "Main-page canonicals use https://volttam.com but that host 308-redirects to www.volttam.com, so every declared canonical is a redirect.", "recommendation": "Choose one primary host (www given the current redirect) and set APEX_URL accordingly; regenerate canonicals/og:url/sitemap." },
+        { "title": "/properties canonical points to the homepage", "severity": "Critical", "description": "Lighthouse: 'Document does not have a valid rel=canonical — Points to the domain's root URL instead of an equivalent page.' SEO score 92 on this page.", "recommendation": "Set the canonical to the page's own URL (${APEX_URL}/properties)." },
+        { "title": "Double-slash canonical on property pages", "severity": "High", "description": "/properties/cove-terraces renders canonical=https://www.volttam.com//properties/cove-terraces.", "recommendation": "Normalise the URL builder / strip trailing slashes from HOMES_URL." },
+        { "title": "Homepage has no canonical", "severity": "High", "description": "https://www.volttam.com/ emits no rel=canonical.", "recommendation": "Add an absolute self-canonical." },
+        { "title": "Subdomain duplicate content + broken sitemaps", "severity": "High", "description": "home./paint. return 200, canonicalise incorrectly, and their robots.txt declares wrong (double-slash) sitemap URLs.", "recommendation": "301 subdomains to canonical www paths, or make them self-canonical standalone sites." },
+        { "title": "Sitemap lastmod is 'now'", "severity": "Medium", "description": "Static routes set lastModified: now on every request.", "recommendation": "Use real content modification timestamps." },
+        { "title": "Live deploy stale vs repository", "severity": "Medium", "description": "Live /cart 404s and CSP is the old unsafe-inline/eval variant.", "recommendation": "Redeploy the current repo build." },
+        { "title": "HTML no-store, TTFB ~510ms", "severity": "Medium", "description": "Every HTML response is no-store with x-vercel-cache: MISS.", "recommendation": "Introduce ISR/s-maxage for host-independent pages." }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 70,
+      "what_works": [
+        "Clean professional copy (quality 93 home, 89 property), no filler/AI patterns",
+        "Unique titles and meta descriptions per page",
+        "Substantive legal pages and a clear brand story"
+      ],
+      "findings": [
+        { "title": "Thin commercial pages", "severity": "High", "description": "/properties hub (242 words) and /contact (158 words) are thin for competitive local queries.", "recommendation": "Expand hub copy, add area context, buyer FAQs and proof." },
+        { "title": "No E-E-A-T / authorship signals", "severity": "High", "description": "No named team, bios, credentials or project history.", "recommendation": "Add team/founder page, years in business, projects delivered, certifications, attributed testimonials." },
+        { "title": "No content hub / blog", "severity": "Medium", "description": "No guides or neighbourhood content (Lekki/Ikoyi/VI).", "recommendation": "Build an area-guides and paint-knowledge content hub." },
+        { "title": "Near-duplicate property templates", "severity": "Medium", "description": "Both property pages produce an identical 409-word count.", "recommendation": "Differentiate with unique amenities, floor plans and locality copy." }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 66,
+      "what_works": [
+        "Unique descriptive titles; meta descriptions on all indexable pages",
+        "Single topical H1 with sensible H2/H3 hierarchy (aside from the loading duplicate)",
+        "Consistent sitewide internal linking; lang=en"
+      ],
+      "findings": [
+        { "title": "Duplicate <h1> in server HTML", "severity": "High", "description": "loading.tsx hero renders the same H1 as the page on /properties and /paint; property pages show two H1s.", "recommendation": "Use a non-heading placeholder in loading skeletons." },
+        { "title": "og:url is the homepage on every page", "severity": "High", "description": "All pages emit og:url=https://volttam.com (root).", "recommendation": "Emit the page's own absolute URL (or omit)." },
+        { "title": "Broken og:image on paint subdomain", "severity": "High", "description": "paint.volttam.com og:image resolves to /paint/assets/building-hero.jpg (404).", "recommendation": "Use an absolute og:image on the canonical host." },
+        { "title": "Same og:image site-wide", "severity": "Medium", "description": "Every page shares /assets/building-hero.jpg.", "recommendation": "Per-page OG images." },
+        { "title": "Title duplication: 'About Volttam | Volttam'", "severity": "Medium", "description": "Brand repeated by the title template.", "recommendation": "Shorten page titles that already include the brand." },
+        { "title": "Short meta descriptions on /faq and /contact", "severity": "Low", "description": "61 and 92 characters.", "recommendation": "Expand to ~110-160 characters." },
+        { "title": "No breadcrumb structured data", "severity": "Low", "description": "Visible breadcrumbs lack BreadcrumbList JSON-LD.", "recommendation": "Add BreadcrumbList to property pages." },
+        { "title": "No LocalBusiness/NAP depth", "severity": "High", "description": "NAP exists but no geo, hours, or RealEstateAgent schema.", "recommendation": "Add RealEstateAgent (LocalBusiness) with geo + openingHours + areaServed." }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 30,
+      "what_works": [
+        "Organization with telephone, postal address, logo and sameAs on every page",
+        "JSON-LD emitted with CSP nonce and properly escaped"
+      ],
+      "findings": [
+        { "title": "Only Organization implemented site-wide", "severity": "Critical", "description": "No page-type-specific structured data anywhere.", "recommendation": "Add a JSON-LD @graph with WebSite, Organization, LocalBusiness/RealEstateAgent." },
+        { "title": "No RealEstateListing/Residence on property pages", "severity": "High", "description": "Price, address, beds/baths/area and images are unmarked.", "recommendation": "Emit RealEstateListing with offers (NGN), address, floorSize, image[]." },
+        { "title": "No Product/Offer on paint products", "severity": "High", "description": "Paint products with prices are plain text.", "recommendation": "Emit Product + Offer (priceCurrency NGN, availability, brand, image)." },
+        { "title": "No FAQPage on /faq", "severity": "High", "description": "Q&A content without FAQPage markup.", "recommendation": "Add FAQPage/Question/Answer." },
+        { "title": "No Review/AggregateRating", "severity": "Medium", "description": "Testimonials are unmarked.", "recommendation": "Add verified review markup." },
+        { "title": "No @id graph linking", "severity": "Low", "description": "Entities are unlinked single blocks.", "recommendation": "Use stable @ids and isPartOf/publisher links." }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 68,
+      "what_works": [
+        "CLS 0 on all pages; LCP good on home (2.0s) and detail (2.4s)",
+        "Desktop excellent: Perf 98, LCP 0.7s, TBT 80ms"
+      ],
+      "findings": [
+        { "title": "High TBT / INP risk on mobile", "severity": "High", "description": "TBT 440-860ms; main-thread work 5.3s; JS execution 1.3s.", "recommendation": "Code-split and defer non-critical client components." },
+        { "title": "Images not in next-gen formats", "severity": "High", "description": "378-522 KiB potential savings; hero is JPEG.", "recommendation": "Serve AVIF/WebP with correct sizes." },
+        { "title": "Unused/legacy JavaScript", "severity": "Medium", "description": "28 KiB unused, 14 KiB legacy.", "recommendation": "Modern targets + tree-shaking." },
+        { "title": "TTFB ~510ms (no-store)", "severity": "Medium", "description": "Dynamic HTML caching disabled.", "recommendation": "ISR/s-maxage where possible." },
+        { "title": "Color contrast failures", "severity": "Medium", "description": "Brand gold text on white and small muted labels fail WCAG AA (a11y 92-96).", "recommendation": "Darken gold/muted used for text." }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 60,
+      "what_works": [
+        "Server-rendered primary content (495 words without JS)",
+        "robots.txt reachable and permissive; proper 404s",
+        "Organization entity with address/phone/sameAs"
+      ],
+      "findings": [
+        { "title": "No llms.txt", "severity": "High", "description": "/llms.txt returns 404.", "recommendation": "Add llms.txt (+ llms-full.txt) listing canonical pages." },
+        { "title": "No Content-Signal preference", "severity": "Medium", "description": "robots.txt has no Content-Signal line.", "recommendation": "Declare search/ai-input/ai-train preferences." },
+        { "title": "No named AI crawler groups", "severity": "Medium", "description": "All agents fall through to *.", "recommendation": "Add named groups if policy differs by purpose." },
+        { "title": "Limited citability surface", "severity": "Medium", "description": "No extractable summaries/data points.", "recommendation": "Add at-a-glance summaries and spec tables." },
+        { "title": "Weak entity/authority signals", "severity": "Medium", "description": "No authors, reviews or third-party citations.", "recommendation": "Build consistent NAP, GBP, press and review signals." }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 50,
+      "what_works": [
+        "Alt coverage otherwise 100%; lazy loading on below-fold images",
+        "Served over HTTPS; no image-driven CLS (fixed aspect containers)"
+      ],
+      "findings": [
+        { "title": "Next-gen formats not used", "severity": "High", "description": "378-522 KiB potential savings; hero uses /frames/f00.jpg.", "recommendation": "Transcode to AVIF/WebP." },
+        { "title": "Responsive sizing", "severity": "Medium", "description": "Est. 13-18 KiB savings; oversized sources.", "recommendation": "Add correct sizes and responsive widths." },
+        { "title": "Missing dimensions", "severity": "Medium", "description": "4 images on home and 1 on property/paint lack width/height.", "recommendation": "Set explicit dimensions." },
+        { "title": "One image missing alt", "severity": "Low", "description": "Homepage has 1 <img> without alt.", "recommendation": "Add descriptive alt text." }
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      { "name": "Phase 1: Critical Fixes", "timeframe": "Week 1", "items": [
+        "Decide the primary host and set APEX_URL/HOMES_URL/PAINT_URL to it (no trailing slash)",
+        "Fix /properties and property-detail canonicals; add homepage canonical",
+        "Verify the fix with Lighthouse (SEO 100) on /properties and /properties/[slug]",
+        "Redeploy the current build (live is stale: /cart 404, old CSP)"
+      ] },
+      { "name": "Phase 2: High-Impact Improvements", "timeframe": "Weeks 2-3", "items": [
+        "301 subdomains to canonical www paths (or self-canonicalise + fix their sitemaps/robots)",
+        "Add FAQPage, Product/Offer, RealEstateListing/Residence and LocalBusiness/RealEstateAgent schema",
+        "Fix duplicate H1 caused by loading.tsx; fix og:url and paint og:image",
+        "Convert images to AVIF/WebP; darken gold/muted text for WCAG AA",
+        "Code-split client JS to cut mobile TBT"
+      ] },
+      { "name": "Phase 3: Content & Authority", "timeframe": "Month 2", "items": [
+        "Expand thin commercial pages; build an area-guides + paint knowledge hub",
+        "Add E-E-A-T signals (team, credentials, project history, attributed reviews) and geo/local landing pages",
+        "Add llms.txt, Content-Signal and per-page OG images"
+      ] },
+      { "name": "Phase 4: Monitoring & Iteration", "timeframe": "Ongoing", "items": [
+        "Connect Google Search Console + CrUX/PSI API for field CWV and indexation",
+        "Set true sitemap lastmod values; monitor canonical/indexation reports",
+        "Track Core Web Vitals (INP/LCP) after JS and image work"
+      ] }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/"
+  }
+}

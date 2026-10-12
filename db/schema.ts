@@ -57,6 +57,7 @@ export const subscribers = pgTable('subscribers', {
   email: text('email').unique().notNull(),
   name: text('name'),
   status: text('status').notNull().default('active'),
+  source: text('source').notNull().default('newsletter'),
   createdAt: timestamp('created_at').notNull().default(sql`now()`),
 });
 
@@ -80,4 +81,10 @@ export const adminUsers = pgTable('admin_users', {
   failedAttempts: integer('failed_attempts').notNull().default(0),
   lockedUntil: timestamp('locked_until'),
   createdAt: timestamp('created_at').notNull().default(sql`now()`),
+});
+
+export const rateLimits = pgTable('rate_limits', {
+  key: text('key').primaryKey(),
+  count: integer('count').notNull().default(0),
+  windowStart: timestamp('window_start').notNull().default(sql`now()`),
 });

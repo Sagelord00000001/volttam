@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import Link from "next/link";
+import { buildQuoteMessage, formatNaira, useCart } from "@/app/components/useCart";
 
 type FormData = {
   name: string;
@@ -8,12 +10,19 @@ type FormData = {
   phone: string;
   subject: string;
   message: string;
+  website: string;
 };
 
 type Status = "idle" | "loading" | "success" | "error";
 
+type Props = {
+  initialSubject?: string;
+  initialProperty?: string;
+};
+
 const subjects = [
   "Book a Viewing",
+  "Request Brochure",
   "Paint Enquiry",
   "General Enquiry",
   "Media & Press",
@@ -40,23 +49,40 @@ const labelStyle: React.CSSProperties = {
   marginBottom: 7,
 };
 
-export default function ContactForm() {
+export default function ContactForm({ initialSubject, initialProperty }: Props) {
+  const startingSubject = subjects.includes(initialSubject ?? "")
+    ? (initialSubject as string)
+    : "Book a Viewing";
+  const startingMessage = initialProperty
+    ? startingSubject === "Request Brochure"
+      ? `I'd like to request the brochure for ${initialProperty}.`
+      : `I'd like to book a viewing for ${initialProperty}.`
+    : "";
   const [form, setForm] = useState<FormData>({
     name: "",
     email: "",
     phone: "",
-    subject: "Book a Viewing",
-    message: "",
+    subject: startingSubject,
+    message: startingMessage,
+    website: "",
   });
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const { items, subtotal, clear } = useCart();
+
+  const quoteMessage = items.length > 0 ? buildQuoteMessage(items) : "";
+  const messageValue = form.message || quoteMessage;
+  const subjectValue =
+    form.subject === "Book a Viewing" && items.length > 0
+      ? "Paint Enquiry"
+      : form.subject;
 
   const set = (field: keyof FormData) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((prev) => ({ ...prev, [field]: e.target.value }));
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.subject || !form.message) {
+    if (!form.name || !form.email || !subjectValue || !messageValue) {
       setErrorMsg("Please fill in all required fields.");
       return;
     }
@@ -66,9 +92,17 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          subject: subjectValue,
+          message: messageValue,
+          property: initialProperty,
+          items: items.map(({ name, price, qty }) => ({ name, price, qty })),
+          honeypot: form.website,
+        }),
       });
       if (!res.ok) throw new Error("Failed");
+      clear();
       setStatus("success");
     } catch {
       setStatus("error");
@@ -89,8 +123,40 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 22, padding: "clamp(24px,4vw,36px)" }}>
+    <>
+      {items.length > 0 && (
+        <div style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 22, padding: "clamp(20px,3vw,26px)", marginBottom: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
+            <span style={{ font: "700 13px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--muted)" }}>YOUR ORDER</span>
+            <Link href="/cart" style={{ font: "700 13px var(--font-jakarta)", color: "var(--green)" }}>Edit in cart →</Link>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {items.map((it) => (
+              <div key={it.productId} style={{ display: "flex", justifyContent: "space-between", gap: 12, font: "500 14px var(--font-jakarta)", color: "var(--body)" }}>
+                <span style={{ minWidth: 0 }}>{it.qty} × {it.name}</span>
+                <span style={{ whiteSpace: "nowrap", color: "var(--muted)" }}>{it.price}</span>
+              </div>
+            ))}
+          </div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginTop: 14, paddingTop: 12, borderTop: "1px solid var(--line)" }}>
+            <span style={{ font: "600 14px var(--font-jakarta)", color: "var(--ink)" }}>Subtotal (est.)</span>
+            <span style={{ font: "800 18px var(--font-jakarta)", color: "var(--gold)" }}>{formatNaira(subtotal)}</span>
+          </div>
+        </div>
+      )}
+      <form onSubmit={handleSubmit} style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 22, padding: "clamp(24px,4vw,36px)" }}>
       <h2 style={{ margin: "0 0 24px", font: "700 20px var(--font-jakarta)", color: "var(--ink)" }}>Send us a message</h2>
+
+      <input
+        type="text"
+        name="website"
+        value={form.website}
+        onChange={set("website")}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
+      />
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
         <div style={{ flex: "1 1 200px" }}>
@@ -110,14 +176,14 @@ export default function ContactForm() {
 
       <div style={{ marginTop: 14 }}>
         <label style={labelStyle}>SUBJECT *</label>
-        <select style={{ ...inputStyle, appearance: "none" }} value={form.subject} onChange={set("subject")} required>
+        <select style={{ ...inputStyle, appearance: "none" }} value={subjectValue} onChange={set("subject")} required>
           {subjects.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
       </div>
 
       <div style={{ marginTop: 14 }}>
         <label style={labelStyle}>MESSAGE *</label>
-        <textarea style={{ ...inputStyle, minHeight: 130, resize: "vertical" }} value={form.message} onChange={set("message")} placeholder="Tell us what you have in mind..." required />
+        <textarea style={{ ...inputStyle, minHeight: 130, resize: "vertical" }} value={messageValue} onChange={set("message")} placeholder="Tell us what you have in mind..." required />
       </div>
 
       {errorMsg && (
@@ -134,5 +200,6 @@ export default function ContactForm() {
         {status === "loading" ? "Sending…" : "Send Message"}
       </button>
     </form>
+    </>
   );
 }

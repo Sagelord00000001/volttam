@@ -45,7 +45,7 @@ export default function PrivacyPage() {
       <main style={{ background: "var(--surface)", padding: "clamp(48px,7vw,88px) clamp(16px,4vw,32px)" }}>
         <div style={card}>
           <p style={{ margin: "0 0 4px", fontSize: 13, color: "var(--muted)", fontFamily: "var(--font-jakarta)" }}>
-            Last updated: June 2026
+            Last updated: October 2026
           </p>
           <h1 style={{ margin: "0 0 8px", font: "800 clamp(26px,3.6vw,36px)/1.1 var(--font-jakarta)", color: "var(--ink)", letterSpacing: "-.02em" }}>
             Privacy Policy
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
           <p style={pStyle}>We use the information we collect to:</p>
           <ul style={ulStyle}>
             <li>Respond to your property or paint product enquiries and schedule viewings or consultations.</li>
-            <li>Send you relevant listings, offers, or updates you have requested.</li>
+            <li>Send you relevant listings, paint products, offers, and updates. When you subscribe to our newsletter or place an order through the website, we may add your email address to our updates list. You can unsubscribe at any time using the link in those emails or by contacting us.</li>
             <li>Improve and personalise your experience on our website.</li>
             <li>Analyse site traffic and usage patterns to improve performance.</li>
             <li>Comply with legal obligations and enforce our Terms of Service.</li>

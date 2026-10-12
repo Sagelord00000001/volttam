@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getPaintProducts } from "@/lib/queries";
 import ProtectedImage from "@/app/components/ProtectedImage";
+import AddToCartButton from "@/app/components/AddToCartButton";
 
 export default async function PaintSection() {
   const products = await getPaintProducts();
@@ -23,7 +24,7 @@ export default async function PaintSection() {
         }}
       >
         {/* Left copy */}
-        <div style={{ flex: "1 1 300px", minWidth: 280, maxWidth: 440 }}>
+        <div style={{ flex: "1 1 300px", minWidth: 240, maxWidth: 440 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
             <span style={{ width: 22, height: 1.5, background: "var(--gold)" }} />
             <span style={{ font: "600 11px var(--font-grotesk)", letterSpacing: ".26em", color: "var(--green)" }}>VOLTTAM PAINT</span>
@@ -45,10 +46,10 @@ export default async function PaintSection() {
         {/* Paint cards grid */}
         <div
           style={{
-            flex: "1 1 360px",
-            minWidth: 300,
+            flex: "1 1 340px",
+            minWidth: 240,
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))",
+            gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))",
             gap: 14,
           }}
         >
@@ -79,23 +80,9 @@ export default async function PaintSection() {
               <div style={{ padding: 14 }}>
                 <div style={{ font: "700 14px var(--font-jakarta)", color: "var(--ink)" }}>{paint.name}</div>
                 <div style={{ font: "500 11px var(--font-grotesk)", color: "var(--muted)", marginTop: 3 }}>{paint.desc}</div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10 }}>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginTop: 10 }}>
                   <span style={{ font: "800 15px var(--font-jakarta)", color: "var(--gold)" }}>{paint.price}</span>
-                  <span
-                    style={{
-                      width: 26,
-                      height: 26,
-                      borderRadius: 8,
-                      background: "rgba(31,122,67,.1)",
-                      display: "grid",
-                      placeItems: "center",
-                      color: "var(--green)",
-                      fontSize: 15,
-                      cursor: "pointer",
-                    }}
-                  >
-                    +
-                  </span>
+                  <AddToCartButton productId={paint.productId} name={paint.name} price={paint.price} />
                 </div>
               </div>
             </div>

@@ -17,7 +17,20 @@ const contactDetails = [
   { icon: "⏰", label: "Hours", value: "Mon–Fri 8am–6pm WAT" },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ interest?: string; property?: string }>;
+}) {
+  const { interest, property } = await searchParams;
+  const initialSubject =
+    interest === "brochure"
+      ? "Request Brochure"
+      : interest === "viewing"
+        ? "Book a Viewing"
+        : undefined;
+  const initialProperty = typeof property === "string" && property.trim() ? property.trim().slice(0, 120) : undefined;
+
   return (
     <>
       <Header />
@@ -69,7 +82,7 @@ export default function ContactPage() {
 
             {/* Right — form */}
             <div style={{ flex: "1 1 380px", minWidth: 320 }}>
-              <ContactForm />
+              <ContactForm initialSubject={initialSubject} initialProperty={initialProperty} />
             </div>
           </div>
         </div>

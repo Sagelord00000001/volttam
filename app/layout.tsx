@@ -83,7 +83,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const host = (await headers()).get('host');
+  const headersList = await headers();
+  const host = headersList.get('host');
+  const nonce = headersList.get('x-nonce') ?? undefined;
   const mode = resolveSiteMode(host);
   const thisSiteUrl = siteUrl(mode);
   const sameAs = [APEX_URL, siteUrl('home'), siteUrl('paint')].filter((url) => url !== thisSiteUrl);
@@ -118,6 +120,8 @@ export default async function RootLayout({
         <ScrollToTop />
         <script
           type="application/ld+json"
+          nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(orgSchema)
               .replace(/</g, "\\u003c")

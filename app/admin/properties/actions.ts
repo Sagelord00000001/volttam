@@ -20,6 +20,11 @@ async function parsePropertyFields(formData: FormData) {
     .filter((f): f is File => f instanceof File && f.size > 0);
   const newGalleryUrls = await Promise.all(newGalleryFiles.map((f) => uploadImage(f, 'properties')));
 
+  const parseCount = (value: FormDataEntryValue | null): number | undefined => {
+    const n = parseInt(String(value));
+    return Number.isNaN(n) ? undefined : n;
+  };
+
   return {
     slug: (formData.get('slug') as string).trim(),
     name: (formData.get('name') as string).trim(),
@@ -29,8 +34,8 @@ async function parsePropertyFields(formData: FormData) {
     location: (formData.get('location') as string).trim(),
     price: (formData.get('price') as string).trim(),
     priceShort: (formData.get('priceShort') as string).trim(),
-    beds: formData.get('beds') ? parseInt(formData.get('beds') as string) : undefined,
-    baths: formData.get('baths') ? parseInt(formData.get('baths') as string) : undefined,
+    beds: parseCount(formData.get('beds')),
+    baths: parseCount(formData.get('baths')),
     area: (formData.get('area') as string)?.trim() || undefined,
     img,
     imgPos: (formData.get('imgPos') as string)?.trim() || 'center',

@@ -45,8 +45,6 @@ next-env.d.ts
 
 # local/temp files
 /.local
-git
-im
 
 # secrets & keys
 *.key

@@ -47,7 +47,9 @@ export default async function Footer() {
             <Link href="/about" style={{ color: "rgba(255,255,255,.66)" }}>About</Link>
             <Link href="/faq" style={{ color: "rgba(255,255,255,.66)" }}>FAQ</Link>
             <Link href="/properties" style={{ color: "rgba(255,255,255,.66)" }}>Developments</Link>
+            {/* Careers page not live yet
             <Link href="/contact" style={{ color: "rgba(255,255,255,.66)" }}>Careers</Link>
+            */}
             <Link href="/contact" style={{ color: "rgba(255,255,255,.66)" }}>Contact</Link>
           </div>
         </div>

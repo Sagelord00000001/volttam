@@ -3,10 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useCart } from "@/app/components/useCart";
+import CartIcon from "@/app/components/CartIcon";
 
 export default function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { count } = useCart();
 
   useEffect(() => {
     const onScroll = () => {
@@ -95,6 +98,7 @@ export default function Header() {
           </nav>
 
           <div className="nav-desktop" style={{ alignItems: "center", gap: 10, flexShrink: 0 }}>
+            <CartIcon />
             <Link
               href="/contact"
               style={{
@@ -113,28 +117,31 @@ export default function Header() {
             </Link>
           </div>
 
-          <button
-            className="nav-mobile-btn"
-            onClick={() => setMenuOpen(true)}
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: 10,
-              background: "var(--surface)",
-              border: "1px solid var(--line)",
-              cursor: "pointer",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
-            }}
-            aria-label="Open menu"
-          >
-            <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
-              <rect y="0" width="18" height="2" rx="1" fill="var(--ink)" />
-              <rect y="6" width="18" height="2" rx="1" fill="var(--ink)" />
-              <rect y="12" width="18" height="2" rx="1" fill="var(--ink)" />
-            </svg>
-          </button>
+          <div className="nav-mobile-btn" style={{ alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <CartIcon />
+            <button
+              onClick={() => setMenuOpen(true)}
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: 10,
+                background: "var(--surface)",
+                border: "1px solid var(--line)",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+              aria-label="Open menu"
+            >
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+                <rect y="0" width="18" height="2" rx="1" fill="var(--ink)" />
+                <rect y="6" width="18" height="2" rx="1" fill="var(--ink)" />
+                <rect y="12" width="18" height="2" rx="1" fill="var(--ink)" />
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -189,6 +196,23 @@ export default function Header() {
             {label}
           </Link>
         ))}
+
+        <Link
+          href="/cart"
+          onClick={() => setMenuOpen(false)}
+          style={{
+            font: "600 18px var(--font-jakarta)",
+            color: "var(--ink)",
+            padding: "16px 0",
+            borderBottom: "1px solid var(--line)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <span>Cart</span>
+          {count > 0 && <span style={{ minWidth: 22, height: 22, padding: "0 7px", borderRadius: 11, background: "var(--gold)", color: "#231703", font: "700 13px var(--font-jakarta)", display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>{count}</span>}
+        </Link>
 
         <div style={{ marginTop: 24 }}>
           <Link

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getPublishedProperties } from "@/lib/queries";
 import ProtectedImage from "@/app/components/ProtectedImage";
+import BuildAnimation from "@/app/components/BuildAnimation";
 
 export default async function PropertiesSection() {
   const properties = await getPublishedProperties();
@@ -38,6 +39,11 @@ export default async function PropertiesSection() {
         <Link href="/properties" style={{ font: "700 14px var(--font-jakarta)", color: "var(--green)", whiteSpace: "nowrap" }}>
           View all developments →
         </Link>
+      </div>
+
+      {/* The build animation */}
+      <div style={{ marginBottom: "clamp(40px,5vw,64px)" }}>
+        <BuildAnimation />
       </div>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: "clamp(20px,3vw,44px)", alignItems: "stretch" }}>
@@ -120,10 +126,10 @@ export default async function PropertiesSection() {
 
           {/* CTAs */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
-            <Link href="/contact" style={{ flex: 1, minWidth: 160, textAlign: "center", padding: 15, borderRadius: 14, background: "var(--green-deep)", color: "#fff", font: "700 15px var(--font-jakarta)" }}>
+            <Link href={`/contact?interest=viewing&property=${encodeURIComponent(property.name)}`} style={{ flex: 1, minWidth: 160, textAlign: "center", padding: 15, borderRadius: 14, background: "var(--green-deep)", color: "#fff", font: "700 15px var(--font-jakarta)" }}>
               Book a Viewing
             </Link>
-            <Link href="/contact" style={{ flex: 1, minWidth: 160, textAlign: "center", padding: 15, borderRadius: 14, background: "#fff", border: "1px solid var(--line)", color: "var(--ink)", font: "700 15px var(--font-jakarta)" }}>
+            <Link href={`/contact?interest=brochure&property=${encodeURIComponent(property.name)}`} style={{ flex: 1, minWidth: 160, textAlign: "center", padding: 15, borderRadius: 14, background: "#fff", border: "1px solid var(--line)", color: "var(--ink)", font: "700 15px var(--font-jakarta)" }}>
               Request Brochure
             </Link>
           </div>

@@ -3,6 +3,7 @@ import { useActionState } from 'react';
 import type { InferSelectModel } from 'drizzle-orm';
 import type { testimonials } from '@/db/schema';
 import type { CSSProperties } from 'react';
+import Link from 'next/link';
 import { createTestimonial, updateTestimonial, deleteTestimonialById } from './actions';
 
 type Testimonial = InferSelectModel<typeof testimonials>;
@@ -200,7 +201,7 @@ export default function TestimonialForm({ testimonial }: Props) {
             </button>
 
             {!isEdit && (
-              <a
+              <Link
                 href="/admin/testimonials"
                 style={{
                   padding: '10px 20px',
@@ -216,7 +217,7 @@ export default function TestimonialForm({ testimonial }: Props) {
                 }}
               >
                 Cancel
-              </a>
+              </Link>
             )}
           </div>
         </form>

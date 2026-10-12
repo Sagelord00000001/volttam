@@ -125,10 +125,10 @@ export default async function PropertyDetailPage({ params }: Props) {
                 <div style={{ font: "500 14px/1.55 var(--font-jakarta)", color: "var(--body)", marginBottom: 22 }}>
                   Talk to our team about {property.name}. We&apos;ll arrange a private viewing at your convenience.
                 </div>
-                <Link href="/contact" style={{ display: "block", textAlign: "center", padding: "15px 20px", borderRadius: 14, background: "linear-gradient(180deg,var(--gold-lt),var(--gold))", color: "#231703", font: "700 15px var(--font-jakarta)", marginBottom: 10 }}>
+                <Link href={`/contact?interest=viewing&property=${encodeURIComponent(property.name)}`} style={{ display: "block", textAlign: "center", padding: "15px 20px", borderRadius: 14, background: "linear-gradient(180deg,var(--gold-lt),var(--gold))", color: "#231703", font: "700 15px var(--font-jakarta)", marginBottom: 10 }}>
                   Book a Viewing
                 </Link>
-                <Link href="/contact" style={{ display: "block", textAlign: "center", padding: "15px 20px", borderRadius: 14, background: "#fff", border: "1px solid var(--line)", color: "var(--ink)", font: "700 15px var(--font-jakarta)" }}>
+                <Link href={`/contact?interest=brochure&property=${encodeURIComponent(property.name)}`} style={{ display: "block", textAlign: "center", padding: "15px 20px", borderRadius: 14, background: "#fff", border: "1px solid var(--line)", color: "var(--ink)", font: "700 15px var(--font-jakarta)" }}>
                   Request Brochure
                 </Link>
                 <div style={{ marginTop: 20, paddingTop: 20, borderTop: "1px solid var(--line)", font: "500 13px var(--font-jakarta)", color: "var(--muted)" }}>

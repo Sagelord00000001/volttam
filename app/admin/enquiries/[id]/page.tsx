@@ -1,7 +1,6 @@
 import { db } from '@/db';
 import { enquiries } from '@/db/schema';
 import { eq } from 'drizzle-orm';
-import { revalidatePath } from 'next/cache';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
@@ -84,7 +83,6 @@ export default async function EnquiryDetailPage({
     await db.update(enquiries)
       .set({ status: 'read' })
       .where(eq(enquiries.id, Number(id)));
-    revalidatePath('/admin/enquiries');
     enquiry.status = 'read';
   }
 

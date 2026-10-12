@@ -2,12 +2,25 @@ import { NextRequest, NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
 import { resolveSiteMode } from '@/lib/site';
 
-function getSecret(): Uint8Array {
+function getSecret(): Uint8Array | null {
   const s = process.env.JWT_SECRET;
-  if (!s || s.length < 32) {
-    throw new Error('JWT_SECRET env var must be set (min 32 chars). Add it to .env.local.');
-  }
+  if (!s || s.length < 32) return null;
   return new TextEncoder().encode(s);
+}
+
+function buildCsp(nonce: string): string {
+  const isDev = process.env.NODE_ENV !== 'production';
+  return [
+    "default-src 'self'",
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ''}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self'",
+    "connect-src 'self' https://api.resend.com",
+    "frame-src 'none'",
+    "object-src 'none'",
+    "base-uri 'self'",
+  ].join('; ');
 }
 
 export async function proxy(request: NextRequest) {
@@ -15,13 +28,34 @@ export async function proxy(request: NextRequest) {
   const host = request.headers.get('host') ?? '';
   const siteMode = resolveSiteMode(host);
 
+  // Per-request nonce → strict CSP without unsafe-inline for scripts.
+  const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
+  const csp = buildCsp(nonce);
+
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-nonce', nonce);
+  requestHeaders.set('content-security-policy', csp);
+
+  const withCsp = (res: NextResponse): NextResponse => {
+    res.headers.set('content-security-policy', csp);
+    return res;
+  };
+
   // On the properties and paint domains, serve their dedicated landing page at /
   if (pathname === '/') {
     if (siteMode === 'home') {
-      return NextResponse.rewrite(new URL('/properties', request.url));
+      return withCsp(
+        NextResponse.rewrite(new URL('/properties', request.url), {
+          request: { headers: requestHeaders },
+        }),
+      );
     }
     if (siteMode === 'paint') {
-      return NextResponse.rewrite(new URL('/paint', request.url));
+      return withCsp(
+        NextResponse.rewrite(new URL('/paint', request.url), {
+          request: { headers: requestHeaders },
+        }),
+      );
     }
   }
 
@@ -38,23 +72,30 @@ export async function proxy(request: NextRequest) {
   // Guard /admin routes — skip the login page itself
   if (pathname.startsWith('/admin') && !pathname.startsWith('/admin/login')) {
     const token = request.cookies.get('admin_token')?.value;
+    const secret = getSecret();
 
-    if (!token) {
-      return NextResponse.redirect(new URL('/admin/login', request.url));
+    // If we can't verify (no token, or JWT_SECRET unset), deny access rather
+    // than throwing — a misconfigured secret must not 500 the whole site.
+    if (!token || !secret) {
+      return withCsp(NextResponse.redirect(new URL('/admin/login', request.url)));
     }
 
     try {
-      await jwtVerify(token, getSecret());
+      await jwtVerify(token, secret);
     } catch {
       const res = NextResponse.redirect(new URL('/admin/login', request.url));
       res.cookies.delete('admin_token');
-      return res;
+      return withCsp(res);
     }
   }
 
-  return NextResponse.next();
+  return withCsp(NextResponse.next({ request: { headers: requestHeaders } }));
 }
 
 export const config = {
-  matcher: ['/', '/admin/:path*', '/assets/:path*'],
+  // Apply to all document routes (skip static assets), plus /assets/* for hotlink checks.
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|.*\\.(?:png|jpg|jpeg|svg|webp|avif|gif|ico|css|js|txt|xml|woff|woff2|map)$).*)',
+    '/assets/:path*',
+  ],
 };

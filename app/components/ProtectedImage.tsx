@@ -7,6 +7,7 @@ export default function ProtectedImage({ style, ...props }: ImageProps) {
     <>
       <Image
         {...props}
+        alt={props.alt}
         draggable={false}
         style={{ WebkitUserDrag: 'none', userSelect: 'none', ...style } as React.CSSProperties}
       />
