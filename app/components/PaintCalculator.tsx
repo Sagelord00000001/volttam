@@ -68,8 +68,9 @@ export default function PaintCalculator() {
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginBottom: 20 }}>
             <div style={{ flex: "1 1 180px" }}>
-              <label style={{ display: "block", font: "600 11px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--ink)", marginBottom: 7 }}>FINISH</label>
+              <label htmlFor="paint-finish" style={{ display: "block", font: "600 11px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--ink)", marginBottom: 7 }}>FINISH</label>
               <select
+                id="paint-finish"
                 value={product} onChange={(e) => setProduct(e.target.value)}
                 style={{ width: "100%", padding: "12px 14px", borderRadius: 12, border: "1px solid var(--line)", font: "500 15px var(--font-jakarta)", color: "var(--ink)", outline: "none", background: "#fff" }}
               >
@@ -97,7 +98,7 @@ export default function PaintCalculator() {
                 </div>
                 <div style={{ width: 1, background: "var(--line)", alignSelf: "stretch" }} />
                 <div style={{ textAlign: "center", flex: 1 }}>
-                  <div style={{ font: "800 32px var(--font-jakarta)", color: "var(--gold)", lineHeight: 1 }}>₦{estimatedCost.toLocaleString()}</div>
+                  <div style={{ font: "800 32px var(--font-jakarta)", color: "var(--gold-text)", lineHeight: 1 }}>₦{estimatedCost.toLocaleString()}</div>
                   <div style={{ font: "600 11px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--muted)", marginTop: 5 }}>ESTIMATED COST</div>
                 </div>
                 <div style={{ width: 1, background: "var(--line)", alignSelf: "stretch" }} />

@@ -51,7 +51,7 @@ export default function CartClient() {
                   <span style={{ font: "700 14px var(--font-jakarta)", minWidth: 28, textAlign: "center", color: "var(--ink)" }}>{item.qty}</span>
                   <button type="button" onClick={() => setQty(item.productId, item.qty + 1)} aria-label={`Increase quantity of ${item.name}`} style={{ width: 26, height: 26, border: "none", background: "transparent", borderRadius: 7, fontSize: 15, cursor: "pointer", color: "var(--ink)" }}>+</button>
                 </div>
-                <div style={{ font: "800 15px var(--font-jakarta)", color: "var(--gold)", minWidth: 70, textAlign: "right" }}>{formatNaira(parsePrice(item.price) * item.qty)}</div>
+                <div style={{ font: "800 15px var(--font-jakarta)", color: "var(--gold-text)", minWidth: 70, textAlign: "right" }}>{formatNaira(parsePrice(item.price) * item.qty)}</div>
                 <button type="button" onClick={() => remove(item.productId)} aria-label={`Remove ${item.name} from cart`} style={{ border: "none", background: "transparent", color: "var(--muted)", fontSize: 18, cursor: "pointer", padding: 4, lineHeight: 1 }}>×</button>
               </div>
             </div>

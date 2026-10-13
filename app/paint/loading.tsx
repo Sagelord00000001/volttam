@@ -13,9 +13,9 @@ export default function Loading() {
               <span style={{ width: 22, height: 1.5, background: "var(--gold)" }} />
               <span style={{ font: "600 11px var(--font-grotesk)", letterSpacing: ".26em", color: "var(--gold-lt)" }}>VOLTTAM PAINT</span>
             </div>
-            <h1 style={{ margin: 0, font: "800 clamp(32px,5vw,58px)/1.04 var(--font-jakarta)", letterSpacing: "-.02em", color: "#fff", maxWidth: 700 }}>
+            <div aria-hidden="true" style={{ font: "800 clamp(32px,5vw,58px)/1.04 var(--font-jakarta)", letterSpacing: "-.02em", color: "#fff", maxWidth: 700 }}>
               The paint that protects the build.
-            </h1>
+            </div>
             <p style={{ margin: "16px 0 0", font: "500 clamp(15px,1.5vw,17px)/1.6 var(--font-jakarta)", color: "rgba(255,255,255,.78)", maxWidth: 500 }}>
               Professional-grade finishes engineered for Nigerian conditions. The same coatings on every Volttam residence, now available for your projects.
             </p>

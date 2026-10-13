@@ -2,23 +2,68 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
+import JsonLd from "@/app/components/JsonLd";
 import { getPaintProducts } from "@/lib/queries";
 import PaintCalculator from "@/app/components/PaintCalculator";
 import SisterSiteCallout from "@/app/components/SisterSiteCallout";
 import ProtectedImage from "@/app/components/ProtectedImage";
 import AddToCartButton from "@/app/components/AddToCartButton";
-import { siteUrl } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Premium Paint Products in Lagos",
-  description: "Professional-grade paint finishes — screeding, emulsion, matt and satin. The same coatings that finish every Volttam residence, available for your own projects.",
-  alternates: { canonical: siteUrl('paint') },
-};
+  description:
+    "Professional-grade paint finishes — screeding, emulsion, matt and satin. The same coatings that finish every Volttam residence, available for your own projects.",
+  path: "/paint",
+});
+
+function toAbsoluteImage(src: string): string {
+  return /^https?:\/\//.test(src) ? src : absoluteUrl(src);
+}
 
 export default async function PaintPage() {
   const paintProducts = await getPaintProducts();
+
+  const productsSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...paintProducts.map((p) => {
+        const price = Number(p.price.replace(/[^\d.]/g, ""));
+        return {
+          "@type": "Product",
+          name: p.name,
+          description: p.longDesc,
+          sku: p.productId,
+          category: "Paint",
+          brand: { "@type": "Brand", name: "Volttam" },
+          ...(p.img ? { image: toAbsoluteImage(p.img) } : {}),
+          ...(Number.isFinite(price) && price > 0
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  url: absoluteUrl("/paint"),
+                  price,
+                  priceCurrency: "NGN",
+                  availability: "https://schema.org/InStock",
+                  itemCondition: "https://schema.org/NewCondition",
+                },
+              }
+            : {}),
+        };
+      }),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Paint", item: absoluteUrl("/paint") },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
       <Header />
@@ -76,7 +121,7 @@ export default async function PaintPage() {
 
                   {/* Price + CTA */}
                   <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, marginTop: 20, paddingTop: 16, borderTop: "1px solid var(--line)" }}>
-                    <span style={{ font: "800 20px var(--font-jakarta)", color: "var(--gold)" }}>{p.price}</span>
+                    <span style={{ font: "800 20px var(--font-jakarta)", color: "var(--gold-text)" }}>{p.price}</span>
                     <div style={{ display: "flex", alignItems: "center", gap: 10, marginLeft: "auto" }}>
                       <AddToCartButton productId={p.productId} name={p.name} price={p.price} />
                       <Link href="/contact" style={{ padding: "10px 18px", borderRadius: 12, background: "var(--green-deep)", color: "#fff", font: "700 13px var(--font-jakarta)" }}>
@@ -109,6 +154,7 @@ export default async function PaintPage() {
         </div>
       </main>
       <Footer />
+      <JsonLd data={productsSchema} />
     </>
   );
 }

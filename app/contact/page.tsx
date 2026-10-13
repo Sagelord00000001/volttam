@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import ContactForm from "@/app/components/ContactForm";
-import { APEX_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
-  description: "Book a property viewing, order paint samples, or ask us anything. Our team is ready to help.",
-  alternates: { canonical: `${APEX_URL}/contact` },
-};
+  description:
+    "Book a property viewing, order paint samples, or ask us anything about our Lagos developments and premium paint range. Our team is ready to help and responds within 24 hours.",
+  path: "/contact",
+});
 
 const contactDetails = [
   { icon: "📞", label: "Phone", value: "+234 812 694 9927" },

@@ -100,7 +100,7 @@ export default function NewsletterSection() {
                   Something went wrong. Please try again.
                 </div>
               )}
-              <div style={{ font: "500 12px var(--font-jakarta)", color: "rgba(255,255,255,.4)" }}>
+              <div style={{ font: "500 12px var(--font-jakarta)", color: "rgba(255,255,255,.6)" }}>
                 No spam. Unsubscribe any time.
               </div>
             </form>

@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Disable streaming metadata so <title>/<meta> are always emitted in <head>
+  // (async generateMetadata would otherwise append them to <body>, where
+  // non-JS SEO tools and audits fail to see them).
+  htmlLimitedBots: /.*/,
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

@@ -3,7 +3,7 @@ import { getPublishedProperties } from "@/lib/queries";
 
 const STATUS_STYLE: Record<string, { color: string; background: string }> = {
   green: { color: "var(--green)", background: "rgba(31,122,67,.1)" },
-  gold: { color: "var(--gold)", background: "rgba(196,146,43,.12)" },
+  gold: { color: "var(--gold-text)", background: "rgba(196,146,43,.12)" },
   muted: { color: "var(--body)", background: "var(--surface)" },
 };
 
@@ -102,7 +102,7 @@ export default async function DevelopmentsSection() {
                 </div>
                 <div style={{ font: "500 13px var(--font-jakarta)", color: "var(--muted)", marginTop: 5 }}>{p.location}</div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 16 }}>
-                  <span style={{ font: "800 19px var(--font-jakarta)", color: "var(--gold)" }}>{p.price}</span>
+                  <span style={{ font: "800 19px var(--font-jakarta)", color: "var(--gold-text)" }}>{p.price}</span>
                   {p.beds && (
                     <span style={{ font: "600 12px var(--font-jakarta)", color: "var(--body)" }}>
                       {p.beds} bd · {p.baths} ba

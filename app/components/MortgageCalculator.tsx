@@ -35,10 +35,11 @@ export default function MortgageCalculator({ propertyPrice }: Props) {
         {/* Deposit slider */}
         <div>
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-            <label style={{ font: "600 12px var(--font-jakarta)", color: "var(--body)" }}>Initial Deposit</label>
+            <label htmlFor="mortgage-deposit" style={{ font: "600 12px var(--font-jakarta)", color: "var(--body)" }}>Initial Deposit</label>
             <span style={{ font: "700 13px var(--font-jakarta)", color: "var(--ink)" }}>{depositPct}%</span>
           </div>
           <input
+            id="mortgage-deposit"
             type="range" min={20} max={70} step={5}
             value={depositPct}
             onChange={(e) => setDepositPct(Number(e.target.value))}
@@ -83,7 +84,7 @@ export default function MortgageCalculator({ propertyPrice }: Props) {
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", paddingTop: 8, borderTop: "1px solid var(--line)" }}>
             <span style={{ font: "700 13px var(--font-jakarta)", color: "var(--green)" }}>Monthly Instalment</span>
-            <span style={{ font: "800 17px var(--font-jakarta)", color: "var(--gold)" }}>{formatNaira(monthly)}</span>
+            <span style={{ font: "800 17px var(--font-jakarta)", color: "var(--gold-text)" }}>{formatNaira(monthly)}</span>
           </div>
         </div>
         <p style={{ margin: 0, font: "500 11px/1.5 var(--font-jakarta)", color: "var(--muted)" }}>

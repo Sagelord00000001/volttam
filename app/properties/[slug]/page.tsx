@@ -3,25 +3,32 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
+import JsonLd from "@/app/components/JsonLd";
 import { getPropertyBySlug } from "@/lib/queries";
 import PropertyGallery from "@/app/components/PropertyGallery";
 import PropertyShareButtons from "@/app/components/PropertyShareButtons";
 import MortgageCalculator from "@/app/components/MortgageCalculator";
-import { siteUrl } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = 'force-dynamic';
 
 type Props = { params: Promise<{ slug: string }> };
 
+function toAbsoluteImage(src: string): string {
+  return /^https?:\/\//.test(src) ? src : absoluteUrl(src);
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const property = await getPropertyBySlug(slug);
-  if (!property) return { title: "Property Not Found" };
-  return {
-    title: property.name,
+  if (!property) return { title: "Property Not Found", robots: { index: false, follow: true } };
+  return pageMetadata({
+    title: `${property.name} — ${property.location}`,
     description: property.description,
-    alternates: { canonical: `${siteUrl('home')}/properties/${slug}` },
-  };
+    path: `/properties/${slug}`,
+    ogImage: toAbsoluteImage(property.img),
+  });
 }
 
 export default async function PropertyDetailPage({ params }: Props) {
@@ -31,10 +38,65 @@ export default async function PropertyDetailPage({ params }: Props) {
 
   const statusColors = {
     green: { color: "var(--green)", background: "rgba(31,122,67,.1)" },
-    gold: { color: "var(--gold)", background: "rgba(196,146,43,.12)" },
+    gold: { color: "var(--gold-text)", background: "rgba(196,146,43,.12)" },
     muted: { color: "var(--body)", background: "var(--surface)" },
   };
   const sc = statusColors[property.statusColor as keyof typeof statusColors] ?? statusColors.muted;
+
+  const images = Array.from(new Set([property.img, ...property.gallery].filter(Boolean))).map(toAbsoluteImage);
+  const priceDigits = Number(property.price.replace(/[^\d.]/g, ""));
+  const areaDigits = property.area ? Number(property.area.replace(/[^\d.]/g, "")) : NaN;
+
+  const listingSchema = {
+    "@context": "https://schema.org",
+    "@type": "RealEstateListing",
+    name: property.name,
+    description: property.description,
+    url: absoluteUrl(`/properties/${slug}`),
+    image: images,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: property.location,
+      addressRegion: "Lagos",
+      addressCountry: "NG",
+    },
+    ...(Number.isFinite(areaDigits) && areaDigits > 0
+      ? { floorSize: { "@type": "QuantitativeValue", value: areaDigits, unitCode: "MTK" } }
+      : {}),
+    ...(property.beds
+      ? {
+          about: {
+            "@type": "Residence",
+            name: property.name,
+            numberOfRooms: property.beds,
+            ...(property.baths ? { numberOfBathroomsTotal: property.baths } : {}),
+          },
+        }
+      : {}),
+    ...(Number.isFinite(priceDigits) && priceDigits > 0
+      ? {
+          offers: {
+            "@type": "Offer",
+            price: priceDigits,
+            priceCurrency: "NGN",
+            availability: /sold/i.test(property.statusLabel)
+              ? "https://schema.org/SoldOut"
+              : "https://schema.org/InStock",
+            url: absoluteUrl(`/properties/${slug}`),
+          },
+        }
+      : {}),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Properties", item: absoluteUrl("/properties") },
+      { "@type": "ListItem", position: 3, name: property.name, item: absoluteUrl(`/properties/${slug}`) },
+    ],
+  };
 
   return (
     <>
@@ -72,7 +134,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                 {property.name}
               </h1>
 
-              <div style={{ font: "800 clamp(26px,3vw,36px) var(--font-jakarta)", color: "var(--gold)", marginTop: 16 }}>
+              <div style={{ font: "800 clamp(26px,3vw,36px) var(--font-jakarta)", color: "var(--gold-text)", marginTop: 16 }}>
                 {property.price}
               </div>
 
@@ -146,6 +208,8 @@ export default async function PropertyDetailPage({ params }: Props) {
         </div>
       </main>
       <Footer />
+      <JsonLd data={listingSchema} />
+      <JsonLd data={breadcrumbSchema} />
     </>
   );
 }

@@ -140,7 +140,7 @@ export default function ContactForm({ initialSubject, initialProperty }: Props) 
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginTop: 14, paddingTop: 12, borderTop: "1px solid var(--line)" }}>
             <span style={{ font: "600 14px var(--font-jakarta)", color: "var(--ink)" }}>Subtotal (est.)</span>
-            <span style={{ font: "800 18px var(--font-jakarta)", color: "var(--gold)" }}>{formatNaira(subtotal)}</span>
+            <span style={{ font: "800 18px var(--font-jakarta)", color: "var(--gold-text)" }}>{formatNaira(subtotal)}</span>
           </div>
         </div>
       )}
@@ -160,30 +160,30 @@ export default function ContactForm({ initialSubject, initialProperty }: Props) 
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
         <div style={{ flex: "1 1 200px" }}>
-          <label style={labelStyle}>FULL NAME *</label>
-          <input style={inputStyle} type="text" value={form.name} onChange={set("name")} placeholder="Your name" required />
+          <label style={labelStyle} htmlFor="contact-name">FULL NAME *</label>
+          <input id="contact-name" style={inputStyle} type="text" value={form.name} onChange={set("name")} placeholder="Your name" required />
         </div>
         <div style={{ flex: "1 1 200px" }}>
-          <label style={labelStyle}>EMAIL *</label>
-          <input style={inputStyle} type="email" value={form.email} onChange={set("email")} placeholder="your@email.com" required />
+          <label style={labelStyle} htmlFor="contact-email">EMAIL *</label>
+          <input id="contact-email" style={inputStyle} type="email" value={form.email} onChange={set("email")} placeholder="your@email.com" required />
         </div>
       </div>
 
       <div style={{ marginTop: 14 }}>
-        <label style={labelStyle}>PHONE</label>
-        <input style={inputStyle} type="tel" value={form.phone} onChange={set("phone")} placeholder="+234 ..." />
+        <label style={labelStyle} htmlFor="contact-phone">PHONE</label>
+        <input id="contact-phone" style={inputStyle} type="tel" value={form.phone} onChange={set("phone")} placeholder="+234 ..." />
       </div>
 
       <div style={{ marginTop: 14 }}>
-        <label style={labelStyle}>SUBJECT *</label>
-        <select style={{ ...inputStyle, appearance: "none" }} value={subjectValue} onChange={set("subject")} required>
+        <label style={labelStyle} htmlFor="contact-subject">SUBJECT *</label>
+        <select id="contact-subject" style={{ ...inputStyle, appearance: "none" }} value={subjectValue} onChange={set("subject")} required>
           {subjects.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
       </div>
 
       <div style={{ marginTop: 14 }}>
-        <label style={labelStyle}>MESSAGE *</label>
-        <textarea style={{ ...inputStyle, minHeight: 130, resize: "vertical" }} value={messageValue} onChange={set("message")} placeholder="Tell us what you have in mind..." required />
+        <label style={labelStyle} htmlFor="contact-message">MESSAGE *</label>
+        <textarea id="contact-message" style={{ ...inputStyle, minHeight: 130, resize: "vertical" }} value={messageValue} onChange={set("message")} placeholder="Tell us what you have in mind..." required />
       </div>
 
       {errorMsg && (
@@ -195,7 +195,7 @@ export default function ContactForm({ initialSubject, initialProperty }: Props) 
       <button
         type="submit"
         disabled={status === "loading"}
-        style={{ marginTop: 20, width: "100%", padding: "15px 20px", borderRadius: 14, border: "none", background: status === "loading" ? "var(--muted)" : "linear-gradient(180deg,var(--gold-lt),var(--gold))", color: "#231703", font: "700 15px var(--font-jakarta)", cursor: status === "loading" ? "not-allowed" : "pointer", transition: "opacity .2s" }}
+        style={{ marginTop: 20, width: "100%", padding: "15px 20px", borderRadius: 14, border: "none", background: status === "loading" ? "#b7c2bb" : "linear-gradient(180deg,var(--gold-lt),var(--gold))", color: "#231703", font: "700 15px var(--font-jakarta)", cursor: status === "loading" ? "not-allowed" : "pointer", transition: "opacity .2s" }}
       >
         {status === "loading" ? "Sending…" : "Send Message"}
       </button>

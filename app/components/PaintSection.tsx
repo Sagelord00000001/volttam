@@ -81,7 +81,7 @@ export default async function PaintSection() {
                 <div style={{ font: "700 14px var(--font-jakarta)", color: "var(--ink)" }}>{paint.name}</div>
                 <div style={{ font: "500 11px var(--font-grotesk)", color: "var(--muted)", marginTop: 3 }}>{paint.desc}</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginTop: 10 }}>
-                  <span style={{ font: "800 15px var(--font-jakarta)", color: "var(--gold)" }}>{paint.price}</span>
+                  <span style={{ font: "800 15px var(--font-jakarta)", color: "var(--gold-text)" }}>{paint.price}</span>
                   <AddToCartButton productId={paint.productId} name={paint.name} price={paint.price} />
                 </div>
               </div>

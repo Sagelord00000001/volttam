@@ -12,6 +12,7 @@ export default function SisterSiteCallout({ variant }: { variant: 'homes' | 'pai
           href: paintUrl,
           bg: 'var(--green-deep)',
           color: '#fff',
+          eyebrowColor: 'var(--gold)',
           bodyColor: 'rgba(255,255,255,.75)',
           ctaBg: 'linear-gradient(180deg,var(--gold-lt),var(--gold))',
           ctaColor: '#231703',
@@ -24,6 +25,7 @@ export default function SisterSiteCallout({ variant }: { variant: 'homes' | 'pai
           href: homesUrl,
           bg: 'var(--surface)',
           color: 'var(--ink)',
+          eyebrowColor: 'var(--gold-text)',
           bodyColor: 'var(--body)',
           ctaBg: 'var(--green-deep)',
           ctaColor: '#fff',
@@ -46,7 +48,7 @@ export default function SisterSiteCallout({ variant }: { variant: 'homes' | 'pai
         <div style={{ flex: '1 1 320px', minWidth: 280 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
             <span style={{ width: 22, height: 1.5, background: 'var(--gold)' }} />
-            <span style={{ font: '600 11px var(--font-grotesk)', letterSpacing: '.26em', color: 'var(--gold)' }}>
+            <span style={{ font: '600 11px var(--font-grotesk)', letterSpacing: '.26em', color: content.eyebrowColor }}>
               {content.eyebrow}
             </span>
           </div>

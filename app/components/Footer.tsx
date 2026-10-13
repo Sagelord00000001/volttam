@@ -141,15 +141,15 @@ export default async function Footer() {
             justifyContent: "space-between",
             gap: 12,
             font: "500 12px var(--font-grotesk)",
-            color: "rgba(255,255,255,.45)",
+            color: "rgba(255,255,255,.6)",
           }}
         >
           <span>© 2026 Volttam. All rights reserved.</span>
           <span style={{ display: "flex", gap: 20 }}>
-            <Link href="/privacy" style={{ color: "rgba(255,255,255,.45)" }}>Privacy</Link>
-            <Link href="/terms" style={{ color: "rgba(255,255,255,.45)" }}>Terms</Link>
-            <Link href="/cookies" style={{ color: "rgba(255,255,255,.45)" }}>Cookies</Link>
-            <a href={sisterHref} rel="noopener noreferrer" style={{ color: "rgba(255,255,255,.45)" }}>
+            <Link href="/privacy" style={{ color: "rgba(255,255,255,.6)" }}>Privacy</Link>
+            <Link href="/terms" style={{ color: "rgba(255,255,255,.6)" }}>Terms</Link>
+            <Link href="/cookies" style={{ color: "rgba(255,255,255,.6)" }}>Cookies</Link>
+            <a href={sisterHref} rel="noopener noreferrer" style={{ color: "rgba(255,255,255,.6)" }}>
               Also: {sisterLabel}
             </a>
           </span>

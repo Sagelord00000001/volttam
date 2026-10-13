@@ -30,13 +30,13 @@ export default function HeroSection() {
         {/* Left copy */}
         <div className="hero-text" style={{ flex: "1 1 380px", minWidth: 300, maxWidth: 580 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 22 }}>
-            <span style={{ font: "700 12px var(--font-grotesk)", letterSpacing: ".12em", color: "var(--gold)" }}>READY</span>
+            <span style={{ font: "700 12px var(--font-grotesk)", letterSpacing: ".12em", color: "var(--gold-text)" }}>READY</span>
             <span style={{ width: 22, height: 1.5, background: "var(--gold)" }} />
             <span style={{ font: "600 11px var(--font-grotesk)", letterSpacing: ".26em", color: "var(--green)" }}>TO MOVE IN</span>
           </div>
           <h1 style={{ margin: 0, font: "800 clamp(40px,6.6vw,78px)/0.98 var(--font-jakarta)", letterSpacing: "-.03em", color: "var(--ink)" }}>
             <span style={{ display: "block" }}>Built Strong.</span>
-            <span style={{ display: "block", color: "var(--gold)" }}>Built Volttam.</span>
+            <span style={{ display: "block", color: "var(--gold-text)" }}>Built Volttam.</span>
           </h1>
           <p style={{ margin: "22px 0 0", maxWidth: 440, font: "500 clamp(15px,1.5vw,17px)/1.6 var(--font-jakarta)", color: "var(--body)" }}>
             One brand for premium paint and landmark real estate. Engineered, primed and finished to a standard that lasts.

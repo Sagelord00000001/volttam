@@ -1,13 +1,12 @@
 import type { MetadataRoute } from "next";
-import { headers } from "next/headers";
 import { db } from "@/db";
 import { properties } from "@/db/schema";
 import { eq } from "drizzle-orm";
-import { resolveSiteMode, siteUrl } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 
 export const dynamic = 'force-dynamic';
 
-async function getPropertyRoutes(base: string): Promise<MetadataRoute.Sitemap> {
+async function getPropertyRoutes(): Promise<MetadataRoute.Sitemap> {
   try {
     const rows = await db
       .select({ slug: properties.slug, updatedAt: properties.updatedAt })
@@ -15,7 +14,7 @@ async function getPropertyRoutes(base: string): Promise<MetadataRoute.Sitemap> {
       .where(eq(properties.published, true));
 
     return rows.map((p) => ({
-      url: `${base}/properties/${p.slug}`,
+      url: absoluteUrl(`/properties/${p.slug}`),
       lastModified: p.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.8,
@@ -26,33 +25,24 @@ async function getPropertyRoutes(base: string): Promise<MetadataRoute.Sitemap> {
   }
 }
 
+/**
+ * One canonical sitemap on the canonical host. The home./paint. subdomains
+ * share this sitemap (pointed to from their robots.txt) rather than emitting
+ * duplicate, host-specific sitemaps.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const host = (await headers()).get('host');
-  const mode = resolveSiteMode(host);
-  const base = siteUrl(mode);
-  const now = new Date();
+  const propertyRoutes = await getPropertyRoutes();
 
-  if (mode === 'paint') {
-    return [{ url: base, lastModified: now, changeFrequency: "monthly", priority: 1 }];
-  }
-
-  if (mode === 'home') {
-    const propertyRoutes = await getPropertyRoutes(base);
-    return [
-      { url: base, lastModified: now, changeFrequency: "weekly", priority: 1 },
-      ...propertyRoutes,
-    ];
-  }
-
-  // Apex ("main") — full site, unchanged from before the domain split
-  const propertyRoutes = await getPropertyRoutes(base);
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: base, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/properties`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${base}/paint`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.6 },
-    { url: `${base}/faq`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/properties"), changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/paint"), changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/about"), changeFrequency: "monthly", priority: 0.7 },
+    { url: absoluteUrl("/contact"), changeFrequency: "yearly", priority: 0.6 },
+    { url: absoluteUrl("/faq"), changeFrequency: "monthly", priority: 0.5 },
+    { url: absoluteUrl("/privacy"), changeFrequency: "yearly", priority: 0.3 },
+    { url: absoluteUrl("/terms"), changeFrequency: "yearly", priority: 0.3 },
+    { url: absoluteUrl("/cookies"), changeFrequency: "yearly", priority: 0.3 },
   ];
 
   return [...staticRoutes, ...propertyRoutes];

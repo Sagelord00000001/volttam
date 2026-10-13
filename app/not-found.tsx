@@ -4,7 +4,8 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Page Not Found — Volttam",
+  title: "Page Not Found",
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {

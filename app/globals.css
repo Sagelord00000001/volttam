@@ -3,6 +3,7 @@
 @theme {
   --color-gold: var(--gold);
   --color-gold-lt: var(--gold-lt);
+  --color-gold-text: var(--gold-text);
   --color-green: var(--green);
   --color-green-deep: var(--green-deep);
   --color-ink: var(--ink);
@@ -17,11 +18,14 @@
 :root {
   --gold: #c4922b;
   --gold-lt: #e3b65a;
+  /* Text-only darker gold: passes WCAG AA on white/--surface. Keep --gold for
+     backgrounds, borders and gradients (whose dark text already contrasts). */
+  --gold-text: #8a6418;
   --green: #1f7a43;
   --green-deep: #0e3a24;
   --ink: #15241c;
   --body: #586b60;
-  --muted: #8a9a90;
+  --muted: #63756a;
   --line: #eceff0;
   --bg: #ffffff;
   --surface: #f7f9f7;

@@ -93,7 +93,7 @@ export default async function PropertiesSection() {
           <div style={{ font: "500 15px var(--font-jakarta)", color: "var(--body)", marginTop: 6 }}>
             {property.location}{property.beds ? ` · ${property.beds} Bedroom Detached` : ""}
           </div>
-          <div style={{ font: "800 clamp(26px,3vw,34px) var(--font-jakarta)", color: "var(--gold)", marginTop: 18 }}>
+          <div style={{ font: "800 clamp(26px,3vw,34px) var(--font-jakarta)", color: "var(--gold-text)", marginTop: 18 }}>
             {property.price}
           </div>
           <p style={{ margin: "16px 0 0", maxWidth: 430, font: "500 15px/1.6 var(--font-jakarta)", color: "var(--body)" }}>

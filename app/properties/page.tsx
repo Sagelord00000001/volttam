@@ -3,19 +3,44 @@ import Link from "next/link";
 import Header from "@/app/components/Header";
 import ProtectedImage from "@/app/components/ProtectedImage";
 import Footer from "@/app/components/Footer";
+import JsonLd from "@/app/components/JsonLd";
 import { getPublishedProperties } from "@/lib/queries";
-import { siteUrl } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Properties for Sale in Lagos",
-  description: "Browse Volttam's landmark residential developments across Lagos. Ready-to-move and off-plan homes, finished to an uncompromising standard.",
-  alternates: { canonical: siteUrl('home') },
-};
+  description:
+    "Browse Volttam's landmark residential developments across Lekki, Ikoyi and Victoria Island. Ready-to-move and off-plan homes, finished to an uncompromising standard.",
+  path: "/properties",
+});
 
 export default async function PropertiesPage() {
   const properties = await getPublishedProperties();
+
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Volttam properties for sale in Lagos",
+    itemListElement: properties.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: absoluteUrl(`/properties/${p.slug}`),
+      name: p.name,
+    })),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Properties", item: absoluteUrl("/properties") },
+    ],
+  };
+
   return (
     <>
       <Header />
@@ -66,7 +91,7 @@ export default async function PropertiesPage() {
                       borderRadius: 20,
                       whiteSpace: "nowrap",
                       flexShrink: 0,
-                      color: p.statusColor === "green" ? "var(--green)" : p.statusColor === "gold" ? "var(--gold)" : "var(--body)",
+                      color: p.statusColor === "green" ? "var(--green)" : p.statusColor === "gold" ? "var(--gold-text)" : "var(--body)",
                       background: p.statusColor === "green" ? "rgba(31,122,67,.1)" : p.statusColor === "gold" ? "rgba(196,146,43,.12)" : "var(--surface)",
                     }}>
                       {p.statusLabel}
@@ -74,7 +99,7 @@ export default async function PropertiesPage() {
                   </div>
                   <div style={{ font: "500 13px var(--font-jakarta)", color: "var(--muted)", marginTop: 5 }}>{p.location}</div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 16 }}>
-                    <span style={{ font: "800 20px var(--font-jakarta)", color: "var(--gold)" }}>{p.priceShort}</span>
+                    <span style={{ font: "800 20px var(--font-jakarta)", color: "var(--gold-text)" }}>{p.priceShort}</span>
                     {p.beds ? (
                       <span style={{ font: "600 12px var(--font-jakarta)", color: "var(--body)" }}>{p.beds} bd · {p.baths} ba{p.area ? ` · ${p.area}` : ""}</span>
                     ) : (
@@ -98,6 +123,8 @@ export default async function PropertiesPage() {
         </div>
       </main>
       <Footer />
+      <JsonLd data={itemListSchema} />
+      <JsonLd data={breadcrumbSchema} />
     </>
   );
 }
