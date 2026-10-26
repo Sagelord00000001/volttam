@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { formatNaira, parsePrice, useCart } from "@/app/components/useCart";
+import TrackedWhatsAppLink from "@/app/components/TrackedWhatsAppLink";
+import {
+  buildQuoteMessage,
+  formatNaira,
+  parsePrice,
+  useCart,
+} from "@/app/components/useCart";
 
 export default function CartClient() {
   const { items, count, subtotal, setQty, remove, clear } = useCart();
@@ -22,6 +28,15 @@ export default function CartClient() {
       </div>
     );
   }
+
+  const quoteParams = new URLSearchParams();
+  quoteParams.set("products", items.map((item) => item.name).join(", "));
+  quoteParams.set(
+    "quantity",
+    items.map((item) => `${item.qty} × ${item.name}`).join("; "),
+  );
+  const quoteHref = `/paint-projects?${quoteParams.toString()}#quote`;
+  const cartWhatsAppMessage = buildQuoteMessage(items);
 
   return (
     <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(48px,6vw,80px) clamp(20px,4vw,40px)" }}>
@@ -71,11 +86,18 @@ export default function CartClient() {
             Pricing is per-litre display pricing. Final quote is confirmed by our team before you order.
           </p>
           <Link
-            href="/contact"
+            href={quoteHref}
             style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "15px 20px", borderRadius: 14, background: "linear-gradient(180deg,var(--gold-lt),var(--gold))", color: "#231703", font: "700 15px var(--font-jakarta)", boxShadow: "0 12px 26px -10px rgba(196,146,43,.5)" }}
           >
-            Request Quote →
+            Request a quote for these items →
           </Link>
+          <TrackedWhatsAppLink
+            location="cart"
+            message={cartWhatsAppMessage}
+            style={{ display: "flex", alignItems: "center", justifyContent: "center", marginTop: 10, padding: "13px 20px", borderRadius: 14, border: "1px solid rgba(37,211,102,.35)", color: "var(--green-deep)", font: "700 14px var(--font-jakarta)", background: "rgba(37,211,102,.06)" }}
+          >
+            Send cart on WhatsApp
+          </TrackedWhatsAppLink>
           <Link href="/paint" style={{ display: "flex", alignItems: "center", justifyContent: "center", marginTop: 10, padding: "13px 20px", borderRadius: 14, border: "1px solid var(--line)", color: "var(--ink)", font: "700 14px var(--font-jakarta)" }}>
             Continue shopping
           </Link>

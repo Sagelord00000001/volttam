@@ -88,7 +88,7 @@ export default async function PaintPage() {
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(48px,6vw,80px) clamp(20px,4vw,40px)" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))", gap: "clamp(20px,2.5vw,32px)" }}>
             {paintProducts.map((p) => (
-              <div key={p.id} style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 22, overflow: "hidden", boxShadow: "0 16px 36px -26px rgba(14,58,36,.3)" }}>
+              <div key={p.id} id={p.productId} style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 22, overflow: "hidden", boxShadow: "0 16px 36px -26px rgba(14,58,36,.3)", scrollMarginTop: 90 }}>
                 {/* Swatch */}
                 <div style={{ height: 120, background: p.gradient, position: "relative" }}>
                   {p.img ? (
@@ -147,8 +147,8 @@ export default async function PaintPage() {
             <p style={{ margin: "14px auto 28px", font: "500 16px/1.6 var(--font-jakarta)", color: "var(--body)", maxWidth: 440 }}>
               Our team handles bulk orders for developers, contractors and interior designers across Nigeria.
             </p>
-            <Link href="/contact" style={{ display: "inline-flex", alignItems: "center", padding: "15px 28px", borderRadius: 14, background: "linear-gradient(180deg,var(--gold-lt),var(--gold))", color: "#231703", font: "700 15px var(--font-jakarta)", boxShadow: "0 12px 26px -10px rgba(196,146,43,.5)" }}>
-              Get a Quote
+            <Link href="/paint-projects" style={{ display: "inline-flex", alignItems: "center", padding: "15px 28px", borderRadius: 14, background: "linear-gradient(180deg,var(--gold-lt),var(--gold))", color: "#231703", font: "700 15px var(--font-jakarta)", boxShadow: "0 12px 26px -10px rgba(196,146,43,.5)" }}>
+              Request a Paint Quote
             </Link>
           </div>
         </div>

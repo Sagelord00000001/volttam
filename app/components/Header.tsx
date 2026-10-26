@@ -6,7 +6,16 @@ import Link from "next/link";
 import { useCart } from "@/app/components/useCart";
 import CartIcon from "@/app/components/CartIcon";
 
-export default function Header() {
+type HeaderProps = {
+  /** Optional call-to-action override; defaults preserve the existing site-wide header. */
+  ctaHref?: string;
+  ctaLabel?: string;
+};
+
+export default function Header({
+  ctaHref = "/contact",
+  ctaLabel = "Book a Viewing",
+}: HeaderProps = {}) {
   const headerRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const { count } = useCart();
@@ -100,7 +109,7 @@ export default function Header() {
           <div className="nav-desktop" style={{ alignItems: "center", gap: 10, flexShrink: 0 }}>
             <CartIcon />
             <Link
-              href="/contact"
+              href={ctaHref}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -113,7 +122,7 @@ export default function Header() {
                 whiteSpace: "nowrap",
               }}
             >
-              Book a Viewing
+              {ctaLabel}
             </Link>
           </div>
 
@@ -216,7 +225,7 @@ export default function Header() {
 
         <div style={{ marginTop: 24 }}>
           <Link
-            href="/contact"
+            href={ctaHref}
             onClick={() => setMenuOpen(false)}
             style={{
               display: "flex",
@@ -231,7 +240,7 @@ export default function Header() {
               width: "100%",
             }}
           >
-            Book a Viewing
+            {ctaLabel}
           </Link>
         </div>
       </div>

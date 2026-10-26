@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
 import { resolveSiteMode } from '@/lib/site';
+import { GTM_ENABLED } from '@/lib/gtm';
 
 function getSecret(): Uint8Array | null {
   const s = process.env.JWT_SECRET;
@@ -10,14 +11,27 @@ function getSecret(): Uint8Array | null {
 
 function buildCsp(nonce: string): string {
   const isDev = process.env.NODE_ENV !== 'production';
+  // Only widen the policy when a GTM container is resolved, so a deployment
+  // without analytics keeps the original strict policy.
+  const gtmEnabled = GTM_ENABLED;
+  const gtmScript = gtmEnabled
+    ? ' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net'
+    : '';
+  const gtmConnect = gtmEnabled
+    ? ' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com'
+    : '';
+  const gtmFrame = gtmEnabled
+    ? 'https://www.googletagmanager.com https://td.doubleclick.net https://bid.g.doubleclick.net https://www.google.com'
+    : "'none'";
+
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}'${isDev ? " 'unsafe-eval'" : ''}`,
+    `script-src 'self' 'nonce-${nonce}'${isDev ? " 'unsafe-eval'" : ''}${gtmScript}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self'",
-    "connect-src 'self' https://api.resend.com",
-    "frame-src 'none'",
+    `connect-src 'self' https://api.resend.com${gtmConnect}`,
+    `frame-src ${gtmFrame}`,
     "object-src 'none'",
     "base-uri 'self'",
   ].join('; ');

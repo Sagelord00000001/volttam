@@ -36,6 +36,7 @@ export default async function Footer() {
             <Link href="/paint" style={{ color: "rgba(255,255,255,.66)" }}>Screeding Paint</Link>
             <Link href="/paint" style={{ color: "rgba(255,255,255,.66)" }}>Emulsion Paint</Link>
             <Link href="/paint" style={{ color: "rgba(255,255,255,.66)" }}>Matt &amp; Satin</Link>
+            <Link href="/paint-projects" style={{ color: "rgba(255,255,255,.66)" }}>Paint Projects</Link>
             <Link href="/properties" style={{ color: "rgba(255,255,255,.66)" }}>Real Estate</Link>
           </div>
         </div>

@@ -62,7 +62,7 @@ export default function CookiesPage() {
       <main style={{ background: "var(--surface)", padding: "clamp(48px,7vw,88px) clamp(16px,4vw,32px)" }}>
         <div style={card}>
           <p style={{ margin: "0 0 4px", fontSize: 13, color: "var(--muted)", fontFamily: "var(--font-jakarta)" }}>
-            Last updated: June 2026
+            Last updated: October 2026
           </p>
           <h1 style={{ margin: "0 0 8px", font: "800 clamp(26px,3.6vw,36px)/1.1 var(--font-jakarta)", color: "var(--ink)", letterSpacing: "-.02em" }}>
             Cookie Policy
@@ -78,7 +78,7 @@ export default function CookiesPage() {
 
           <h2 style={h2Style}>2. Cookies We Use</h2>
           <p style={pStyle}>
-            We use a minimal set of cookies. We do not use advertising or retargeting cookies. The table below describes every cookie category currently in use on our site.
+            We use a small set of essential cookies. We also use Google Tag Manager to load measurement tags; those tags may set cookies from Google when they are configured in our container. The table below describes the categories currently in use or available in our tag setup.
           </p>
 
           <div style={{ overflowX: "auto", margin: "0 0 14px" }}>
@@ -100,22 +100,28 @@ export default function CookiesPage() {
                 </tr>
                 <tr>
                   <td style={tdStyle}><strong>Essential</strong></td>
-                  <td style={tdStyle}>cookie_consent</td>
-                  <td style={tdStyle}>Stores your cookie consent preference so we do not ask you again on every visit.</td>
-                  <td style={tdStyle}>12 months</td>
+                  <td style={tdStyle}>volttam_cookie_consent (local storage)</td>
+                  <td style={tdStyle}>Stores your cookie notice acknowledgement so we do not show it again on every visit.</td>
+                  <td style={tdStyle}>Persistent until you clear site data</td>
                 </tr>
                 <tr>
-                  <td style={tdStyle}><strong>Analytics</strong> (future)</td>
-                  <td style={tdStyle}>_analytics (planned)</td>
-                  <td style={tdStyle}>Will be used to understand aggregate site usage — pages visited, session duration, and referral source. No personally identifiable data is stored. Not active yet.</td>
-                  <td style={tdStyle}>Up to 13 months</td>
+                  <td style={tdStyle}><strong>Analytics</strong> (when configured)</td>
+                  <td style={tdStyle}>Google Analytics cookies</td>
+                  <td style={tdStyle}>Used to understand aggregate site usage — pages visited, session duration, and referral source — when an analytics tag is active. Set by Google.</td>
+                  <td style={tdStyle}>Set by Google; see Google&apos;s Cookie Policy</td>
+                </tr>
+                <tr>
+                  <td style={tdStyle}><strong>Advertising / measurement</strong> (when configured)</td>
+                  <td style={tdStyle}>Google Ads cookies</td>
+                  <td style={tdStyle}>Used to measure conversions when an advertising or measurement tag is active. Set by Google.</td>
+                  <td style={tdStyle}>Set by Google; see Google&apos;s Cookie Policy</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <p style={pStyle}>
-            <strong>No advertising cookies:</strong> We do not use cookies from ad networks, social media tracking pixels, or any third-party retargeting technology. You will not be tracked across other websites by visiting volttam.com.
+            <strong>Third-party tags:</strong> Google Tag Manager loads the measurement tags configured for this site. We do not directly embed social media tracking pixels or other retargeting technology. Google&apos;s own cookie and privacy policies apply to cookies set by its services.
           </p>
 
           <h2 style={h2Style}>3. Essential Cookies</h2>
@@ -126,9 +132,9 @@ export default function CookiesPage() {
             Because they are strictly necessary, we do not require your consent to set essential cookies. However, we still disclose them here in the interest of full transparency.
           </p>
 
-          <h2 style={h2Style}>4. Analytics Cookies</h2>
+          <h2 style={h2Style}>4. Analytics and Measurement</h2>
           <p style={pStyle}>
-            We plan to introduce privacy-respecting analytics in the future (e.g., aggregate page-view counts, traffic sources) to help us improve the site experience. When analytics cookies are activated, we will update this policy and request your consent before setting them. No analytics cookies are currently active.
+            We use Google Tag Manager to manage the measurement tags on this site. Google Analytics tags, when active, help us understand aggregate site usage such as page views, session duration and referral sources. Google Ads or other measurement tags, when active, may be used to measure conversions. These tags can set cookies from Google. You can block them through your browser settings or Google&apos;s ad settings; see Google&apos;s Cookie Policy for details.
           </p>
 
           <h2 style={h2Style}>5. How to Control Cookies</h2>
@@ -147,7 +153,7 @@ export default function CookiesPage() {
 
           <h2 style={h2Style}>6. Third-Party Cookies</h2>
           <p style={pStyle}>
-            We do not currently embed third-party content (such as social media widgets or YouTube videos) that would set cookies on our behalf. If this changes, we will update this policy accordingly and, where required, seek your consent.
+            Google Tag Manager and the Google measurement tags configured in it are third-party services and may set cookies when you use the site. We do not currently embed social media widgets or YouTube videos that would set cookies on our behalf. If this changes, we will update this policy accordingly.
           </p>
 
           <h2 style={h2Style}>7. Updates to This Policy</h2>

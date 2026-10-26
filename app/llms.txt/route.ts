@@ -40,6 +40,7 @@ export async function GET() {
     `- [Home](${absoluteUrl("/")}): Premium real estate and paint in Lagos.`,
     `- [Properties for sale](${absoluteUrl("/properties")}): Landmark residential developments across Lagos.`,
     `- [Paint products](${absoluteUrl("/paint")}): Professional-grade finishes for every project.`,
+    `- [Paint for projects](${absoluteUrl("/paint-projects")}): Paint guidance and quotation requests for residential, commercial, contractor and development projects.`,
     `- [About](${absoluteUrl("/about")}): Two strengths, one standard.`,
     `- [FAQ](${absoluteUrl("/faq")}): Buying, payment plans, documentation and paint questions.`,
     `- [Contact](${absoluteUrl("/contact")}): Book a viewing or order paint samples.`,

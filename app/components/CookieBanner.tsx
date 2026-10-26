@@ -26,6 +26,10 @@ export default function CookieBanner() {
   const accept = () => {
     try { localStorage.setItem("volttam_cookie_consent", "1"); } catch { /* */ }
     setDismissed(true);
+    // Store the acknowledgement so the notice is not shown again. Google Tag
+    // Manager already starts on first render; this event remains available for
+    // any future integration that needs a consent signal.
+    window.dispatchEvent(new CustomEvent("volttam:consent"));
   };
 
   if (!visible) return null;
@@ -33,7 +37,7 @@ export default function CookieBanner() {
   return (
     <div
       role="dialog"
-      aria-label="Cookie consent"
+      aria-label="Cookie notice"
       style={{
         position: "fixed",
         bottom: 0,
@@ -70,21 +74,7 @@ export default function CookieBanner() {
             whiteSpace: "nowrap",
           }}
         >
-          Accept & Continue
-        </button>
-        <button
-          onClick={accept}
-          style={{
-            padding: "10px 16px",
-            borderRadius: 12,
-            border: "1px solid rgba(255,255,255,.22)",
-            background: "transparent",
-            color: "rgba(255,255,255,.7)",
-            font: "600 13px var(--font-jakarta)",
-            cursor: "pointer",
-          }}
-        >
-          Dismiss
+          Got it
         </button>
       </div>
     </div>
