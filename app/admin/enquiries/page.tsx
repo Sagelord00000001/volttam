@@ -86,15 +86,34 @@ export default async function EnquiriesPage({
 
   return (
     <div className="admin-page">
-      <h1
-        style={{
-          font: '700 24px var(--font-jakarta)',
-          color: '#15241c',
-          margin: '0 0 20px',
-        }}
-      >
-        Enquiries
-      </h1>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
+        <h1
+          style={{
+            font: '700 24px var(--font-jakarta)',
+            color: '#15241c',
+            margin: 0,
+          }}
+        >
+          Enquiries
+        </h1>
+        <a
+          href="/api/admin/enquiries/export"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            padding: "10px 16px",
+            borderRadius: 12,
+            border: "1px solid var(--line)",
+            background: "#fff",
+            color: "var(--ink)",
+            font: "600 14px var(--font-jakarta)",
+            textDecoration: "none",
+          }}
+        >
+          Export emails (CSV)
+        </a>
+      </div>
 
       {/* Filter tabs */}
       <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>

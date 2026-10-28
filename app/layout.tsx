@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import CookieBanner from "@/app/components/CookieBanner";
-import GoogleTag from "@/app/components/GoogleTag";
 import ScrollToTop from "@/app/components/ScrollToTop";
 import JsonLd from "@/app/components/JsonLd";
 import { APEX_URL } from "@/lib/site";
@@ -153,10 +152,9 @@ export default function RootLayout({
       <body>
         {children}
         <CookieBanner />
-        <GoogleTag />
         <ScrollToTop />
         <JsonLd data={siteSchema} />
-        {/* Google Tag Manager loads immediately on first render. */}
+        {/* Google Tag Manager loads only on the paint-projects landing page. */}
       </body>
     </html>
   );

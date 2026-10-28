@@ -23,6 +23,20 @@ export function paintWhatsAppHref(message = PAINT_WHATSAPP_MESSAGE): string {
   return `https://wa.me/${PAINT_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+export function paintQuoteWhatsAppHref(message: string = paintQuoteWhatsAppMessage({
+  name: "",
+  company: "",
+  email: "",
+  phone: "",
+  projectType: "",
+  location: "",
+  products: "",
+  quantity: "",
+  details: "",
+})): string {
+  return paintWhatsAppHref(message);
+}
+
 /**
  * Prefills WhatsApp with the same project selections the visitor just sent
  * through the quotation form. Contact details are deliberately omitted: the
