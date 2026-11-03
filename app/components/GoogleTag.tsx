@@ -23,11 +23,17 @@ export default function GoogleTag({ nonce }: { nonce?: string } = {}) {
     // Already present (e.g. Fast Refresh remount) — do not duplicate the tag.
     if (document.getElementById("volttam-gtm")) return;
 
-    // Resolve the per-request nonce from the server prop or from the DOM
+    // Resolve the per-request nonce from the server prop, window global, or DOM
+    const win = typeof window !== "undefined" ? (window as unknown as { __volttam_nonce?: string }) : undefined;
     const activeNonce =
       nonce ||
+      win?.__volttam_nonce ||
       document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce ||
       "";
+
+    if (win && activeNonce) {
+      win.__volttam_nonce = activeNonce;
+    }
 
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
