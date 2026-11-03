@@ -88,10 +88,18 @@ Map these events to GA4/Ads conversions inside the GTM container.
 `proxy.ts` adds Google Tag Manager / Google Analytics domains to the
 Content-Security-Policy when a GTM container is resolved. With the default
 container, these allowances are active in every environment. The site keeps its
-strict per-request nonce policy (`script-src 'self' 'nonce-…'`). GTM-injected
-scripts inherit that nonce, but **inline Custom HTML tags configured inside GTM
-may be blocked** because the policy does not allow `'unsafe-inline'`. Prefer
-GTM's built-in tag templates (GA4, Google Ads) over Custom HTML.
+strict per-request nonce policy (`script-src 'self' 'nonce-…'`).
+
+On `/paint-projects` and its subpages, `proxy.ts` additionally allows Spotify Ads
+Pixel domains (`https://pixel.byspotify.com` in `script-src` and
+`https://pixels.spotify.com https://pixel.byspotify.com https://evnt.byspotify.com`
+in `connect-src`).
+
+`PaintProjectsLayout` retrieves the per-request nonce and passes it to
+`GoogleTag`, which pushes `nonce` to `window.dataLayer` and attaches `data-nonce`
+to `#volttam-gtm`. GTM Custom HTML tags can access this nonce via a Data Layer
+Variable `{{nonce}}` (e.g. `<script nonce="{{nonce}}">... s.nonce = '{{nonce}}'; ...</script>`).
+Prefer GTM's built-in tag templates or explicit nonce attributes over raw un-nonced Custom HTML.
 
 ## SEO
 

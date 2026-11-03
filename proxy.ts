@@ -9,7 +9,7 @@ function getSecret(): Uint8Array | null {
   return new TextEncoder().encode(s);
 }
 
-function buildCsp(nonce: string): string {
+function buildCsp(nonce: string, isPaintProjects = false): string {
   const isDev = process.env.NODE_ENV !== 'production';
   // Only widen the policy when a GTM container is resolved, so a deployment
   // without analytics keeps the original strict policy.
@@ -24,13 +24,21 @@ function buildCsp(nonce: string): string {
     ? 'https://www.googletagmanager.com https://td.doubleclick.net https://bid.g.doubleclick.net https://www.google.com'
     : "'none'";
 
+  // Spotify Ads Pixel permissions are scoped strictly to /paint-projects and its subpages.
+  const spotifyScript = isPaintProjects
+    ? ' https://pixel.byspotify.com'
+    : '';
+  const spotifyConnect = isPaintProjects
+    ? ' https://pixels.spotify.com https://pixel.byspotify.com https://evnt.byspotify.com'
+    : '';
+
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}'${isDev ? " 'unsafe-eval'" : ''}${gtmScript}`,
+    `script-src 'self' 'nonce-${nonce}'${isDev ? " 'unsafe-eval'" : ''}${gtmScript}${spotifyScript}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self'",
-    `connect-src 'self' https://api.resend.com${gtmConnect}`,
+    `connect-src 'self' https://api.resend.com${gtmConnect}${spotifyConnect}`,
     `frame-src ${gtmFrame}`,
     "object-src 'none'",
     "base-uri 'self'",
@@ -44,7 +52,8 @@ export async function proxy(request: NextRequest) {
 
   // Per-request nonce → strict CSP without unsafe-inline for scripts.
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
-  const csp = buildCsp(nonce);
+  const isPaintProjects = pathname === '/paint-projects' || pathname.startsWith('/paint-projects/');
+  const csp = buildCsp(nonce, isPaintProjects);
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-nonce', nonce);

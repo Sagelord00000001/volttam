@@ -16,27 +16,40 @@ import { GTM_ID } from "@/lib/gtm";
  * JavaScript-rendered storefront; the quote form and data-layer events cannot
  * work without JavaScript, so the iframe would add no useful measurement.
  */
-export default function GoogleTag() {
+export default function GoogleTag({ nonce }: { nonce?: string } = {}) {
   useEffect(() => {
     if (!GTM_ID) return;
 
     // Already present (e.g. Fast Refresh remount) — do not duplicate the tag.
     if (document.getElementById("volttam-gtm")) return;
 
+    // Resolve the per-request nonce from the server prop or from the DOM
+    const activeNonce =
+      nonce ||
+      document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce ||
+      "";
+
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    window.dataLayer.push({
+      "gtm.start": Date.now(),
+      event: "gtm.js",
+      ...(activeNonce ? { nonce: activeNonce } : {}),
+    });
 
     const script = document.createElement("script");
     script.id = "volttam-gtm";
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(GTM_ID)}`;
 
-    // Reuse the per-request nonce that Next.js already placed on its scripts.
-    const nextNonce = document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce;
-    if (nextNonce) script.nonce = nextNonce;
+    // Set both the nonce property and data-nonce attribute so GTM tags
+    // and variables can retrieve the nonce even if the browser masks .nonce.
+    if (activeNonce) {
+      script.nonce = activeNonce;
+      script.setAttribute("data-nonce", activeNonce);
+    }
 
     document.head.appendChild(script);
-  }, []);
+  }, [nonce]);
 
   return null;
 }
