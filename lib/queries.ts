@@ -1,6 +1,7 @@
 import { db } from '@/db';
 import { properties, paintProducts, testimonials } from '@/db/schema';
 import { eq } from 'drizzle-orm';
+import { paintPriceLabel } from '@/lib/pricing';
 
 export type PropertyRow = {
   id: number;
@@ -113,6 +114,9 @@ export async function getPaintProducts(): Promise<PaintProductRow[]> {
     const rows = await db.select().from(paintProducts).where(eq(paintProducts.published, true));
     return rows.map((r) => ({
       ...r,
+      // Official retail prices come from the shared pricing config so stale
+      // catalogue rows cannot display outdated prices anywhere on the site.
+      price: paintPriceLabel(r.productId) ?? r.price,
       features: JSON.parse(r.features) as string[],
     }));
   }, [], "getPaintProducts");

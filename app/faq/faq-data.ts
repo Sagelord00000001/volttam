@@ -36,6 +36,10 @@ export const paintFaqs: FaqItem[] = [
     a: "Emulsion is a water-based interior paint ideal for bedrooms and living rooms. Matt gives a flat, non-reflective finish that hides imperfections and has acoustic benefits — ideal for premium interiors. Satin has a subtle sheen that is easy to clean, making it perfect for kitchens, bathrooms and high-traffic areas.",
   },
   {
+    q: "Do you offer a bulk-order discount?",
+    a: "Yes. Orders of 200 buckets or more qualify for a 20% discount on the eligible product subtotal. For smaller orders, standard product prices apply. All VOLTTAM paints are sold in 20-litre buckets.",
+  },
+  {
     q: "Do you deliver paint outside Lagos?",
     a: "Yes. We ship to major cities across Nigeria including Abuja, Port Harcourt and Ibadan. Delivery timelines and costs vary by location — contact us for a quote.",
   },

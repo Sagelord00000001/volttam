@@ -5,12 +5,17 @@ import TrackedWhatsAppLink from "@/app/components/TrackedWhatsAppLink";
 import {
   buildQuoteMessage,
   formatNaira,
-  parsePrice,
   useCart,
 } from "@/app/components/useCart";
+import {
+  BUCKET_LITRES,
+  BULK_DISCOUNT_MIN_BUCKETS,
+  BULK_DISCOUNT_RATE,
+  unitPriceFor,
+} from "@/lib/pricing";
 
 export default function CartClient() {
-  const { items, count, subtotal, setQty, remove, clear } = useCart();
+  const { items, count, pricing, setQty, remove, clear } = useCart();
 
   if (items.length === 0) {
     return (
@@ -57,7 +62,7 @@ export default function CartClient() {
                 </div>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ font: "700 15px var(--font-jakarta)", color: "var(--ink)" }}>{item.name}</div>
-                  <div style={{ font: "500 12px var(--font-grotesk)", color: "var(--muted)", marginTop: 2 }}>{item.price} per unit</div>
+                  <div style={{ font: "500 12px var(--font-grotesk)", color: "var(--muted)", marginTop: 2 }}>{formatNaira(unitPriceFor(item))} per {BUCKET_LITRES}L bucket</div>
                 </div>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 14, marginLeft: "auto" }}>
@@ -66,7 +71,7 @@ export default function CartClient() {
                   <span style={{ font: "700 14px var(--font-jakarta)", minWidth: 28, textAlign: "center", color: "var(--ink)" }}>{item.qty}</span>
                   <button type="button" onClick={() => setQty(item.productId, item.qty + 1)} aria-label={`Increase quantity of ${item.name}`} style={{ width: 26, height: 26, border: "none", background: "transparent", borderRadius: 7, fontSize: 15, cursor: "pointer", color: "var(--ink)" }}>+</button>
                 </div>
-                <div style={{ font: "800 15px var(--font-jakarta)", color: "var(--gold-text)", minWidth: 70, textAlign: "right" }}>{formatNaira(parsePrice(item.price) * item.qty)}</div>
+                <div style={{ font: "800 15px var(--font-jakarta)", color: "var(--gold-text)", minWidth: 70, textAlign: "right" }}>{formatNaira(unitPriceFor(item) * item.qty)}</div>
                 <button type="button" onClick={() => remove(item.productId)} aria-label={`Remove ${item.name} from cart`} style={{ border: "none", background: "transparent", color: "var(--muted)", fontSize: 18, cursor: "pointer", padding: 4, lineHeight: 1 }}>×</button>
               </div>
             </div>
@@ -79,11 +84,32 @@ export default function CartClient() {
         <div style={{ flex: "1 1 300px", minWidth: 240, background: "#fff", border: "1px solid var(--line)", borderRadius: 18, padding: "24px 22px", boxShadow: "0 14px 30px -26px rgba(14,58,36,.3)" }}>
           <div style={{ font: "700 13px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--muted)", marginBottom: 14 }}>QUOTE SUMMARY</div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginTop: 4 }}>
+            <span style={{ font: "500 14px var(--font-jakarta)", color: "var(--body)" }}>Buckets ({BUCKET_LITRES}L each)</span>
+            <span style={{ font: "700 15px var(--font-jakarta)", color: "var(--ink)" }}>{count}</span>
+          </div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginTop: 6 }}>
             <span style={{ font: "500 14px var(--font-jakarta)", color: "var(--body)" }}>Subtotal (est.)</span>
-            <span style={{ font: "800 22px var(--font-jakarta)", color: "var(--ink)" }}>{formatNaira(subtotal)}</span>
+            <span style={{ font: "800 20px var(--font-jakarta)", color: "var(--ink)" }}>{formatNaira(pricing.subtotal)}</span>
+          </div>
+          {pricing.qualifiesForBulkDiscount && (
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, marginTop: 6 }}>
+              <span style={{ font: "600 13px var(--font-jakarta)", color: "var(--green)" }}>
+                Bulk discount ({Math.round(BULK_DISCOUNT_RATE * 100)}%, {BULK_DISCOUNT_MIN_BUCKETS}+ buckets)
+              </span>
+              <span style={{ font: "800 15px var(--font-jakarta)", color: "var(--green)", whiteSpace: "nowrap" }}>
+                −{formatNaira(pricing.discountAmount)}
+              </span>
+            </div>
+          )}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginTop: 10, paddingTop: 10, borderTop: "1px solid var(--line)" }}>
+            <span style={{ font: "700 15px var(--font-jakarta)", color: "var(--ink)" }}>Total payable</span>
+            <span style={{ font: "800 22px var(--font-jakarta)", color: "var(--gold-text)" }}>{formatNaira(pricing.total)}</span>
           </div>
           <p style={{ margin: "14px 0 20px", font: "500 12.5px/1.55 var(--font-jakarta)", color: "var(--muted)" }}>
-            Pricing is per-litre display pricing. Final quote is confirmed by our team before you order.
+            {pricing.qualifiesForBulkDiscount
+              ? `Qualifying bulk order: ${Math.round(BULK_DISCOUNT_RATE * 100)}% discount applied to the full-price subtotal.`
+              : `Standard prices apply. Add ${Math.max(0, BULK_DISCOUNT_MIN_BUCKETS - count)} more bucket${BULK_DISCOUNT_MIN_BUCKETS - count === 1 ? "" : "s"} to qualify for ${Math.round(BULK_DISCOUNT_RATE * 100)}% off.`}{" "}
+            Final quote is confirmed by our team before you order.
           </p>
           <Link
             href={quoteHref}

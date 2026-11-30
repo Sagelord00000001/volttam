@@ -170,9 +170,12 @@ export default function PaintForm({ product }: PaintFormProps) {
               type="text"
               required
               defaultValue={product?.price ?? ''}
-              placeholder="e.g. ₦12,500 / 4L tin"
+              placeholder="e.g. ₦18,000 / 20L bucket"
               style={inputStyle}
             />
+            <p style={{ margin: "6px 0 0", font: "500 12px/1.5 var(--font-jakarta)", color: "var(--muted)" }}>
+              Standard VOLTTAM paint prices are managed in the shared pricing configuration; this field applies to custom catalogue items.
+            </p>
           </div>
 
           <input type="hidden" name="existingImg" value={product?.img ?? ''} />

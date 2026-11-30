@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/app/components/useCart";
 import { trackEvent } from "@/lib/analytics";
+import { MAX_ORDER_BUCKETS } from "@/lib/pricing";
 import styles from "./paint-projects.module.css";
 
 type Props = {
@@ -36,7 +37,7 @@ export default function PaintProjectCart({ productId, name, price }: Props) {
   }, []);
 
   const setQuantity = (next: number) => {
-    setQty(Math.min(99, Math.max(1, next)));
+    setQty(Math.min(MAX_ORDER_BUCKETS, Math.max(1, next)));
     setAdded(false);
   };
 
@@ -75,7 +76,7 @@ export default function PaintProjectCart({ productId, name, price }: Props) {
             type="number"
             inputMode="numeric"
             min={1}
-            max={99}
+            max={MAX_ORDER_BUCKETS}
             value={qty}
             onChange={(event) => {
               const next = Number.parseInt(event.target.value, 10);
@@ -87,7 +88,7 @@ export default function PaintProjectCart({ productId, name, price }: Props) {
             type="button"
             className={styles.qtyButton}
             onClick={() => setQuantity(qty + 1)}
-            disabled={qty >= 99}
+            disabled={qty >= MAX_ORDER_BUCKETS}
             aria-label={`Increase quantity of ${name}`}
           >
             +

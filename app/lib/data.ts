@@ -1,3 +1,5 @@
+import { paintPriceLabel } from "@/lib/pricing";
+
 export interface Property {
   slug: string;
   name: string;
@@ -126,7 +128,7 @@ export const paintProducts: PaintProduct[] = [
     desc: "Superior coverage",
     longDesc:
       "Professional-grade screeding paint delivers superior coverage and protection for concrete and masonry surfaces. Ideal for foundations, floors, and exterior walls.",
-    price: "₦8,500",
+    price: paintPriceLabel("screeding")!,
     gradient: "linear-gradient(135deg,#cdc3af,#a89d85)",
     features: ["Superior coverage", "Weather resistant", "Fast drying", "Concrete & masonry"],
   },
@@ -136,7 +138,7 @@ export const paintProducts: PaintProduct[] = [
     desc: "Rich colour",
     longDesc:
       "Rich pigmentation for interior walls, delivering vibrant colour that stays true over time. Our emulsion is low-VOC and easy to apply.",
-    price: "₦16,000",
+    price: paintPriceLabel("emulsion")!,
     gradient: "linear-gradient(135deg,#dbe3d8,#b7c6b6)",
     features: ["Rich pigmentation", "Interior use", "Low VOC", "Easy application"],
   },
@@ -146,7 +148,7 @@ export const paintProducts: PaintProduct[] = [
     desc: "Noise insulation",
     longDesc:
       "Premium matt finish with micro-fibre technology that delivers a flat, luxurious look and acoustic benefits. Perfect for high-end interiors.",
-    price: "₦42,000",
+    price: paintPriceLabel("matt")!,
     gradient: "linear-gradient(135deg,#1f6b3d,#0e3d22)",
     features: ["Flat luxurious finish", "Acoustic benefits", "Premium formula", "High-end interiors"],
   },
@@ -156,7 +158,7 @@ export const paintProducts: PaintProduct[] = [
     desc: "Silky sheen",
     longDesc:
       "Our signature satin finish — the same coating on every Volttam residence — brings a silky sheen that is easy to clean and built to last.",
-    price: "₦65,000",
+    price: paintPriceLabel("satin")!,
     gradient: "linear-gradient(135deg,#3a9a6c,#1d6b43)",
     features: ["Silky sheen", "Easy to clean", "Used in every Volttam home", "Premium spaces"],
   },

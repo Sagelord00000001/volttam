@@ -5,6 +5,7 @@ import Link from "next/link";
 import TrackedWhatsAppLink from "@/app/components/TrackedWhatsAppLink";
 import { trackEvent } from "@/lib/analytics";
 import { paintQuoteWhatsAppMessage } from "@/lib/paintContact";
+import { BULK_DISCOUNT_MIN_BUCKETS, BULK_DISCOUNT_RATE } from "@/lib/pricing";
 import {
   EMPTY_PAINT_QUOTE,
   PAINT_PROJECT_TYPES,
@@ -498,6 +499,9 @@ export default function PaintQuoteForm({
               {errors.quantity}
             </p>
           )}
+          <p style={{ margin: "6px 0 0", font: "500 12px/1.5 var(--font-jakarta)", color: "var(--muted)" }}>
+            Orders of {BULK_DISCOUNT_MIN_BUCKETS} buckets or more receive {Math.round(BULK_DISCOUNT_RATE * 100)}% off the product subtotal; smaller orders use standard prices.
+          </p>
         </div>
 
         <div className={`${styles.field} ${styles.fieldFull}`}>

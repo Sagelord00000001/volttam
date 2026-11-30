@@ -3,6 +3,10 @@
 import { useState, FormEvent } from "react";
 import Link from "next/link";
 import { buildQuoteMessage, formatNaira, useCart } from "@/app/components/useCart";
+import {
+  BULK_DISCOUNT_MIN_BUCKETS,
+  BULK_DISCOUNT_RATE,
+} from "@/lib/pricing";
 
 type FormData = {
   name: string;
@@ -68,7 +72,7 @@ export default function ContactForm({ initialSubject, initialProperty }: Props) 
   });
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
-  const { items, subtotal, clear } = useCart();
+  const { items, pricing, clear } = useCart();
 
   const quoteMessage = items.length > 0 ? buildQuoteMessage(items) : "";
   const messageValue = form.message || quoteMessage;
@@ -97,7 +101,7 @@ export default function ContactForm({ initialSubject, initialProperty }: Props) 
           subject: subjectValue,
           message: messageValue,
           property: initialProperty,
-          items: items.map(({ name, price, qty }) => ({ name, price, qty })),
+          items: items.map(({ productId, name, price, qty }) => ({ productId, name, price, qty })),
           honeypot: form.website,
         }),
       });
@@ -138,10 +142,29 @@ export default function ContactForm({ initialSubject, initialProperty }: Props) 
               </div>
             ))}
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginTop: 14, paddingTop: 12, borderTop: "1px solid var(--line)" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginTop: 10, paddingTop: 12, borderTop: "1px solid var(--line)" }}>
             <span style={{ font: "600 14px var(--font-jakarta)", color: "var(--ink)" }}>Subtotal (est.)</span>
-            <span style={{ font: "800 18px var(--font-jakarta)", color: "var(--gold-text)" }}>{formatNaira(subtotal)}</span>
+            <span style={{ font: "800 18px var(--font-jakarta)", color: "var(--ink)" }}>{formatNaira(pricing.subtotal)}</span>
           </div>
+          {pricing.qualifiesForBulkDiscount && (
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, marginTop: 8 }}>
+              <span style={{ font: "600 13px var(--font-jakarta)", color: "var(--green)" }}>
+                Bulk discount ({Math.round(BULK_DISCOUNT_RATE * 100)}%, {BULK_DISCOUNT_MIN_BUCKETS}+ buckets)
+              </span>
+              <span style={{ font: "700 14px var(--font-jakarta)", color: "var(--green)", whiteSpace: "nowrap" }}>
+                −{formatNaira(pricing.discountAmount)}
+              </span>
+            </div>
+          )}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginTop: 8 }}>
+            <span style={{ font: "700 14px var(--font-jakarta)", color: "var(--ink)" }}>Total payable</span>
+            <span style={{ font: "800 18px var(--font-jakarta)", color: "var(--gold-text)" }}>{formatNaira(pricing.total)}</span>
+          </div>
+          {!pricing.qualifiesForBulkDiscount && (
+            <p style={{ margin: "8px 0 0", font: "500 12px/1.5 var(--font-jakarta)", color: "var(--muted)" }}>
+              Standard prices apply below {BULK_DISCOUNT_MIN_BUCKETS} buckets.
+            </p>
+          )}
         </div>
       )}
       <form onSubmit={handleSubmit} style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 22, padding: "clamp(24px,4vw,36px)" }}>

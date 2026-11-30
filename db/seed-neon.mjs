@@ -68,10 +68,10 @@ const properties = [
   },
 ];
 
-// Paint products
+// Paint products — prices mirror the canonical values in lib/pricing.ts.
 const paintProducts = [
   { product_id: 'screeding', name: 'Screeding', desc: 'Superior coverage', long_desc: 'Professional-grade screeding paint delivers superior coverage and protection for concrete and masonry surfaces. Ideal for foundations, floors, and exterior walls.', price: '₦8,500', gradient: 'linear-gradient(135deg,#cdc3af,#a89d85)', features: JSON.stringify(["Superior coverage","Weather resistant","Fast drying","Concrete & masonry"]), published: true },
-  { product_id: 'emulsion', name: 'Emulsion', desc: 'Rich colour', long_desc: 'Rich pigmentation for interior walls, delivering vibrant colour that stays true over time. Our emulsion is low-VOC and easy to apply.', price: '₦16,000', gradient: 'linear-gradient(135deg,#dbe3d8,#b7c6b6)', features: JSON.stringify(["Rich pigmentation","Interior use","Low VOC","Easy application"]), published: true },
+  { product_id: 'emulsion', name: 'Emulsion', desc: 'Rich colour', long_desc: 'Rich pigmentation for interior walls, delivering vibrant colour that stays true over time. Our emulsion is low-VOC and easy to apply.', price: '₦18,000', gradient: 'linear-gradient(135deg,#dbe3d8,#b7c6b6)', features: JSON.stringify(["Rich pigmentation","Interior use","Low VOC","Easy application"]), published: true },
   { product_id: 'matt', name: 'Matt', desc: 'Noise insulation', long_desc: 'Premium matt finish with micro-fibre technology that delivers a flat, luxurious look and acoustic benefits. Perfect for high-end interiors.', price: '₦42,000', gradient: 'linear-gradient(135deg,#1f6b3d,#0e3d22)', features: JSON.stringify(["Flat luxurious finish","Acoustic benefits","Premium formula","High-end interiors"]), published: true },
   { product_id: 'satin', name: 'Satin', desc: 'Silky sheen', long_desc: 'Our signature satin finish — the same coating on every Volttam residence — brings a silky sheen that is easy to clean and built to last.', price: '₦65,000', gradient: 'linear-gradient(135deg,#3a9a6c,#1d6b43)', features: JSON.stringify(["Silky sheen","Easy to clean","Used in every Volttam home","Premium spaces"]), published: true },
 ];

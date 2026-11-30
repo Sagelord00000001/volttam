@@ -1,6 +1,17 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import {
+  BUCKET_LITRES,
+  BULK_DISCOUNT_MIN_BUCKETS,
+  BULK_DISCOUNT_RATE,
+  MAX_ORDER_BUCKETS,
+  calculateOrder,
+  formatNaira,
+  unitPriceFor,
+} from "@/lib/pricing";
+
+export { formatNaira, parsePrice } from "@/lib/pricing";
 
 export const CART_KEY = "volttam-cart";
 
@@ -52,25 +63,27 @@ function setStore(next: CartItem[]) {
   listeners.forEach((listener) => listener());
 }
 
-export function parsePrice(s: string): number {
-  const m = s?.match(/[\d.,]+/);
-  if (!m) return 0;
-  const n = Number(m[0].replace(/,/g, ""));
-  return Number.isFinite(n) ? n : 0;
-}
-
-export function formatNaira(n: number): string {
-  return `₦${Math.round(n).toLocaleString("en-US")}`;
-}
-
 export function buildQuoteMessage(items: CartItem[]): string {
-  const lines = items.map((it) => `• ${it.qty} × ${it.name} — ${it.price}`);
-  const subtotal = items.reduce((sum, it) => sum + parsePrice(it.price) * it.qty, 0);
+  const pricing = calculateOrder(items);
+  const lines = items.map(
+    (it) =>
+      `• ${it.qty} × ${it.name} — ${formatNaira(unitPriceFor(it))} per ${BUCKET_LITRES}-litre bucket`,
+  );
   return [
     "PAINT ORDER REQUEST",
     ...lines,
     "",
-    `Subtotal (est.): ${formatNaira(subtotal)}`,
+    `${pricing.bucketCount} bucket${pricing.bucketCount === 1 ? "" : "s"} total`,
+    `Subtotal (est.): ${formatNaira(pricing.subtotal)}`,
+    ...(pricing.qualifiesForBulkDiscount
+      ? [
+          `Bulk discount (${Math.round(BULK_DISCOUNT_RATE * 100)}%, ${BULK_DISCOUNT_MIN_BUCKETS}+ buckets): -${formatNaira(pricing.discountAmount)}`,
+          `Total payable: ${formatNaira(pricing.total)}`,
+        ]
+      : [
+          `Bulk discount: none (standard prices apply below ${BULK_DISCOUNT_MIN_BUCKETS} buckets)`,
+          `Total payable: ${formatNaira(pricing.total)}`,
+        ]),
   ].join("\n");
 }
 
@@ -84,7 +97,7 @@ export function useCart() {
       setStore(
         prev.map((it) =>
           it.productId === item.productId
-            ? { ...it, qty: Math.min(99, it.qty + qty) }
+            ? { ...it, qty: Math.min(MAX_ORDER_BUCKETS, it.qty + qty) }
             : it,
         ),
       );
@@ -99,7 +112,9 @@ export function useCart() {
       qty <= 0
         ? prev.filter((it) => it.productId !== productId)
         : prev.map((it) =>
-            it.productId === productId ? { ...it, qty: Math.min(99, qty) } : it,
+            it.productId === productId
+              ? { ...it, qty: Math.min(MAX_ORDER_BUCKETS, qty) }
+              : it,
           ),
     );
   };
@@ -110,10 +125,13 @@ export function useCart() {
 
   const clear = () => setStore([]);
 
+  const pricing = calculateOrder(items);
+
   return {
     items,
-    count: items.reduce((sum, it) => sum + it.qty, 0),
-    subtotal: items.reduce((sum, it) => sum + parsePrice(it.price) * it.qty, 0),
+    count: pricing.bucketCount,
+    subtotal: pricing.subtotal,
+    pricing,
     add,
     setQty,
     remove,

@@ -3,8 +3,16 @@ import { db } from '@/db';
 import { enquiries, subscribers } from '@/db/schema';
 import { and, eq, gt } from 'drizzle-orm';
 import { checkRateLimit, clientIp } from '@/lib/rateLimit';
+import {
+  BULK_DISCOUNT_MIN_BUCKETS,
+  BULK_DISCOUNT_RATE,
+  calculateOrder,
+  formatNaira,
+  unitPriceFor,
+} from '@/lib/pricing';
 
 interface OrderItem {
+  productId: string;
   name: string;
   qty: number;
   price: string;
@@ -42,17 +50,6 @@ function safeSubject(s: string): string {
   return String(s).replace(/[\r\n]+/g, " ").trim().slice(0, 160);
 }
 
-function parsePrice(s: string): number {
-  const m = s?.match(/[\d.,]+/);
-  if (!m) return 0;
-  const n = Number(m[0].replace(/,/g, ""));
-  return Number.isFinite(n) ? n : 0;
-}
-
-function formatNaira(n: number): string {
-  return `₦${Math.round(n).toLocaleString("en-US")}`;
-}
-
 function waLink(number: string, text: string): string {
   return `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }
@@ -62,11 +59,24 @@ function sanitizeItems(raw: unknown): OrderItem[] {
   return raw
     .filter((it): it is Record<string, unknown> => !!it && typeof it === "object")
     .slice(0, 50)
-    .map((it) => ({
-      name: String(it.name ?? "").trim().slice(0, 120),
-      qty: Math.min(999, Math.max(1, Math.floor(Number(it.qty) || 1))),
-      price: String(it.price ?? "").trim().slice(0, 40),
-    }))
+    .map((it) => {
+      const productId = String(it.productId ?? "").trim().slice(0, 60);
+      const name = String(it.name ?? "").trim().slice(0, 120);
+      return {
+        productId,
+        name,
+        qty: Math.min(999, Math.max(1, Math.floor(Number(it.qty) || 1))),
+        // Never trust a client-supplied price for a catalogue product. Both
+        // the unit price and the discount are derived from shared pricing rules.
+        price: formatNaira(
+          unitPriceFor({
+            productId,
+            name,
+            price: String(it.price ?? "").trim().slice(0, 40),
+          }),
+        ),
+      };
+    })
     .filter((it) => it.name.length > 0);
 }
 
@@ -81,7 +91,14 @@ function itemsTable(items: OrderItem[]): string {
         </tr>`,
     )
     .join("");
-  const subtotal = items.reduce((sum, it) => sum + parsePrice(it.price) * it.qty, 0);
+  const pricing = calculateOrder(items);
+  const discountRow = pricing.qualifiesForBulkDiscount
+    ? `
+        <tr>
+          <td colspan="2" style="padding:10px 0;color:#1f7a43;font-weight:700">Bulk discount (${Math.round(BULK_DISCOUNT_RATE * 100)}%, ${BULK_DISCOUNT_MIN_BUCKETS}+ buckets)</td>
+          <td style="padding:10px 0;text-align:right;color:#1f7a43;font-weight:800">-${formatNaira(pricing.discountAmount)}</td>
+        </tr>`
+    : "";
   return `
     <table style="font-family:sans-serif;font-size:14px;border-collapse:collapse;width:100%;margin:14px 0">
       <thead>
@@ -94,8 +111,17 @@ function itemsTable(items: OrderItem[]): string {
       <tbody>${rows}</tbody>
       <tfoot>
         <tr style="border-top:1px solid #eceff0">
+          <td colspan="2" style="padding:10px 0;color:#8a9a90">${pricing.bucketCount} bucket${pricing.bucketCount === 1 ? "" : "s"} (20L each)</td>
+          <td style="padding:10px 0;text-align:right;color:#8a9a90">—</td>
+        </tr>
+        <tr>
           <td colspan="2" style="padding:10px 0;color:#15241c;font-weight:700">Subtotal (est.)</td>
-          <td style="padding:10px 0;text-align:right;color:#c4922b;font-weight:800">${formatNaira(subtotal)}</td>
+          <td style="padding:10px 0;text-align:right;color:#15241c;font-weight:700">${formatNaira(pricing.subtotal)}</td>
+        </tr>
+        ${discountRow}
+        <tr style="border-top:1px solid #eceff0">
+          <td colspan="2" style="padding:10px 0;color:#15241c;font-weight:700">Total payable</td>
+          <td style="padding:10px 0;text-align:right;color:#c4922b;font-weight:800">${formatNaira(pricing.total)}</td>
         </tr>
       </tfoot>
     </table>`;
@@ -149,10 +175,10 @@ async function resendSend(message: {
 
 function buildAdminEmail(payload: ContactPayload, items: OrderItem[]) {
   const isOrder = items.length > 0;
-  const subtotal = items.reduce((sum, it) => sum + parsePrice(it.price) * it.qty, 0);
+  const pricing = calculateOrder(items);
   const property = payload.property?.trim();
   const subject = isOrder
-    ? `[Volttam Order] ${items.length} item${items.length === 1 ? "" : "s"} · ${formatNaira(subtotal)} · ${safeSubject(payload.name)}`
+    ? `[Volttam Order] ${items.length} item${items.length === 1 ? "" : "s"} · ${formatNaira(pricing.total)} · ${safeSubject(payload.name)}`
     : `[Volttam Enquiry] ${safeSubject(payload.subject)}${property ? ` — ${safeSubject(property)}` : ""} — ${safeSubject(payload.name)}`;
 
   const customerWa = payload.phone ? waLink(payload.phone, `Hello ${payload.name}`) : "";
@@ -165,7 +191,19 @@ function buildAdminEmail(payload: ContactPayload, items: OrderItem[]) {
     `Subject: ${payload.subject}`,
     ...(property ? [`Property: ${property}`] : []),
     ...(isOrder
-      ? ["", "Items:", ...items.map((it) => `  ${it.qty} × ${it.name} — ${it.price}`), `Subtotal (est.): ${formatNaira(subtotal)}`]
+      ? [
+          "",
+          `Buckets: ${pricing.bucketCount}`,
+          "Items:",
+          ...items.map((it) => `  ${it.qty} × ${it.name} — ${it.price} per 20L bucket`),
+          `Subtotal (est.): ${formatNaira(pricing.subtotal)}`,
+          ...(pricing.qualifiesForBulkDiscount
+            ? [
+                `Bulk discount (${Math.round(BULK_DISCOUNT_RATE * 100)}%, ${BULK_DISCOUNT_MIN_BUCKETS}+ buckets): -${formatNaira(pricing.discountAmount)}`,
+              ]
+            : []),
+          `Total payable: ${formatNaira(pricing.total)}`,
+        ]
       : []),
     "",
     "Message:",
@@ -195,10 +233,10 @@ function buildAdminEmail(payload: ContactPayload, items: OrderItem[]) {
 
 function buildCustomerEmail(payload: ContactPayload, items: OrderItem[]) {
   const isOrder = items.length > 0;
-  const count = items.reduce((sum, it) => sum + it.qty, 0);
+  const pricing = calculateOrder(items);
   const wa = waLink(
     WHATSAPP_NUMBER,
-    `Hi Volttam, I just requested a quote for ${count} item${count === 1 ? "" : "s"}. My name is ${payload.name}.`,
+    `Hi Volttam, I just requested a quote for ${pricing.bucketCount} bucket${pricing.bucketCount === 1 ? "" : "s"}. My name is ${payload.name}.`,
   );
   const subject = isOrder
     ? "We received your order request — Volttam"
@@ -211,7 +249,18 @@ function buildCustomerEmail(payload: ContactPayload, items: OrderItem[]) {
       ? "We've received your order request and our team will confirm pricing and availability within 24 hours."
       : "We've received your message and will be in touch within 24 hours.",
     ...(isOrder
-      ? ["", "Your items:", ...items.map((it) => `  ${it.qty} × ${it.name} — ${it.price}`)]
+      ? [
+          "",
+          "Your items:",
+          ...items.map((it) => `  ${it.qty} × ${it.name} — ${it.price} per 20L bucket`),
+          `Subtotal (est.): ${formatNaira(pricing.subtotal)}`,
+          ...(pricing.qualifiesForBulkDiscount
+            ? [
+                `Bulk discount (${Math.round(BULK_DISCOUNT_RATE * 100)}%, ${BULK_DISCOUNT_MIN_BUCKETS}+ buckets): -${formatNaira(pricing.discountAmount)}`,
+              ]
+            : []),
+          `Total payable: ${formatNaira(pricing.total)}`,
+        ]
       : []),
     "",
     "Need it faster? Chat with us on WhatsApp:",

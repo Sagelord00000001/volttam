@@ -7,6 +7,7 @@
  * is monitored for WhatsApp before launch — see docs/paint-projects-launch.md.
  */
 import { projectTypeLabel, type PaintQuoteValues } from "@/lib/paintQuote";
+import { BULK_DISCOUNT_MIN_BUCKETS, BULK_DISCOUNT_RATE } from "@/lib/pricing";
 
 const configuredWhatsApp = process.env.NEXT_PUBLIC_PAINT_WHATSAPP_NUMBER ?? "";
 
@@ -66,6 +67,7 @@ export function paintQuoteWhatsAppMessage(values: PaintQuoteValues): string {
     quantity ? `Estimated quantity / units: ${quantity}` : null,
     details ? `Additional details: ${details}` : null,
     "",
+    `Bulk discount: ${Math.round(BULK_DISCOUNT_RATE * 100)}% on orders of ${BULK_DISCOUNT_MIN_BUCKETS}+ buckets; standard prices apply below that.`,
     "Please use these details to help with my quotation.",
   ];
 

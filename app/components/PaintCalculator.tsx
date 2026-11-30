@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BUCKET_LITRES, paintPrice, paintPriceLabel } from "@/lib/pricing";
 
 const PRODUCTS = [
   { id: "screeding", name: "Screeding", coverage: 7 },
@@ -8,13 +9,6 @@ const PRODUCTS = [
   { id: "matt", name: "Matt", coverage: 10 },
   { id: "satin", name: "Satin", coverage: 10 },
 ];
-
-const PRICES: Record<string, number> = {
-  screeding: 8500,
-  emulsion: 16000,
-  matt: 42000,
-  satin: 65000,
-};
 
 export default function PaintCalculator() {
   const [length, setLength] = useState("");
@@ -29,7 +23,9 @@ export default function PaintCalculator() {
   const wallArea = 2 * (l + w) * h;
   const selectedProduct = PRODUCTS.find((p) => p.id === product)!;
   const litresNeeded = wallArea > 0 ? Math.ceil((wallArea / selectedProduct.coverage) * coats) : 0;
-  const estimatedCost = litresNeeded * PRICES[product];
+  // Paints are sold in 20-litre buckets, so round the required litres up.
+  const bucketsNeeded = Math.ceil(litresNeeded / BUCKET_LITRES);
+  const estimatedCost = bucketsNeeded * (paintPrice(product) ?? 0);
 
   return (
     <div style={{ background: "var(--surface)", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
@@ -108,7 +104,7 @@ export default function PaintCalculator() {
                 </div>
               </div>
               <p style={{ margin: "14px 0 0", font: "500 11px/1.5 var(--font-jakarta)", color: "var(--muted)", textAlign: "center" }}>
-                Based on {selectedProduct.coverage}m² per litre for {selectedProduct.name}, {coats} coat{coats > 1 ? "s" : ""}. Excludes doors and windows.
+                Based on {selectedProduct.coverage}m² per litre for {selectedProduct.name}, {coats} coat{coats > 1 ? "s" : ""}. Priced at {paintPriceLabel(product)} per {BUCKET_LITRES}-litre bucket ({bucketsNeeded} bucket{bucketsNeeded === 1 ? "" : "s"}, rounded up). Excludes doors and windows.
               </p>
             </div>
           ) : (

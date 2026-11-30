@@ -8,6 +8,7 @@ import PaintCalculator from "@/app/components/PaintCalculator";
 import SisterSiteCallout from "@/app/components/SisterSiteCallout";
 import ProtectedImage from "@/app/components/ProtectedImage";
 import AddToCartButton from "@/app/components/AddToCartButton";
+import BulkOrderOffer from "@/app/components/BulkOrderOffer";
 import { absoluteUrl } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -86,6 +87,9 @@ export default async function PaintPage() {
 
         {/* Products */}
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(48px,6vw,80px) clamp(20px,4vw,40px)" }}>
+          <p style={{ margin: "0 0 22px", font: "500 13px/1.5 var(--font-grotesk)", letterSpacing: ".04em", color: "var(--muted)" }}>
+            All finishes are supplied in 20-litre buckets. Prices shown are per bucket.
+          </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))", gap: "clamp(20px,2.5vw,32px)" }}>
             {paintProducts.map((p) => (
               <div key={p.id} id={p.productId} style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 22, overflow: "hidden", boxShadow: "0 16px 36px -26px rgba(14,58,36,.3)", scrollMarginTop: 90 }}>
@@ -138,10 +142,11 @@ export default async function PaintPage() {
         <SisterSiteCallout variant="paint" />
         <PaintCalculator />
 
-        {/* Bottom CTA */}
+        {/* Bulk offer + bottom CTA */}
         <div style={{ background: "var(--surface)", borderTop: "1px solid var(--line)" }}>
           <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(48px,6vw,72px) clamp(20px,4vw,40px)", textAlign: "center" }}>
-            <h2 style={{ margin: 0, font: "800 clamp(24px,3.4vw,38px)/1.1 var(--font-jakarta)", letterSpacing: "-.02em", color: "var(--ink)" }}>
+            <BulkOrderOffer compact />
+            <h2 style={{ margin: "clamp(36px,5vw,56px) 0 0", font: "800 clamp(24px,3.4vw,38px)/1.1 var(--font-jakarta)", letterSpacing: "-.02em", color: "var(--ink)" }}>
               Need a custom quote?
             </h2>
             <p style={{ margin: "14px auto 28px", font: "500 16px/1.6 var(--font-jakarta)", color: "var(--body)", maxWidth: 440 }}>

@@ -6,6 +6,7 @@ import Footer from "@/app/components/Footer";
 import JsonLd from "@/app/components/JsonLd";
 import ProtectedImage from "@/app/components/ProtectedImage";
 import TrackedWhatsAppLink from "@/app/components/TrackedWhatsAppLink";
+import BulkOrderOffer from "@/app/components/BulkOrderOffer";
 import PaintQuoteForm from "./PaintQuoteForm";
 import PaintProjectCart from "./PaintProjectCart";
 import PaintCartBar from "./PaintCartBar";
@@ -560,10 +561,12 @@ export default async function PaintProjectsPage({
                   </div>
                 ))}
                 <p className={styles.priceNote}>
-                  Prices are shown per unit for reference. Request a quote for
-                  project quantities and current pricing. For small quantities,
-                  choose a product and add it to the cart.
+                  Prices are per 20-litre bucket. Orders of 200 buckets or more
+                  qualify for a 20% discount on the product subtotal; smaller
+                  orders are charged at standard prices. Request a quote for
+                  project quantities.
                 </p>
+                <BulkOrderOffer compact />
               </div>
             </div>
           </div>
