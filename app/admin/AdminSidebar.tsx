@@ -15,6 +15,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard', href: '/admin', exact: true },
   { label: 'Properties', href: '/admin/properties' },
   { label: 'Paint Products', href: '/admin/paint' },
+  { label: 'Journal', href: '/admin/journal' },
   { label: 'Enquiries', href: '/admin/enquiries' },
   { label: 'Subscribers', href: '/admin/subscribers' },
   { label: 'Testimonials', href: '/admin/testimonials' },

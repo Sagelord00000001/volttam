@@ -61,7 +61,7 @@ export default async function PropertiesSection() {
         >
           <ProtectedImage
             src={property.img}
-            alt={property.name}
+            alt={`${property.name} — ${property.location}`}
             fill
             sizes="(max-width: 767px) 100vw, calc(50vw - 32px)"
             style={{ objectFit: "cover", objectPosition: property.imgPos }}
@@ -104,16 +104,16 @@ export default async function PropertiesSection() {
           {(property.beds || property.area) && (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 24 }}>
               {property.beds && (
-                <>
-                  <div style={{ flex: 1, minWidth: 84, textAlign: "center", padding: "14px 8px", background: "var(--surface)", borderRadius: 14, border: "1px solid var(--line)" }}>
-                    <div style={{ font: "800 17px var(--font-jakarta)", color: "var(--ink)" }}>{property.beds}</div>
-                    <div style={{ font: "600 10px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--muted)", marginTop: 3 }}>BEDS</div>
-                  </div>
-                  <div style={{ flex: 1, minWidth: 84, textAlign: "center", padding: "14px 8px", background: "var(--surface)", borderRadius: 14, border: "1px solid var(--line)" }}>
-                    <div style={{ font: "800 17px var(--font-jakarta)", color: "var(--ink)" }}>{property.baths}</div>
-                    <div style={{ font: "600 10px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--muted)", marginTop: 3 }}>BATHS</div>
-                  </div>
-                </>
+                <div style={{ flex: 1, minWidth: 84, textAlign: "center", padding: "14px 8px", background: "var(--surface)", borderRadius: 14, border: "1px solid var(--line)" }}>
+                  <div style={{ font: "800 17px var(--font-jakarta)", color: "var(--ink)" }}>{property.beds}</div>
+                  <div style={{ font: "600 10px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--muted)", marginTop: 3 }}>BEDS</div>
+                </div>
+              )}
+              {property.baths && (
+                <div style={{ flex: 1, minWidth: 84, textAlign: "center", padding: "14px 8px", background: "var(--surface)", borderRadius: 14, border: "1px solid var(--line)" }}>
+                  <div style={{ font: "800 17px var(--font-jakarta)", color: "var(--ink)" }}>{property.baths}</div>
+                  <div style={{ font: "600 10px var(--font-grotesk)", letterSpacing: ".1em", color: "var(--muted)", marginTop: 3 }}>BATHS</div>
+                </div>
               )}
               {property.area && (
                 <div style={{ flex: 1, minWidth: 84, textAlign: "center", padding: "14px 8px", background: "var(--surface)", borderRadius: 14, border: "1px solid var(--line)" }}>

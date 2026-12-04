@@ -18,6 +18,7 @@ export function GET() {
     "User-Agent: *",
     "Allow: /",
     "Disallow: /api/",
+    "Disallow: /admin",
     "Disallow: /admin/",
     "",
     "# AI training crawlers — not permitted",

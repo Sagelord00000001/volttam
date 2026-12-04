@@ -7,20 +7,21 @@ import JsonLd from "@/app/components/JsonLd";
 import ProtectedImage from "@/app/components/ProtectedImage";
 import TrackedWhatsAppLink from "@/app/components/TrackedWhatsAppLink";
 import BulkOrderOffer from "@/app/components/BulkOrderOffer";
+import BulkOrderPopup from "@/app/components/BulkOrderPopup";
 import PaintQuoteForm from "./PaintQuoteForm";
 import PaintProjectCart from "./PaintProjectCart";
 import PaintCartBar from "./PaintCartBar";
 import ProductLink from "./ProductLink";
 import { getPaintProducts } from "@/lib/queries";
 import { paintProducts as fallbackPaintProducts } from "@/app/lib/data";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, APEX_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { PAINT_WHATSAPP_DISPLAY } from "@/lib/paintContact";
 import styles from "./paint-projects.module.css";
 
-const TITLE = "Volttam Paints | Paint Solutions for Building Projects";
+const TITLE = "Paint Company in Lagos | Volttam Paint Projects";
 const DESCRIPTION =
-  "Explore Volttam paints for residential, commercial, and development projects. Tell us about your requirements and request a paint quotation.";
+  "Volttam is a paint company in Lagos supplying screeding, emulsion, matt and satin for homes, developments and contractor projects. Request a paint quote.";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -197,8 +198,8 @@ export default async function PaintProjectsPage({
         name: TITLE,
         description: DESCRIPTION,
         inLanguage: "en",
-        isPartOf: { "@id": `${absoluteUrl("/")}#website` },
-        about: { "@id": `${absoluteUrl("/")}#organization` },
+        isPartOf: { "@id": `${APEX_URL}/#website` },
+        about: { "@id": `${APEX_URL}/#organization` },
         primaryImageOfPage: absoluteUrl("/assets/building-hero.jpg"),
       },
       {
@@ -226,7 +227,7 @@ export default async function PaintProjectsPage({
         serviceType: "Paint supply and project quotation",
         description:
           "Quotation support for residential, commercial, contractor and property development paint projects.",
-        provider: { "@id": `${absoluteUrl("/")}#organization` },
+        provider: { "@id": `${APEX_URL}/#organization` },
         areaServed: [
           { "@type": "City", name: "Lagos" },
           { "@type": "Country", name: "Nigeria" },
@@ -249,18 +250,16 @@ export default async function PaintProjectsPage({
                   VOLTTAM PAINTS · PAINT FOR EVERY PROJECT
                 </p>
                 <h1 id="paint-projects-title" className={styles.heroTitle}>
-                  The Right Paint
+                  Paint for Every
                   <br />
-                  Makes All the
+                  Project in
                   <br />
-                  <span className={styles.heroAccent}>Difference.</span>
+                  <span className={styles.heroAccent}>Lagos.</span>
                 </h1>
                 <p className={styles.heroLead}>
-                  Whether you&apos;re building a new property, renovating a home,
-                  or sourcing paint for a larger development, choosing the right
-                  finish matters. Explore Volttam&apos;s paint range and tell us
-                  about your project. We&apos;ll help you find the right options
-                  for your needs.
+                  Volttam is a Lagos-based paint company supplying premium finishes
+                  for new builds, renovations and larger developments. Explore the
+                  paint range, compare products and request a quote for your project.
                 </p>
                 <div className={styles.heroActions}>
                   <Link href="#quote" className={styles.primaryButton}>
@@ -790,6 +789,7 @@ export default async function PaintProjectsPage({
       </main>
       <Footer />
       <PaintCartBar />
+      <BulkOrderPopup />
       <JsonLd data={schema} />
     </>
   );

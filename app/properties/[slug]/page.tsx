@@ -19,10 +19,34 @@ function toAbsoluteImage(src: string): string {
   return /^https?:\/\//.test(src) ? src : absoluteUrl(src);
 }
 
+/** Preserve the visible location while avoiding "Ajah, Lagos, Lagos" in schema. */
+function localityFor(location: string): string {
+  return location.replace(/,\s*Lagos\s*$/i, "").trim() || location;
+}
+
+/** Read the first amount from labels such as "From ₦80,000,000" or a price range. */
+function parsePriceAmount(value: string): number {
+  const match = value.match(/\d[\d,]*(?:\.\d+)?/);
+  if (!match) return Number.NaN;
+  const amount = Number(match[0].replace(/,/g, ""));
+  return Number.isFinite(amount) ? amount : Number.NaN;
+}
+
+function listingAvailability(
+  statusLabel: string,
+  overlay: string | null,
+): string | undefined {
+  if (/sold/i.test(statusLabel)) return "https://schema.org/SoldOut";
+  if (/construction|upcoming|pre-?launch|off-?plan/i.test(`${statusLabel} ${overlay ?? ""}`)) {
+    return undefined;
+  }
+  return "https://schema.org/InStock";
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const property = await getPropertyBySlug(slug);
-  if (!property) return { title: "Property Not Found", robots: { index: false, follow: true } };
+  if (!property) notFound();
   return pageMetadata({
     title: `${property.name} — ${property.location}`,
     description: property.description,
@@ -44,8 +68,9 @@ export default async function PropertyDetailPage({ params }: Props) {
   const sc = statusColors[property.statusColor as keyof typeof statusColors] ?? statusColors.muted;
 
   const images = Array.from(new Set([property.img, ...property.gallery].filter(Boolean))).map(toAbsoluteImage);
-  const priceDigits = Number(property.price.replace(/[^\d.]/g, ""));
-  const areaDigits = property.area ? Number(property.area.replace(/[^\d.]/g, "")) : NaN;
+  const priceDigits = parsePriceAmount(property.price);
+  const areaDigits = property.area ? parsePriceAmount(property.area) : Number.NaN;
+  const availability = listingAvailability(property.statusLabel, property.overlay);
 
   const listingSchema = {
     "@context": "https://schema.org",
@@ -56,7 +81,7 @@ export default async function PropertyDetailPage({ params }: Props) {
     image: images,
     address: {
       "@type": "PostalAddress",
-      addressLocality: property.location,
+      addressLocality: localityFor(property.location),
       addressRegion: "Lagos",
       addressCountry: "NG",
     },
@@ -79,9 +104,7 @@ export default async function PropertyDetailPage({ params }: Props) {
             "@type": "Offer",
             price: priceDigits,
             priceCurrency: "NGN",
-            availability: /sold/i.test(property.statusLabel)
-              ? "https://schema.org/SoldOut"
-              : "https://schema.org/InStock",
+            ...(availability ? { availability } : {}),
             url: absoluteUrl(`/properties/${slug}`),
           },
         }
@@ -115,7 +138,7 @@ export default async function PropertyDetailPage({ params }: Props) {
 
         {/* Gallery */}
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(24px,3vw,36px) clamp(20px,4vw,40px) 0" }}>
-          <PropertyGallery images={property.gallery} altPrefix={property.name} />
+          <PropertyGallery images={property.gallery} altPrefix={`${property.name} — ${property.location}`} />
         </div>
 
         {/* Content */}

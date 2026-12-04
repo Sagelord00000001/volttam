@@ -33,9 +33,9 @@ export default async function Footer() {
         <div style={{ flex: "0 1 150px", minWidth: 130 }}>
           <div style={{ font: "700 12px var(--font-grotesk)", letterSpacing: ".16em", color: "#fff", marginBottom: 16 }}>PRODUCTS</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 11, font: "500 14px var(--font-jakarta)", color: "rgba(255,255,255,.66)" }}>
-            <Link href="/paint" style={{ color: "rgba(255,255,255,.66)" }}>Screeding Paint</Link>
-            <Link href="/paint" style={{ color: "rgba(255,255,255,.66)" }}>Emulsion Paint</Link>
-            <Link href="/paint" style={{ color: "rgba(255,255,255,.66)" }}>Matt &amp; Satin</Link>
+            <Link href="/paint#screeding" style={{ color: "rgba(255,255,255,.66)" }}>Screeding Paint</Link>
+            <Link href="/paint#emulsion" style={{ color: "rgba(255,255,255,.66)" }}>Emulsion Paint</Link>
+            <Link href="/paint#matt" style={{ color: "rgba(255,255,255,.66)" }}>Matt &amp; Satin</Link>
             <Link href="/paint-projects" style={{ color: "rgba(255,255,255,.66)" }}>Paint Projects</Link>
             <Link href="/properties" style={{ color: "rgba(255,255,255,.66)" }}>Real Estate</Link>
           </div>
@@ -46,6 +46,7 @@ export default async function Footer() {
           <div style={{ font: "700 12px var(--font-grotesk)", letterSpacing: ".16em", color: "#fff", marginBottom: 16 }}>COMPANY</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 11, font: "500 14px var(--font-jakarta)", color: "rgba(255,255,255,.66)" }}>
             <Link href="/about" style={{ color: "rgba(255,255,255,.66)" }}>About</Link>
+            <Link href="/journal" style={{ color: "rgba(255,255,255,.66)" }}>Journal</Link>
             <Link href="/faq" style={{ color: "rgba(255,255,255,.66)" }}>FAQ</Link>
             <Link href="/properties" style={{ color: "rgba(255,255,255,.66)" }}>Developments</Link>
             {/* Careers page not live yet

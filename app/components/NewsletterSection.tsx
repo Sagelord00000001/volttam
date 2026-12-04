@@ -1,8 +1,22 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import { trackEvent } from "@/lib/analytics";
 
-export default function NewsletterSection() {
+type NewsletterSectionProps = {
+  /** Attribution only — never changes where the form submits. */
+  source?: string;
+  articleSlug?: string;
+  heading?: string;
+  description?: string;
+};
+
+export default function NewsletterSection({
+  source = "newsletter",
+  articleSlug,
+  heading = "Be first to know.",
+  description = "Get early access to new property launches, exclusive paint collections and Volttam news — including the upcoming Aurora Heights release.",
+}: NewsletterSectionProps) {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [website, setWebsite] = useState("");
@@ -16,9 +30,20 @@ export default function NewsletterSection() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, name, honeypot: website }),
+        body: JSON.stringify({
+          email,
+          name,
+          honeypot: website,
+          source,
+          articleSlug,
+          consent: true,
+        }),
       });
       if (!res.ok) throw new Error();
+      trackEvent("newsletter_submit", {
+        source,
+        article_slug: articleSlug || "",
+      });
       setStatus("success");
     } catch {
       setStatus("error");
@@ -44,10 +69,10 @@ export default function NewsletterSection() {
             STAY UPDATED
           </div>
           <h2 style={{ margin: 0, font: "800 clamp(24px,3.4vw,38px)/1.08 var(--font-jakarta)", letterSpacing: "-.02em", color: "#fff" }}>
-            Be first to know.
+            {heading}
           </h2>
           <p style={{ margin: "12px 0 0", font: "500 15px/1.6 var(--font-jakarta)", color: "rgba(255,255,255,.72)", maxWidth: 380 }}>
-            Get early access to new property launches, exclusive paint collections and Volttam news — including the upcoming Aurora Heights release.
+            {description}
           </p>
         </div>
 

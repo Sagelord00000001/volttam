@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
-import { APEX_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  alternates: { canonical: `${APEX_URL}/privacy` },
-};
+  description:
+    "How Volttam collects, uses and protects personal information under the NDPR, including website enquiries, newsletter subscriptions and property or paint requests.",
+  path: "/privacy",
+});
 
 const card: React.CSSProperties = {
   background: "#fff",

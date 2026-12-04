@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { properties, paintProducts } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { absoluteUrl } from "@/lib/site";
+import { getPublishedJournalPosts } from "@/lib/journalQueries";
 
 export const revalidate = 3600;
 
@@ -12,6 +13,7 @@ export const revalidate = 3600;
 export async function GET() {
   let propertyLines: string[] = [];
   let paintLines: string[] = [];
+  let journalLines: string[] = [];
 
   try {
     const props = await db
@@ -31,6 +33,15 @@ export async function GET() {
     // DB unavailable — fall back to core links only.
   }
 
+  try {
+    const posts = await getPublishedJournalPosts(100);
+    journalLines = posts.map(
+      (p) => `- [${p.title}](${absoluteUrl(`/journal/${p.slug}`)}): ${p.excerpt}`,
+    );
+  } catch {
+    // Journal unavailable — core links still render.
+  }
+
   const body = [
     "# Volttam",
     "",
@@ -41,12 +52,14 @@ export async function GET() {
     `- [Properties for sale](${absoluteUrl("/properties")}): Landmark residential developments across Lagos.`,
     `- [Paint products](${absoluteUrl("/paint")}): Professional-grade finishes for every project.`,
     `- [Paint for projects](${absoluteUrl("/paint-projects")}): Paint guidance and quotation requests for residential, commercial, contractor and development projects.`,
+    `- [Journal](${absoluteUrl("/journal")}): Practical guides on paint quantities, finishes, bulk orders and property decisions in Lagos.`,
     `- [About](${absoluteUrl("/about")}): Two strengths, one standard.`,
     `- [FAQ](${absoluteUrl("/faq")}): Buying, payment plans, documentation and paint questions.`,
     `- [Contact](${absoluteUrl("/contact")}): Book a viewing or order paint samples.`,
     "",
     ...(propertyLines.length ? ["## Properties", ...propertyLines, ""] : []),
     ...(paintLines.length ? ["## Paint products", ...paintLines, ""] : []),
+    ...(journalLines.length ? ["## Journal guides", ...journalLines, ""] : []),
     "## Contact",
     "- Phone: +234 812 694 9927",
     "- Email: hello@volttam.com",

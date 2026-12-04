@@ -53,10 +53,10 @@ export default async function PropertiesPage() {
               <span style={{ font: "600 11px var(--font-grotesk)", letterSpacing: ".26em", color: "var(--green)" }}>OUR DEVELOPMENTS</span>
             </div>
             <h1 style={{ margin: 0, font: "800 clamp(32px,5vw,58px)/1.04 var(--font-jakarta)", letterSpacing: "-.02em", color: "var(--ink)" }}>
-              Homes built to last.
+              Properties for Sale in Lagos.
             </h1>
             <p style={{ margin: "16px 0 0", font: "500 clamp(15px,1.5vw,17px)/1.6 var(--font-jakarta)", color: "var(--body)", maxWidth: 500 }}>
-              From ready-to-move residences to projects rising now — each built to the Volttam standard and finished in Volttam paint.
+              Homes built to last — from ready-to-move residences to projects rising now, each built to the Volttam standard and finished in Volttam paint.
             </p>
           </div>
         </div>
@@ -72,7 +72,7 @@ export default async function PropertiesPage() {
               >
                 {/* Image */}
                 <div style={{ aspectRatio: "4/3", position: "relative", background: "#f6f7f5", overflow: "hidden" }}>
-                  <ProtectedImage src={p.img} alt={p.name} fill style={{ objectFit: "cover", objectPosition: p.imgPos }} />
+                  <ProtectedImage src={p.img} alt={`${p.name} — ${p.location}`} fill style={{ objectFit: "cover", objectPosition: p.imgPos }} />
                   {p.overlay && (
                     <span style={{ position: "absolute", left: 12, top: 12, font: "700 9px var(--font-grotesk)", letterSpacing: ".14em", color: "var(--green)", padding: "5px 10px", background: "rgba(255,255,255,.88)", borderRadius: 20, border: "1px solid var(--line)" }}>
                       {p.overlay}
@@ -101,7 +101,7 @@ export default async function PropertiesPage() {
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 16 }}>
                     <span style={{ font: "800 20px var(--font-jakarta)", color: "var(--gold-text)" }}>{p.priceShort}</span>
                     {p.beds ? (
-                      <span style={{ font: "600 12px var(--font-jakarta)", color: "var(--body)" }}>{p.beds} bd · {p.baths} ba{p.area ? ` · ${p.area}` : ""}</span>
+                      <span style={{ font: "600 12px var(--font-jakarta)", color: "var(--body)" }}>{p.beds} bd{p.baths ? ` · ${p.baths} ba` : ""}{p.area ? ` · ${p.area}` : ""}</span>
                     ) : (
                       <span style={{ font: "600 12px var(--font-jakarta)", color: "var(--green)" }}>Register interest →</span>
                     )}

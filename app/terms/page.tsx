@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
-import { APEX_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
-  alternates: { canonical: `${APEX_URL}/terms` },
-};
+  description:
+    "The terms governing use of the Volttam website, property listings, paint orders, quotations and related services in Nigeria.",
+  path: "/terms",
+});
 
 const card: React.CSSProperties = {
   background: "#fff",

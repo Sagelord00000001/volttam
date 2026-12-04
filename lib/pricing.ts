@@ -16,7 +16,7 @@ export const BULK_OFFER = {
   title: "BULK ORDER OFFER",
   headline: "20% DISCOUNT",
   description:
-    "Enjoy a 20% discount on qualifying bulk orders of 200 buckets or more.",
+    "Enjoy a 20% bulk paint discount on qualifying orders of 200 buckets or more.",
   smallOrders: "For smaller orders, standard product prices apply.",
 } as const;
 

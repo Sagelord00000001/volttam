@@ -89,6 +89,7 @@ export default function Header({
             {[
               { href: "/properties", label: "Properties" },
               { href: "/paint", label: "Paint" },
+              { href: "/journal", label: "Journal" },
               { href: "/about", label: "Why Volttam" },
               { href: "/contact", label: "Contact" },
             ].map(({ href, label }) => (
@@ -187,6 +188,7 @@ export default function Header({
         {[
           { href: "/properties", label: "Properties" },
           { href: "/paint", label: "Paint" },
+          { href: "/journal", label: "Journal" },
           { href: "/about", label: "Why Volttam" },
           { href: "/contact", label: "Contact" },
         ].map(({ href, label }) => (

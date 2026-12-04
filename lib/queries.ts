@@ -1,6 +1,6 @@
 import { db } from '@/db';
 import { properties, paintProducts, testimonials } from '@/db/schema';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { paintPriceLabel } from '@/lib/pricing';
 
 export type PropertyRow = {
@@ -97,7 +97,11 @@ export async function getPropertyBySlug(slug: string): Promise<PropertyRow | und
   // No safe empty state for a detail page, so let a persistent failure surface
   // (a temporary 500 is preferable to a false 404 that could de-index the page).
   const rows = await retryOnce(
-    () => db.select().from(properties).where(eq(properties.slug, slug)),
+    () =>
+      db
+        .select()
+        .from(properties)
+        .where(and(eq(properties.slug, slug), eq(properties.published, true))),
     "getPropertyBySlug",
   );
   const row = rows[0];

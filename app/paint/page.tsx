@@ -9,15 +9,16 @@ import SisterSiteCallout from "@/app/components/SisterSiteCallout";
 import ProtectedImage from "@/app/components/ProtectedImage";
 import AddToCartButton from "@/app/components/AddToCartButton";
 import BulkOrderOffer from "@/app/components/BulkOrderOffer";
+import BulkOrderPopup from "@/app/components/BulkOrderPopup";
 import { absoluteUrl } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = pageMetadata({
-  title: "Premium Paint Products in Lagos",
+  title: "Buy Premium Paint in Lagos",
   description:
-    "Professional-grade paint finishes — screeding, emulsion, matt and satin. The same coatings that finish every Volttam residence, available for your own projects.",
+    "Buy Volttam premium paint in Lagos — screeding, emulsion, matt and satin in 20-litre buckets. Compare prices and request a bulk paint quote for 200+ buckets.",
   path: "/paint",
 });
 
@@ -77,10 +78,10 @@ export default async function PaintPage() {
               <span style={{ font: "600 11px var(--font-grotesk)", letterSpacing: ".26em", color: "var(--gold-lt)" }}>VOLTTAM PAINT</span>
             </div>
             <h1 style={{ margin: 0, font: "800 clamp(32px,5vw,58px)/1.04 var(--font-jakarta)", letterSpacing: "-.02em", color: "#fff", maxWidth: 700 }}>
-              The paint that protects the build.
+              Buy Premium Paint in Lagos.
             </h1>
-            <p style={{ margin: "16px 0 0", font: "500 clamp(15px,1.5vw,17px)/1.6 var(--font-jakarta)", color: "rgba(255,255,255,.78)", maxWidth: 500 }}>
-              Professional-grade finishes engineered for Nigerian conditions. The same coatings on every Volttam residence, now available for your projects.
+            <p style={{ margin: "16px 0 0", font: "500 clamp(15px,1.5vw,17px)/1.6 var(--font-jakarta)", color: "rgba(255,255,255,.78)", maxWidth: 520 }}>
+              Professional-grade finishes engineered for Nigerian conditions. The paint that protects the build, available in 20-litre buckets for your projects in Lagos and across Nigeria.
             </p>
           </div>
         </div>
@@ -98,7 +99,7 @@ export default async function PaintPage() {
                   {p.img ? (
                     <ProtectedImage
                       src={p.img}
-                      alt={p.name}
+                      alt={`Volttam ${p.name} paint product`}
                       fill
                       sizes="(max-width: 767px) 100vw, (max-width: 1240px) 45vw, 380px"
                       style={{ objectFit: "cover" }}
@@ -107,7 +108,7 @@ export default async function PaintPage() {
                     <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg,rgba(255,255,255,.35),transparent 46%)" }} />
                   )}
                   <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,.55), transparent 60%)" }} />
-                  <div style={{ position: "absolute", bottom: 14, left: 16, font: "800 22px var(--font-jakarta)", color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,.18)" }}>{p.name}</div>
+                  <h2 style={{ margin: 0, position: "absolute", bottom: 14, left: 16, font: "800 22px var(--font-jakarta)", color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,.18)" }}>{p.name}</h2>
                 </div>
 
                 <div style={{ padding: "20px 20px 24px" }}>
@@ -159,6 +160,7 @@ export default async function PaintPage() {
         </div>
       </main>
       <Footer />
+      <BulkOrderPopup />
       <JsonLd data={productsSchema} />
     </>
   );

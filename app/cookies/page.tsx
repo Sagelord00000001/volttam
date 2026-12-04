@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
-import { APEX_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Cookie Policy",
-  alternates: { canonical: `${APEX_URL}/cookies` },
-};
+  description:
+    "How Volttam uses cookies and similar technologies on its website, what each category is for, and how you can control them.",
+  path: "/cookies",
+});
 
 const card: React.CSSProperties = {
   background: "#fff",

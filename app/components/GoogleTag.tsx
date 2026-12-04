@@ -3,6 +3,39 @@
 import { useEffect } from "react";
 import { GTM_ID } from "@/lib/gtm";
 
+type NonceWindow = Window & {
+  __volttam_nonce?: string;
+  __volttam_ce_patched?: boolean;
+};
+
+/**
+ * Patches `document.createElement` so every script GTM injects afterwards
+ * inherits the document's CSP nonce. Installing this from a client effect
+ * replaces the old inline bootstrap script, which React warns about when it is
+ * rendered inside a component during client-side rendering.
+ */
+function installNonceBootstrap(win: NonceWindow) {
+  if (win.__volttam_ce_patched) return;
+  win.__volttam_ce_patched = true;
+
+  const originalCreateElement = document.createElement.bind(document) as (
+    tagName: string,
+    options?: ElementCreationOptions,
+  ) => HTMLElement;
+
+  document.createElement = ((tagName: string, options?: ElementCreationOptions) => {
+    const element = originalCreateElement(tagName, options);
+    if (tagName.toLowerCase() === "script") {
+      const activeNonce = win.__volttam_nonce;
+      if (activeNonce) {
+        (element as HTMLScriptElement).nonce = activeNonce;
+        element.setAttribute("nonce", activeNonce);
+      }
+    }
+    return element;
+  }) as typeof document.createElement;
+}
+
 /**
  * Loads the Google Tag Manager container on first render.
  *
@@ -20,20 +53,25 @@ export default function GoogleTag({ nonce }: { nonce?: string } = {}) {
   useEffect(() => {
     if (!GTM_ID) return;
 
-    // Already present (e.g. Fast Refresh remount) — do not duplicate the tag.
-    if (document.getElementById("volttam-gtm")) return;
+    const win = typeof window !== "undefined" ? (window as NonceWindow) : undefined;
+    if (!win) return;
 
-    // Resolve the per-request nonce from the server prop, window global, or DOM
-    const win = typeof window !== "undefined" ? (window as unknown as { __volttam_nonce?: string }) : undefined;
+    // Prefer the nonce already on the live document: on client-side navigation
+    // the server prop belongs to the RSC request, while the document keeps the
+    // CSP nonce from the initial page load.
     const activeNonce =
-      nonce ||
-      win?.__volttam_nonce ||
       document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce ||
+      win.__volttam_nonce ||
+      nonce ||
       "";
 
-    if (win && activeNonce) {
+    if (activeNonce) {
       win.__volttam_nonce = activeNonce;
+      installNonceBootstrap(win);
     }
+
+    // Already present (e.g. Fast Refresh remount) — do not duplicate the tag.
+    if (document.getElementById("volttam-gtm")) return;
 
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({

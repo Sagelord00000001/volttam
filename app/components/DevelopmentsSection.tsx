@@ -61,7 +61,7 @@ export default async function DevelopmentsSection() {
               <div style={{ aspectRatio: "4/3", overflow: "hidden", position: "relative", background: "#fbfdfb" }}>
                 <Image
                   src={p.img}
-                  alt={p.name}
+                  alt={`${p.name} — ${p.location}`}
                   fill
                   sizes="(max-width: 767px) 100vw, (max-width: 1240px) calc(33vw - 24px), 380px"
                   style={{ objectFit: "cover", objectPosition: p.imgPos }}
@@ -105,7 +105,7 @@ export default async function DevelopmentsSection() {
                   <span style={{ font: "800 19px var(--font-jakarta)", color: "var(--gold-text)" }}>{p.price}</span>
                   {p.beds && (
                     <span style={{ font: "600 12px var(--font-jakarta)", color: "var(--body)" }}>
-                      {p.beds} bd · {p.baths} ba
+                      {p.beds} bd{p.baths ? ` · ${p.baths} ba` : ""}
                     </span>
                   )}
                   {!p.beds && (

@@ -26,7 +26,7 @@ export default function PropertyGallery({ images, altPrefix }: Props) {
       >
         <ProtectedImage
           src={images[active]}
-          alt={`${altPrefix} — image ${active + 1}`}
+          alt={`${altPrefix} — property image ${active + 1} of ${images.length}`}
           fill
           sizes="(max-width: 767px) 100vw, (max-width: 1240px) 60vw, 740px"
           style={{ objectFit: "cover", objectPosition: "center" }}
